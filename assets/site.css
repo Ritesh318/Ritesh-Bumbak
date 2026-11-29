@@ -166,41 +166,6 @@ section[id]{scroll-margin-top:var(--header-h)}
 @keyframes fade{to{opacity:1}}
 @keyframes unveil{to{transform:scaleY(0)}}
 
-/* thruster button: rests on the floor of the hero text cell, flies to the cursor */
-.hero .cell--a{overflow:hidden}
-.hero__main{padding-bottom:calc(var(--s8) + 56px)}
-.thruster-zone{position:absolute;left:0;right:0;bottom:0;top:var(--band);pointer-events:none;z-index:2}
-.thruster-smoke{position:absolute;inset:0;width:100%;height:100%}
-.thruster{position:absolute;left:0;top:0;display:block;padding:0 8px 16px;border:0;background:none;pointer-events:auto;cursor:pointer;will-change:transform;opacity:0;transition:opacity .6s .9s var(--ease-ui);-webkit-tap-highlight-color:transparent}
-.thruster.ready{opacity:1}
-.thruster:focus-visible{outline:none}
-.thruster:focus-visible .thruster__body{outline:2px solid var(--link);outline-offset:4px}
-/* white module body (matches reference): hairline border, soft bevel, light depth */
-.thruster__body{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 26px;border:1px solid #d6dade;border-radius:12px;
-  background:linear-gradient(180deg,#fff 0%,#fff 55%,#f6f7f8 100%);color:var(--ink);font:500 16px/1 var(--sans);letter-spacing:-.01em;white-space:nowrap;
-  box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 #eef0f2,0 3px 0 #dfe3e7,0 4px 0 rgba(31,35,40,.06),0 14px 26px -14px rgba(31,35,40,.35);
-  transition:transform .14s var(--ease-ui),box-shadow .14s var(--ease-ui),border-color .25s ease}
-.thruster:hover .thruster__body{border-color:#bfc5cb}
-.thruster:active .thruster__body{transform:translateY(3px);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #eef0f2,0 0 0 #dfe3e7,0 1px 0 rgba(31,35,40,.06),0 6px 14px -8px rgba(31,35,40,.3)}
-/* side mounting tabs */
-.thruster__tab{position:absolute;width:6px;height:10px;border:1px solid #d6dade;background:#f3f4f6}
-.t-lt,.t-lb{left:-7px;border-right:0;border-radius:3px 0 0 3px}
-.t-rt,.t-rb{right:-7px;border-left:0;border-radius:0 3px 3px 0}
-.t-lt,.t-rt{top:9px}.t-lb,.t-rb{bottom:9px}
-/* nozzles */
-.thruster__nozzle{position:absolute;z-index:1;bottom:4px;width:12px;height:16px;border:1px solid #cfd4d9;border-top:0;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#e4e7ea,#fafbfb 45%,#dde1e5)}
-.thruster__nozzle--l{left:calc(8px + 18%)}.thruster__nozzle--r{right:calc(8px + 18%)}
-.thruster__nozzle::before{content:"";position:absolute;left:-3px;right:-3px;bottom:-3px;height:5px;border:1px solid #cfd4d9;border-radius:2px;background:#eef0f2}
-/* rocket flame: white-hot core → yellow → orange, flickering */
-.thruster__flame{display:none;position:absolute;left:50%;top:calc(100% + 2px);width:14px;height:46px;margin-left:-7px;transform-origin:50% 0;transform:scale(calc(.55 + var(--jet,0)*.45),var(--jet,0));opacity:min(1,calc(var(--jet,0)*2.2));pointer-events:none;
-  background:radial-gradient(ellipse 30% 26% at 50% 10%,#fff 0 60%,rgba(255,255,255,0)),
-             radial-gradient(ellipse 45% 50% at 50% 22%,#fff6c8 0 35%,rgba(255,214,90,.95) 60%,rgba(255,214,90,0)),
-             radial-gradient(ellipse 50% 100% at 50% 0,rgba(255,138,30,.95),rgba(255,84,26,.55) 55%,rgba(255,60,30,0) 80%);
-  filter:drop-shadow(0 0 6px rgba(255,140,40,.75));animation:flicker .08s steps(2) infinite alternate}
-.thruster__flame::after{content:"";position:absolute;left:50%;top:-6px;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:radial-gradient(circle,rgba(255,190,90,.55),rgba(255,140,40,0) 70%)}
-@keyframes flicker{from{height:46px;width:14px;margin-left:-7px}to{height:38px;width:12px;margin-left:-6px}}
-.thruster-shadow{position:absolute;left:0;top:0;height:6px;border-radius:50%;background:radial-gradient(ellipse,rgba(31,35,40,.22),rgba(31,35,40,0) 70%);will-change:transform,opacity;opacity:0;transition:opacity .6s .9s}
-.thruster-shadow.ready{opacity:1}
 
 .role{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule)}
 .role__cell{display:flex;flex-direction:column;gap:var(--s3);min-width:0;padding:var(--pad);border-left:1px solid var(--rule);transition:background-color var(--t-mid) var(--ease-ui)}

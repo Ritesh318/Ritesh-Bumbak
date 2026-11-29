@@ -1,0 +1,219 @@
+<!doctype html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+" (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getFeatureFlag debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_uyQYcnatYtY3KSNe5HN9vagt3n98FnzvtJ8dpssD5VMq', { api_host: 'https://us.i.posthog.com', defaults: '2026-05-30' });
+</script>
+<title>Reduced Enterprise Workflow TAT with a Workflow Management System | Ritesh Bumbak</title>
+<meta name="description" content="Case study: designing a unified Workflow Management System (WMS) for 6+ personas across Logistics, Commercials and organisational divisions, on mobile and web.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="article"><meta property="og:title" content="Reduced Enterprise Workflow TAT with a Workflow Management System Built from Scratch"><meta property="og:description" content="A unified WMS experience for 6+ personas across teams, on mobile and web."><meta property="og:image" content="https://ritesh-bumbak.vercel.app/assets/wms-project.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231f2328'/%3E%3Crect x='6' y='6' width='52' height='52' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-size='22' fill='%23ffffff' text-anchor='middle'%3ERB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/case-study.css">
+<link rel="stylesheet" href="assets/nav-dock-wms.css">
+<style>#navWrap,#mobileMenu{display:none!important}.cs-hero .cell-title{padding-top:clamp(20px,3vw,48px)}.cs-hero .back-btn{margin-bottom:28px}</style>
+</head><body class="p3">
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="ph-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol><symbol id="ph-arrow-down" viewBox="0 0 256 256"><path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="ph-arrow-up" viewBox="0 0 256 256"><path d="M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z"/></symbol><symbol id="ph-arrow-up-right" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol><symbol id="ph-plus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol><symbol id="ph-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol><symbol id="ph-copy" viewBox="0 0 256 256"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></symbol><symbol id="ph-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="ph-list" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol><symbol id="ph-rocket-launch" viewBox="0 0 256 256"><path d="M223.85,47.12a16,16,0,0,0-15-15c-12.58-.75-44.73.4-71.41,27.07L132.69,64H74.36A15.91,15.91,0,0,0,63,68.68L28.7,103a16,16,0,0,0,9.07,27.16l38.47,5.37,44.21,44.21,5.37,38.49a15.94,15.94,0,0,0,10.78,12.92,16.11,16.11,0,0,0,5.1.83A15.91,15.91,0,0,0,153,227.3L187.32,193A15.91,15.91,0,0,0,192,181.64V123.31l4.77-4.77C223.45,91.86,224.6,59.71,223.85,47.12ZM74.36,80h42.33L77.16,119.52,40,114.34Zm74.41-9.45a76.65,76.65,0,0,1,59.11-22.47,76.46,76.46,0,0,1-22.42,59.16L128,164.68,91.32,128ZM176,181.64,141.67,216l-5.19-37.17L176,139.31Zm-74.16,9.5C97.34,201,82.29,224,40,224a8,8,0,0,1-8-8c0-42.29,23-57.34,32.86-61.85a8,8,0,0,1,6.64,14.56c-6.43,2.93-20.62,12.36-23.12,38.91,26.55-2.5,36-16.69,38.91-23.12a8,8,0,1,1,14.56,6.64Z"/></symbol></defs></svg>
+
+<div class="nav-dock"><div class="dknav">
+  <a class="dklogo" href="index.html" aria-label="Ritesh Bumbak, home"><img src="assets/profile-logo.jpg" alt="Ritesh Bumbak"></a>
+  <ul>
+   <li><a href="index.html">Home</a></li>
+   <li><a class="on" href="index.html#work">Work</a></li>
+   <li><a href="index.html#experience">Experience</a></li>
+   <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+  <a class="dkbtn dkbtn--primary dkbtn--sm" href="assets/Ritesh_Bumbak_Resume.pdf" download>View Resume</a>
+ </div></div>
+<header class="nav-wrap band" id="navWrap">
+  <nav class="navbar col" id="navbar" aria-label="Primary">
+    <a class="brand" href="index.html#home"><span class="brand-name">Ritesh Bumbak</span></a>
+    <div class="nav-links">
+      <a href="index.html#work" class="is-active">Work</a><a href="index.html#about">About</a><a href="index.html#experience">Experience</a><a href="index.html#contact">Contact</a>
+    </div>
+    <div class="nav-right"><button class="nav-resume" id="navDownload" type="button">Resume <span class="arr dl-ic"><svg class="ph" aria-hidden="true"><use href="#ph-arrow-down"/></svg></span></button>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span class="ic-open"><svg class="ph" aria-hidden="true"><use href="#ph-list"/></svg></span><span class="ic-close"><svg class="ph" aria-hidden="true"><use href="#ph-x"/></svg></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#experience">Experience</a><a href="index.html#contact">Contact</a><button class="btn" id="mobileDownload" type="button">Resume <svg class="ph" aria-hidden="true"><use href="#ph-arrow-down"/></svg></button></div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ===== Title ===== -->
+<article>
+<section class="band cs-hero" aria-labelledby="cs-title">
+  <div class="col">
+    <div class="span"><div class="cell-title">
+      <a class="back-btn dkbtn dkbtn--secondary" href="index.html#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</a>
+      <ul class="cs-tags" aria-label="Topics"><li class="cs-tag">Product Design</li><li class="cs-tag">Enterprise</li><li class="cs-tag">Workflow Management</li><li class="cs-tag">Mobile &amp; Web</li></ul>
+      <h1 class="cs-title" id="cs-title">Reduced Enterprise Workflow TAT with a Workflow Management System Built from Scratch</h1>
+      <p style="max-width:54ch;margin-top:var(--s5);font:var(--fw-body) var(--fs-lead)/var(--lh-body) var(--sans);color:var(--muted)">Designed a unified Workflow Management System to support different operational teams, bringing multiple responsibilities and workflows together into one connected enterprise experience.</p>
+      <p class="cs-byline"><span>Ritesh Bumbak</span><span>Taabi Mobility &middot; CEAT Limited</span></p>
+    </div></div>
+    <div class="span"><figure class="cs-fig cs-fig--bare"><img src="assets/wms-project.jpg" width="1400" height="788" alt="Taabi Logistics dashboard — Workflow Management System" decoding="async" fetchpriority="high"></figure></div>
+    <div class="span"><div class="featured-metrics" style="margin-top:0"><div class="fm-item"><span class="fm-num">6+ Personas</span><span class="fm-label">Designed for</span></div><div class="fm-item"><span class="fm-num">One Workflow</span><span class="fm-label">Across Teams</span></div><div class="fm-item"><span class="fm-num">Faster Operational Decisions</span><span class="fm-label">Designed for</span></div></div></div>
+    <div class="span"><aside class="role" aria-label="Project summary">
+      <div class="role__cell"><span class="role__label">Role</span><div class="role__value">UX Designer</div></div>
+      <div class="role__cell"><span class="role__label">Company</span><div class="role__value">Taabi Mobility &middot; CEAT Limited</div></div>
+      <div class="role__cell"><span class="role__label">Product</span><div class="role__value">Taabi WMS</div></div>
+      <div class="role__cell"><span class="role__label">Platforms</span><div class="role__value">Mobile &amp; Web</div></div>
+    </aside></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="h-overview">
+  <div class="band"><div class="col heading heading--sm"><h2 class="section-title reveal" id="h-overview">Product Overview</h2></div></div>
+  <div class="col">
+    <div class="row reveal"><div class="cell cell--a"><div class="cs-text"><p class="lead">Taabi WMS (Workflow Management System) is designed to support warehouse and logistics operations across different teams, departments, and organisational divisions.</p></div></div><div class="cell cell--b"><div class="cs-text"><p>The platform brings operational workflows into a unified system, giving different stakeholders access to the information and tools they need to manage their responsibilities.</p><p>The experience spans both mobile and web, supporting users across operational and administrative workflows.</p></div></div></div>
+    <div class="span"><figure class="cs-fig">
+      <!-- IMAGE PLACEHOLDER: replace this <figure class="ph-slot"> with the real image (see assets/case-study.css) -->
+      <figure class="ph-slot" style="--ar:16/9" data-placeholder="WMS Logistics Dashboard"><span class="ph-slot__tag">[Image placeholder]</span><strong class="ph-slot__title">WMS Logistics Dashboard</strong><p class="ph-slot__desc"><b>Description:</b> Full desktop screenshot of the Taabi WMS main dashboard (Logistics home screen), showing navigation, key actions, operational tasks and the relevant dashboard information.</p><span class="ph-slot__where">Section 1 · Product Overview</span></figure>
+    </figure></div>
+    <div class="endcap"></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="h-challenge">
+  <div class="band"><div class="col heading heading--sm"><h2 class="section-title reveal" id="h-challenge">The Challenge</h2></div></div>
+  <div class="col">
+    <div class="row reveal"><div class="cell cell--a"><div class="cs-text"><p class="lead">Designing an enterprise product becomes significantly more complex when different teams use the same system for entirely different jobs.</p><p>During the WMS project, I worked across 6+ user personas, including stakeholders from Logistics, Commercials, and different organisational divisions.</p><p>Each group had different responsibilities, information requirements, and expectations from the platform.</p></div></div><div class="cell cell--b"><div class="cs-text"><p>A logistics user needed access to operational information, while commercial stakeholders required visibility into their respective workflows. At the same time, the system needed to maintain consistency across mobile and web.</p><p>The challenge was not simply designing individual modules. It was making sure that all these different experiences worked together as one coherent product.</p></div></div></div>
+    <div class="span reveal"><div class="cs-text"><blockquote class="cs-quote"><strong>How might we design a unified WMS experience that accommodates different operational roles without making the platform unnecessarily complex?</strong></blockquote></div></div>
+    <div class="span"><figure class="cs-fig">
+      <!-- Motion graphic: WMS persona groups. Edit personas in the lists below. -->
+      <div class="pg reveal" role="img" aria-label="Seven WMS personas in two groups, enterprise facing and vendor facing, connected to one workflow">
+        <div class="pg-group pg-ent"><span class="pg-label">Enterprise facing <i>5 personas</i></span><ul class="pg-list"><li class="pg-chip" style="--i:0"><span class="n">1</span><span><b>Plant Heads / Plant Management</b><small>Plant leadership</small></span></li><li class="pg-chip" style="--i:1"><span class="n">2</span><span><b>Operations</b><small>Plant operations team</small></span></li><li class="pg-chip" style="--i:2"><span class="n">3</span><span><b>Commercial Teams</b><small>Commercial department</small></span></li><li class="pg-chip" style="--i:3"><span class="n">4</span><span><b>Security</b><small>Plant security team</small></span></li><li class="pg-chip" style="--i:4"><span class="n">5</span><span><b>Finance &amp; Accounts</b><small>Finance department</small></span></li></ul></div>
+        <span class="pg-link" aria-hidden="true"></span>
+        <div class="pg-hub"><span class="tag">One workflow</span><strong>Taabi WMS</strong><small>Across teams &middot; Mobile &amp; Web</small></div>
+        <span class="pg-link pg-link--r" aria-hidden="true"></span>
+        <div class="pg-group pg-ven"><span class="pg-label">Vendor facing <i>2 personas</i></span><ul class="pg-list"><li class="pg-chip" style="--i:5"><span class="n">6</span><span><b>Transporters / Vendors</b><small>External partners</small></span></li><li class="pg-chip" style="--i:6"><span class="n">7</span><span><b>Driver</b><small>External partners</small></span></li></ul></div>
+      </div>
+    </figure></div>
+    <div class="endcap"></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="h-users">
+  <div class="band"><div class="col heading heading--sm"><h2 class="section-title reveal" id="h-users">Understanding Different Users and Their Workflows</h2></div></div>
+  <div class="col">
+    <div class="row reveal"><div class="cell cell--a"><div class="cs-text"><p class="lead">Before designing the interfaces, one of the important considerations was understanding who would use the system and what they needed to accomplish.</p><p>With more than six personas involved, a common interface could not simply expose the same information and actions to everyone.</p></div></div><div class="cell cell--b"><div class="cs-text"><p>We had to consider:</p><ul><li>Different responsibilities across Logistics and Commercials.</li><li>Information access based on organisational divisions.</li><li>Different operational requirements across mobile and web.</li><li>The need to make relevant information accessible without overwhelming users.</li></ul><p>This meant thinking beyond individual screens and understanding how information and access should work across the product.</p></div></div></div>
+    <div class="span"><figure class="cs-fig">
+      <!-- Motion graphic: WMS persona mapping. Edit personas in the rows below. -->
+      <div class="pmap reveal" role="table" aria-label="WMS personas and their user groups">
+        <div class="pm-head" aria-hidden="true"><span>#</span><span>Persona</span><span>User group</span></div>
+        <div class="pm-ent"><div class="pm-group"><span>Enterprise facing</span><i>5 personas</i></div><div class="pm-row" style="--i:0"><span class="pm-n">1</span><span class="pm-name">Plant Heads / Plant Management</span><span class="pm-grp">Plant leadership</span></div><div class="pm-row" style="--i:1"><span class="pm-n">2</span><span class="pm-name">Operations</span><span class="pm-grp">Plant operations team</span></div><div class="pm-row" style="--i:2"><span class="pm-n">3</span><span class="pm-name">Commercial Teams</span><span class="pm-grp">Commercial department</span></div><div class="pm-row" style="--i:3"><span class="pm-n">4</span><span class="pm-name">Security</span><span class="pm-grp">Plant security team</span></div><div class="pm-row" style="--i:4"><span class="pm-n">5</span><span class="pm-name">Finance &amp; Accounts</span><span class="pm-grp">Finance department</span></div></div>
+        <div class="pm-ven"><div class="pm-group"><span>Vendor facing</span><i>2 personas</i></div><div class="pm-row" style="--i:5"><span class="pm-n">6</span><span class="pm-name">Transporters / Vendors</span><span class="pm-grp">External partners</span></div><div class="pm-row" style="--i:6"><span class="pm-n">7</span><span class="pm-name">Driver</span><span class="pm-grp">External partners</span></div></div>
+      </div>
+    </figure></div>
+    <div class="endcap"></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="h-personas">
+  <div class="band"><div class="col heading heading--sm"><h2 class="section-title reveal" id="h-personas">Designing for Multiple Personas</h2></div></div>
+  <div class="col">
+    <div class="row reveal"><div class="cell cell--a"><div class="cs-text"><p class="lead">One of the key considerations was making the product adaptable to different users.</p><p>Instead of treating WMS as a single-user application, I approached it as a multi-persona enterprise product.</p><p>For example, Logbook access needed to be considered within the broader context of user responsibilities and information access.</p><p>The objective was to make sure users could focus on the information relevant to their work rather than navigate through an interface designed for someone else&rsquo;s responsibilities.</p></div></div><div class="cell cell--b"><div class="cs-text"><p>The experience needed to account for:</p><ul><li>Different user responsibilities and workflows.</li><li>Relevant information visibility across teams.</li><li>Appropriate access to modules and actions.</li><li>Consistency across different parts of the organisation.</li></ul></div></div></div>
+    <div class="span"><figure class="cs-fig">
+      <!-- IMAGE PLACEHOLDER: replace this <figure class="ph-slot"> with the real image (see assets/case-study.css) -->
+      <figure class="ph-slot" style="--ar:16/9" data-placeholder="WMS Persona Experience Comparison"><span class="ph-slot__tag">[Image placeholder]</span><strong class="ph-slot__title">WMS Persona Experience Comparison</strong><p class="ph-slot__desc"><b>Description:</b> Side-by-side comparison of two or three persona experiences, showing how the WMS interface, the available modules and the visible information differ across user roles (for example, Logbook access).</p><span class="ph-slot__where">Section 4 · Designing for Multiple Personas</span></figure>
+    </figure></div>
+    <div class="endcap"></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="h-modules">
+  <div class="band"><div class="col heading heading--sm"><h2 class="section-title reveal" id="h-modules">Designing Across Multiple Modules</h2></div></div>
+  <div class="col">
+    <div class="row reveal"><div class="cell cell--a"><div class="cs-text"><p class="lead">The project involved designing and delivering approximately seven modules across mobile and web.</p><p>Rather than approaching each module as an isolated design exercise, I had to consider how the different parts of WMS would work together.</p><p>Some of the key design considerations were:</p></div></div><div class="cell cell--b"><div class="cs-text"><p><strong>1. Maintaining consistency across modules</strong></p><p>Different modules needed to feel like parts of the same product, even when their workflows and information requirements differed.</p><p><strong>2. Designing for different access requirements</strong></p><p>The experience needed to account for different user roles, organisational divisions, and the information each stakeholder required.</p><p><strong>3. Balancing mobile and web experiences</strong></p><p>Operational workflows and administrative experiences have different interaction requirements. The challenge was maintaining a coherent experience across both platforms.</p><p><strong>4. Making complex information easier to navigate</strong></p><p>Enterprise products often contain a large amount of operational information. Organising it into understandable sections and workflows was essential to making the platform usable.</p></div></div></div>
+    <div class="span"><figure class="cs-fig">
+      <!-- IMAGE PLACEHOLDER: replace this <figure class="ph-slot"> with the real image (see assets/case-study.css) -->
+      <figure class="ph-slot" style="--ar:21/9" data-placeholder="WMS Modules Overview"><span class="ph-slot__tag">[Image placeholder]</span><strong class="ph-slot__title">WMS Modules Overview</strong><p class="ph-slot__desc"><b>Description:</b> Overview of the approximately seven WMS modules delivered, showing the different functional areas of the product.</p><span class="ph-slot__where">Section 5 · Designing Across Multiple Modules (1 of 3)</span></figure>
+    </figure></div>
+    <div class="span"><figure class="cs-fig">
+      <!-- IMAGE PLACEHOLDER: replace this <figure class="ph-slot"> with the real image (see assets/case-study.css) -->
+      <figure class="ph-slot" style="--ar:16/9" data-placeholder="WMS Desktop Module"><span class="ph-slot__tag">[Image placeholder]</span><strong class="ph-slot__title">WMS Desktop Module</strong><p class="ph-slot__desc"><b>Description:</b> Desktop WMS screen showing one representative operational module in full.</p><span class="ph-slot__where">Section 5 · Designing Across Multiple Modules (2 of 3)</span></figure>
+    </figure></div>
+    <div class="span"><figure class="cs-fig">
+      <!-- IMAGE PLACEHOLDER: replace this <figure class="ph-slot"> with the real image (see assets/case-study.css) -->
+      <figure class="ph-slot ph-slot--phones" style="--ar:16/9" data-placeholder="WMS Mobile Module"><span class="ph-slot__tag">[Image placeholder]</span><strong class="ph-slot__title">WMS Mobile Module</strong><p class="ph-slot__desc"><b>Description:</b> Mobile WMS screens showing the corresponding operational workflow for the same module, ideally two to three phone frames side by side.</p><span class="ph-slot__where">Section 5 · Designing Across Multiple Modules (3 of 3)</span></figure>
+    </figure></div>
+    <div class="endcap"></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="h-timeline">
+  <div class="band"><div class="col heading heading--sm"><h2 class="section-title reveal" id="h-timeline">Working Within Tight Delivery Timelines</h2></div></div>
+  <div class="col">
+    <div class="row reveal"><div class="cell cell--a"><div class="cs-text"><p class="lead">Another major challenge was the delivery timeline.</p><p>WMS was a significant addition to my responsibilities, involving multiple personas, modules, and two platforms.</p></div></div><div class="cell cell--b"><div class="cs-text"><p>With several modules moving through design and delivery within a compressed timeline, I had to balance understanding requirements, exploring solutions, maintaining consistency, and supporting implementation.</p><p>The focus was on making meaningful design decisions without slowing down the overall delivery process.</p></div></div></div>
+    <div class="span"><figure class="cs-fig">
+      <!-- IMAGE PLACEHOLDER: replace this <figure class="ph-slot"> with the real image (see assets/case-study.css) -->
+      <figure class="ph-slot" style="--ar:16/9" data-placeholder="WMS Design Process"><span class="ph-slot__tag">[Image placeholder]</span><strong class="ph-slot__title">WMS Design Process</strong><p class="ph-slot__desc"><b>Description:</b> Design process visual showing module explorations, wireframes and iterations, with mobile and web design work progressing together.</p><span class="ph-slot__where">Section 6 · Working Within Tight Delivery Timelines</span></figure>
+    </figure></div>
+    <div class="endcap"></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="h-outcome">
+  <div class="band"><div class="col heading heading--sm"><h2 class="section-title reveal" id="h-outcome">Outcome</h2></div></div>
+  <div class="col">
+    <div class="row reveal"><div class="cell cell--a"><div class="cs-text"><p class="lead">The project involved delivering approximately seven WMS modules across mobile and web, covering workflows for more than six user personas.</p></div></div><div class="cell cell--b"><div class="cs-text"><p>The work brought different organisational requirements into one connected workflow, supporting stakeholders across Logistics, Commercials, and different divisions.</p><p>The key outcomes were:</p></div></div></div>
+    <div class="span reveal"><div class="cs-outcomes">
+      <div class="cs-outcome"><span class="cs-outcome__num">6+ Personas</span><p>Designed for different operational responsibilities and information requirements.</p></div>
+      <div class="cs-outcome"><span class="cs-outcome__num">One Workflow Across Teams</span><p>Bringing multiple teams and organisational workflows into a unified WMS experience.</p></div>
+      <div class="cs-outcome"><span class="cs-outcome__num">Faster Operational Decisions</span><p>Making relevant operational information and actions easier to access and understand.</p></div>
+    </div></div>
+    <div class="span"><figure class="cs-fig">
+      <!-- IMAGE PLACEHOLDER: replace this <figure class="ph-slot"> with the real image (see assets/case-study.css) -->
+      <figure class="ph-slot" style="--ar:16/9" data-placeholder="WMS Final Experience"><span class="ph-slot__tag">[Image placeholder]</span><strong class="ph-slot__title">WMS Final Experience</strong><p class="ph-slot__desc"><b>Description:</b> Final WMS dashboard, or a collection of the final desktop and mobile interfaces, showing the unified product experience.</p><span class="ph-slot__where">Section 7 · Outcome</span></figure>
+    </figure></div>
+    <div class="endcap"></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="h-learned">
+  <div class="band"><div class="col heading heading--sm"><h2 class="section-title reveal" id="h-learned">What I Learned</h2></div></div>
+  <div class="col">
+    <div class="row reveal"><div class="cell cell--a"><div class="cs-text"><p class="lead">This project gave me a different perspective on designing enterprise products.</p></div></div><div class="cell cell--b"><div class="cs-text"><p>My biggest learnings were:</p><ul><li>Designing for multiple personas requires understanding their responsibilities, not just their interface preferences.</li><li>A consistent product experience does not mean every user should see the same thing.</li><li>Mobile and web experiences need to work together while respecting their different usage contexts.</li><li>Enterprise UX involves as much information architecture and workflow thinking as interface design.</li><li>Under tight timelines, maintaining consistency across modules becomes just as important as completing individual screens.</li></ul></div></div></div>
+    <div class="endcap"></div>
+  </div>
+</section>
+
+<section class="band insight cs-takeaway" aria-labelledby="h-takeaway"><div class="col"><div class="insight-inner">
+  <h2 class="role__label" id="h-takeaway" style="margin-bottom:var(--s5)">The Biggest Takeaway</h2>
+  <p class="fill-text"><strong>Designing an enterprise product is about bringing different people, responsibilities, and workflows together without making the experience more complicated than it needs to be.</strong></p>
+  <p class="fill-text" style="margin-top:var(--s5)">The real challenge is making a complex system feel understandable to everyone who uses it.</p>
+</div></div></section>
+
+<section class="band cs-outro" aria-labelledby="h-thanks">
+  <div class="band"><div class="col heading heading--sm"><h2 class="section-title reveal" id="h-thanks">Thanks for Reading!</h2></div></div>
+  <div class="col">
+    <div class="span reveal"><div class="cs-text"><p class="lead">Thank you for taking the time to explore this project. This was an opportunity to work across multiple personas, modules, and platforms, and to understand the challenges of designing a connected enterprise product.</p></div></div>
+    <div class="span"><div class="cs-outro-cta" style="padding-top:var(--pad)">
+      <a class="btn btn--sm" href="index.html#work">Back to Selected Work <span class="arr"><svg class="ph" aria-hidden="true"><use href="#ph-arrow-right"/></svg></span></a>
+      <a class="btn btn--sm" href="index.html#contact">Contact <span class="arr"><svg class="ph" aria-hidden="true"><use href="#ph-arrow-right"/></svg></span></a>
+    </div></div>
+    <div class="endcap"></div>
+  </div>
+</section>
+</article>
+</main>
+
+<footer class="footer">
+  <div class="band"><div class="col footer-gap"></div></div>
+  <div class="col">
+    <div class="row">
+      <div class="cell cell--a footer-brand"><div class="footer-name">Ritesh Bumbak</div><small>Product Designer &middot; Enterprise systems &middot; Mumbai</small></div>
+      <nav class="cell cell--b footer-links" aria-label="Footer"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a><button class="back-top" id="backToTop" type="button" aria-label="Back to top"><svg class="ph" aria-hidden="true"><use href="#ph-arrow-up"/></svg></button></nav>
+    </div>
+    <div class="colophon"><span>Find me here if you&rsquo;re building something cool &mdash; <a href="mailto:ritesh.cbcs@gmail.com">ritesh.cbcs@gmail.com</a></span><span>&copy; 2026 Ritesh Bumbak</span></div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/case-study.js"></script>
+<script src="assets/nav-dock.js"></script>
+</body></html>

@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contract auctions case study · Ritesh Bumbak</title>
+<meta name="description" content="Redesigning how freight auctions are created on Taabi Procurement: a 4-step form turned into 10 focused steps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap">
+<link rel="stylesheet" href="../assets/nav-dock.css">
+<style>
+:root{--bg:#FFFFFF;--ink:#1B1A18;--mute:#57544F;--line:#E6E4E0;--soft:#F5F4F1;--stage:#0B3C78;--on:#FFFFFF;--on2:#C7DAF5;--accent:#0E5FB8;--problem:#A3324A;--pbg:#FBF0F2;--band:#17130F;--bandmute:#B9B6B0;
+ --r-s:8px;--r-m:16px;--r-l:24px;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num,blockquote p{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:600;letter-spacing:-0.015em;text-wrap:balance;margin:0}
+h1{font-size:58px;line-height:1.1;max-width:960px}
+h2{font-size:34px;line-height:1.2}
+h3{font-size:19px;line-height:1.35}
+p{margin:0;text-wrap:pretty}
+a{color:var(--accent)}a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+header :focus-visible,.outcome :focus-visible{outline-color:#fff}
+img,video{display:block;max-width:100%;height:auto}
+figure{margin:0;display:flex;flex-direction:column;gap:12px;min-width:0}
+figcaption,.small{font-size:16px;line-height:1.5;color:var(--mute)}
+.wrap{width:100%;max-width:1128px;margin:0 auto;padding-inline:24px}
+section{padding-block:48px;display:flex;flex-direction:column;gap:32px;scroll-margin-top:16px}
+section.first{padding-top:72px}
+.text{width:100%;max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.text>p,.block p{color:var(--mute)}
+.block{display:flex;flex-direction:column;gap:8px}
+.nav-dock{margin-bottom:-82px}
+header.hero-blue{background:var(--stage);color:var(--on);padding-block:122px 40px;text-align:center}
+header .wrap{display:flex;flex-direction:column;align-items:center;gap:16px}
+header p{color:var(--on2)}
+header .lead{font-size:20px;line-height:1.5}
+.scene{position:relative;width:100%;margin-top:24px;text-align:left}
+.scene>.photo{width:100%;border-radius:var(--r-l)}
+.scene>.float{position:absolute;right:3%;width:45%;border-radius:var(--r-s);box-shadow:0 24px 48px rgba(0,0,0,.35)}
+.scene.inpage{margin-top:0}
+header .scene>.float{top:7%;animation:rise .6s .3s cubic-bezier(0.23,1,0.32,1) both}
+.scene.inpage>.float{top:6%}
+@keyframes rise{from{transform:translateY(24px);opacity:0}}
+.row{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.two{display:grid;gap:24px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.card{border:1px solid var(--line);border-radius:var(--r-m);padding:24px;display:flex;flex-direction:column;gap:8px;font-size:17px;line-height:1.5}
+.card p{color:var(--mute)}
+.num{font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}
+.shot{width:100%;border-radius:var(--r-s);outline:1px solid rgba(0,0,0,.1);outline-offset:-1px;background:#fff}
+.mat{background:var(--stage);border-radius:var(--r-l);padding:5%}
+.mat.sm{padding:16px;border-radius:var(--r-m)}
+.problems{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.problem{background:var(--pbg);border-radius:var(--r-m);padding:8px;gap:8px;justify-content:space-between}
+.problem .head{padding:16px 16px 8px;display:flex;flex-direction:column;gap:8px}
+.problem h3{color:var(--problem)}
+.problem p{font-size:16px;line-height:1.5;color:var(--mute)}
+blockquote{margin:0;padding:48px;background:var(--soft);border-radius:var(--r-l);text-align:center}
+blockquote p{font-size:44px;line-height:1.2}
+.maps{border:1px solid var(--line);border-radius:var(--r-m);padding:8px 24px}
+.maphead,.maprow{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1.4fr);align-items:center}
+.maphead{padding:16px 0 8px}
+.maprow{border-top:1px solid var(--line);padding:16px 0;font-size:17px;line-height:1.4}
+.maprow ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.maprow li,.maprow .old{display:flex;gap:12px;align-items:center}
+.maprow .to{color:var(--mute);text-align:center}
+.n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;background:var(--soft);font-variant-numeric:tabular-nums}
+.maprow li .n{background:var(--accent);color:#fff}
+.clip{position:relative}
+.clip video{width:100%;border-radius:var(--r-s);outline:1px solid rgba(0,0,0,.1);outline-offset:-1px;background:#fff;cursor:pointer}
+button{font:600 16px/1.2 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;border-radius:var(--r-s);border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 16px;min-height:40px;transition:transform .16s cubic-bezier(0.23,1,0.32,1),background-color .16s}
+button:active{transform:scale(.97)}
+button[hidden]{display:none}
+.ctl,.rctl{position:absolute;display:flex;gap:8px;opacity:0;transition:opacity .2s cubic-bezier(0.23,1,0.32,1)}
+.ctl{right:8px;bottom:8px}
+.rctl{left:50%;bottom:16px;translate:-50% 0;z-index:2}
+.clip:hover .ctl,.clip:focus-within .ctl,.reel:hover .rctl,.reel:focus-within .rctl{opacity:1}
+.ctl button,.rctl button{width:40px;height:40px;min-height:0;padding:0;display:grid;place-items:center;background:rgba(27,26,24,.82);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.ctl button:hover,.rctl button:hover{background:#1B1A18}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg .f{fill:currentColor;stroke:none}
+.i-play,.i-pause{display:grid}
+button .i-pause,button.on .i-play{display:none}
+button.on .i-pause{display:grid}
+@media(hover:none){.ctl,.rctl{opacity:1}.ctl button,.rctl button{width:34px;height:34px}}
+.clip video{cursor:zoom-in}
+.reel{position:relative;width:calc(100% - 48px);max-width:max(960px,min(1360px,calc((100vh - 180px)*16/9)));margin:24px auto 0}
+.screen{display:block;position:relative;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:var(--r-m);overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:0 24px 48px rgba(0,0,0,.35)}
+.screen:active{transform:none}
+.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .3s cubic-bezier(0.23,1,0.32,1)}
+.screen video.on{opacity:1}
+.topline{width:100%;display:flex;gap:12px;justify-content:center;font-size:16px;margin-bottom:44px}
+.topline a{color:#fff;font-weight:700}
+.topline span{color:var(--on2)}
+.facts{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;border-block:1px solid var(--line);padding:24px 0;font-size:17px;line-height:1.4}
+.facts dt{font-size:15px;color:var(--mute);margin-bottom:4px}
+.facts dd{margin:0;font-weight:600}
+.token{background:var(--soft);border-radius:var(--r-s);padding:12px 16px}
+.outcome{background:var(--stage);color:#fff;border-radius:var(--r-l);padding:48px;display:flex;flex-direction:column;gap:24px}
+.outcome .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.outcome .num{font-size:64px}
+.outcome p{color:var(--on2);font-size:17px;line-height:1.5}
+.outcome .after{border-top:1px solid rgba(255,255,255,.22);padding-top:24px}
+.proto{width:min(1560px,calc(100vw - 48px));align-self:center}
+@media(min-width:1440px){.proto{width:min(1480px,calc(100vw - 320px))}}
+.stage{position:relative;border-radius:var(--r-l);overflow:hidden;aspect-ratio:16/9}
+.stage>.photo{width:100%;height:100%;object-fit:cover}
+.stage>.clip{position:absolute;right:2.5%;top:8%;width:54%;box-shadow:0 24px 48px rgba(0,0,0,.35);border-radius:var(--r-s)}
+.ai{white-space:normal}
+#viewer{position:fixed;inset:0;z-index:20;background:#0d1524;color:#fff;display:flex;flex-direction:column;gap:16px;padding:16px}
+#viewer[hidden]{display:none}
+.vhead{display:flex;gap:16px;justify-content:space-between;align-items:center;font-size:18px;line-height:1.4}
+.vfoot{display:flex;gap:16px;justify-content:center;align-items:center;font-size:16px}
+#vv{flex:1;min-height:0;width:100%;object-fit:contain}
+#viewer button{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+#viewer :focus-visible{outline-color:#fff}
+.proto{display:flex;flex-direction:column;gap:12px}
+.frame{position:relative;aspect-ratio:1920/1000;border-radius:var(--r-s);overflow:hidden;background:#fff;border:1px solid var(--line)}
+.frame .still{width:100%;height:100%;object-fit:cover;object-position:top}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.load{position:absolute;left:50%;top:50%;translate:-50% -50%;background:var(--stage);color:#fff;border-color:#fff;font-size:18px;padding:14px 24px;box-shadow:0 12px 32px rgba(0,0,0,.3)}
+.protobar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:17px;line-height:1.45;text-align:left}
+th,td{padding:12px 16px 12px 0;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+thead th{font-size:15px;color:var(--mute)}
+td{color:var(--mute)}
+.yes{color:var(--ink);font-weight:700}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+[role=tabpanel][hidden]{display:none}
+details{border:1px solid var(--line);border-radius:var(--r-m);padding:0 24px}
+summary{cursor:pointer;font-weight:700;padding:16px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-bottom:24px}
+.mini figcaption b{color:var(--ink)}
+.next{border-top:1px solid var(--line);padding-top:24px;font-weight:700}
+footer{padding-block:48px 72px;font-size:14px;line-height:1.5;color:var(--mute)}
+.rail{position:fixed;left:16px;top:50%;translate:0 -50%;display:none;flex-direction:column;gap:2px;width:min(132px,calc((100vw - 1128px)/2 - 20px));z-index:5;transition:opacity .2s}
+.rail a{font-size:14px;line-height:1.3;color:var(--mute);text-decoration:none;padding:6px 8px;border-radius:var(--r-s)}
+.rail a:hover{background:var(--soft);color:var(--ink)}
+.rail a[aria-current="true"]{background:var(--soft);color:var(--ink);font-weight:700}
+.rail.off{opacity:0;visibility:hidden}
+/* motion cue grid */
+section>figure.small{width:100%;max-width:720px;align-self:center}
+.cuegroup{width:min(1128px,calc(100vw - 48px));align-self:center;display:flex;flex-direction:column;gap:16px}
+.cuegroup>div>p{color:var(--mute);font-size:17px}
+.cuegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
+.cue{border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;background:#fff}
+.cue .clip video{border-radius:0;outline:0;border-bottom:1px solid var(--line)}
+.cue .txt{padding:16px 24px 24px;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.5}
+.cue h3,.cue h4{margin:0;font:600 19px/1.35 'Plus Jakarta Sans',system-ui,sans-serif}
+.cue .q{color:var(--mute)}
+.chip{align-self:flex-start;font-size:14px;line-height:1.4;padding:4px 8px;border-radius:var(--r-s);background:#E8F1FB;color:#0B3C78}
+.chip.on{background:var(--soft);color:var(--mute)}
+.cue dl{margin:0}.cue dt{font-weight:700;margin-top:8px}.cue dd{margin:0;color:var(--mute)}
+@media(max-width:820px){.cuegrid{grid-template-columns:minmax(0,1fr)}.cuegroup{width:100%}}
+.cue .clip,.cue>img{aspect-ratio:16/9}.cue>img{width:100%;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
+.cue .txt p{color:var(--mute)}
+.cuegroup details>.cuegrid{padding-top:16px}
+/* large screens: every product screen breaks out of the text column */
+section>figure>figcaption{text-align:center}
+.two.stack{grid-template-columns:minmax(0,1fr);gap:32px}
+.two.stack>figure>figcaption{text-align:center}
+.mat{padding:2.5%}
+.mat.inset{padding-block:3%;padding-inline:0}
+.mat.inset>.clip{width:86%;margin-inline:auto}
+.stage{aspect-ratio:auto;background:var(--stage);padding-bottom:3%}
+.stage>.photo{height:auto;aspect-ratio:16/9}
+.stage>.clip{position:relative;right:auto;top:auto;width:86%;margin:-25% auto 0}
+@media(max-width:820px){
+ :root{--r-m:12px;--r-l:16px}
+ body{font-size:18px}
+ h1{font-size:36px}h2{font-size:28px}blockquote p{font-size:28px}blockquote{padding:32px 24px}
+ header{padding-block:48px 32px}
+ .topline{margin-bottom:8px}
+ section,section.first{padding-block:32px}
+ .row,.two,.problems,.grid,.outcome .stats{grid-template-columns:minmax(0,1fr)}
+ .outcome{padding:32px 24px}.outcome .num{font-size:48px}
+ .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .proto{width:100%}
+ section>figure:has(.mat,.stage,.proto),section>.two,section>.problems,section>details{width:100%}
+ .mat,.mat.inset{padding:12px}
+ .cuegrid{grid-template-columns:minmax(0,1fr)}
+ .cuegroup{width:100%}
+ .mat.inset>.clip{width:100%}
+ .reel{width:calc(100% - 24px)}
+ .rctl{position:static;translate:none;justify-content:center;opacity:1;margin-top:12px}
+ .stage{overflow:visible;background:none;padding:0}
+ .stage>.photo{aspect-ratio:4/3;height:auto;object-position:28% 50%;border-radius:var(--r-l)}
+ .stage>.clip{position:relative;right:auto;top:auto;width:calc(100% - 24px);margin:-32px 12px 0}
+ .maps{padding:8px 16px}
+ .maphead{display:none}
+ .maprow{grid-template-columns:minmax(0,1fr);gap:12px}
+ .maprow:first-of-type{border-top:0}
+ .maprow .to{display:none}
+ .maprow ul{padding-left:20px;border-left:2px solid var(--line);margin-left:14px}
+ .full{display:none!important}
+ .disclose thead{display:none}
+ .disclose tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+ .disclose th,.disclose td{display:block;border:0;padding:2px 0}
+ .disclose td::before{content:attr(data-l) ": ";font-weight:700;color:var(--ink)}
+ .users th,.users td{padding-right:8px;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.screen video{transition:none}button{transition:none}button:active{transform:none}}
+/* page layout: 300px side margins on desktop (8vw below 1280px, 24px on phones), with a 24px gutter between columns.
+   --span12 is the full width between the margins; --span8 caps reading text so lines stay short on wide screens. */
+:root{--gut:24px;--side:300px;--span12:calc(100vw - 2 * var(--side));--span10:var(--span12);--span8:var(--span12)}
+@media(max-width:1279px){:root{--side:8vw}}
+body .wrap{width:var(--span12);max-width:none;margin-inline:auto;padding-inline:0}
+body main section.wrap>*{width:var(--span12);max-width:none;align-self:center;margin-inline:0}
+body main section.wrap>.text,body main section.wrap>blockquote,body main section#steps.wrap>figure,body main section.wrap>.facts,body main section.wrap>figure.small{width:var(--span8)}
+body main .proto{width:100%}
+body .text{max-width:none}
+body footer.wrap{width:var(--span8)}
+header h1{max-width:var(--span10)}
+body .reel{width:var(--span10);max-width:none;margin-inline:auto}
+.row,.problems,.facts,.two,.cuegrid,.outcome .stats{column-gap:var(--gut)}
+.row,.problems{row-gap:var(--gut)}
+.mat,.mat.inset{padding:3% calc((100% + 24px) / 12)}
+.mat.inset>.clip,.mat>.clip,.mat>img{width:100%;margin-inline:0}
+.cuegroup details{border:0;padding:0}
+.cuegroup summary{border:1px solid var(--line);border-radius:var(--r-m);padding:16px 24px}
+.rail{left:16px;width:132px}
+@media(min-width:1280px){.rail{display:flex}}
+@media(max-width:820px){
+ :root{--side:24px}
+ .mat,.mat.inset{padding:12px}
+}
+/* all text starts on the same left edge as the prototypes; line length stays capped */
+body main section.wrap>*,body footer.wrap{width:var(--span12)}
+main .text>*,main section#steps>figure>*,main figure.small>*,header .wrap>*{max-width:min(100%,840px)}
+header,main blockquote,main figcaption,main section>figure>figcaption,main .two.stack>figure>figcaption{text-align:left}
+header .wrap{align-items:flex-start}
+.topline{justify-content:flex-start}
+header h1{margin:0}
+.tabs,.protobar{justify-content:flex-start}
+/* problem cards: one line each */
+body main .problem .head{padding:16px 16px 8px}
+body main .problem h3{font-size:clamp(15px,1.4vw,20px);line-height:1.4;margin:0}
+/* motion cues continue the consequences section */
+body main section#d2{padding-bottom:0}
+body main section#cues{padding-top:32px}
+.rail a.sub{padding-left:20px}
+/* before / after slider */
+.compare .ba{position:relative;width:100%;--pos:100%}
+.compare .canvas{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:var(--r-s);background:#fff;touch-action:pan-y;cursor:ew-resize;user-select:none}
+.compare .canvas img.layer{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;border-radius:0;pointer-events:none}
+.compare .canvas img.before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.compare .divider{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:var(--accent);z-index:4}
+.compare .grip{position:absolute;left:50%;bottom:12%;translate:-50% 0;width:44px;height:44px;min-width:0;min-height:0;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#fff;font:600 17px/1 'Plus Jakarta Sans',system-ui,sans-serif;white-space:nowrap;padding:0;cursor:ew-resize;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.compare .pin{position:absolute;z-index:3;translate:-50% -50%;width:26px;height:26px;min-width:0;min-height:0;border-radius:50%;border:2px solid #fff;background:#B45309;color:#fff;font:700 13px/1 'Plus Jakarta Sans',system-ui,sans-serif;padding:0;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.compare .pin.on{background:#1B1A18}
+.compare .hl{position:absolute;border:2px solid #B45309;border-radius:4px;pointer-events:none;opacity:0;transition:opacity .2s}
+.compare .hl.on{opacity:1}
+.compare .notes{position:absolute;inset:0;pointer-events:none;z-index:5}
+.compare .note{position:absolute;left:var(--x);top:var(--y);width:min(264px,38%);background:#1B1A18;color:#fff;border-radius:var(--r-s);padding:12px 14px;font-size:15px;line-height:1.4;box-shadow:0 10px 28px rgba(0,0,0,.3);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .22s,transform .22s,visibility .22s}
+.compare .note b,.compare .note span{display:block}
+.compare .note span{color:#D8D5CF;margin-top:4px}
+.compare .note.on{opacity:1;visibility:visible;transform:none}
+.compare .pin[hidden]{display:none}
+.compare .tabs{justify-content:flex-start}
+@media(max-width:820px){
+ .compare .notes{position:static;display:grid;margin-top:8px}
+ .compare .note{grid-area:1/1;position:static;width:auto}
+ .compare .pin{width:20px;height:20px;font-size:11px}
+ .compare .grip{width:32px;height:32px;font-size:13px}
+}
+body .compare .grip{display:flex;align-items:center;justify-content:center;padding:0;line-height:0}
+.compare .grip svg{display:block;width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:820px){.compare .grip svg{width:18px;height:18px}}
+body main blockquote p{font-size:clamp(19px,1.7vw,24px);line-height:1.45}
+main .text mark{background:#DCEBFB;color:var(--ink);font-weight:700;padding:2px 1px;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+.film{margin:0;width:100%;max-width:max(560px,calc((100vh - 170px) * 16 / 9));align-self:flex-start}
+.film .filmframe{position:relative;aspect-ratio:16/9;border-radius:var(--r-s);overflow:hidden;background:#DCE8F7}
+.film .filmframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+</style>
+</head>
+<body>
+
+<div class="nav-dock"><div class="nav">
+  <a class="logo" href="../index.html" aria-label="Ritesh Bumbak, home"><img src="../assets/profile-logo.jpg" alt="Ritesh Bumbak"></a>
+  <ul>
+   <li><a href="../index.html">Home</a></li>
+   <li><a class="on" href="../index.html#work">Work</a></li>
+   <li><a href="../index.html#experience">Experience</a></li>
+   <li><a href="../index.html#contact">Contact</a></li>
+  </ul>
+  <a class="btn btn--primary btn--sm" href="../assets/Ritesh_Bumbak_Resume.pdf" download>View Resume</a>
+ </div></div>
+<nav class="rail off" aria-label="Sections"><a href="#film">The story</a><a href="#context">Context</a><a href="#training">The problem</a><a href="#crowded">Old flow</a><a href="#steps">More steps?</a><a href="#d1">No repeats</a><a href="#d2">Consequences</a><a href="#cues" class="sub">More cues</a><a href="#d3">Only what’s needed</a><a href="#review">Review</a><a href="#film2">The story, after</a><a href="#changed">What changed</a><a href="#final">Prototype</a><a href="#learned">Takeaway</a></nav>
+<header class="hero-blue">
+ <div class="wrap">
+  <a class="back-btn btn btn--tertiary" href="../index.html#work" style="align-self:flex-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</a>
+  <div class="topline"><a href="../index.html">Ritesh Bumbak</a><span>Product Designer</span></div>
+  <h1>I turned a <span style="white-space:nowrap">4-step</span> form into 10 steps. People finished faster.</h1>
+  <p class="lead">Redesigning how freight auctions are created on Taabi Procurement.</p>
+ </div>
+ <div class="reel" role="group" aria-label="Showreel of motion cues">
+ <button type="button" class="screen" aria-label="View full screen: Lanes arriving from an RFQ">
+  <video class="on" muted playsinline preload="auto" poster="assets/reel-rfq.jpg" width="1920" height="1080" src="assets/reel-rfq.mp4"></video>
+  <video muted playsinline preload="none" width="1920" height="1080" aria-hidden="true"></video>
+ </button>
+ <div class="rctl"><button type="button" id="rprev" aria-label="Previous clip" title="Previous clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M6 5h2.5v14H6zM19 5.5v13L9.5 12z"/></svg></button><button type="button" id="rplay" aria-label="Pause" title="Pause"><span class="i-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M8 5.5v13l11-6.5z"/></svg></span><span class="i-pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></span></button><button type="button" id="rnext" aria-label="Next clip" title="Next clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M15.5 5H18v14h-2.5zM5 5.5v13l9.5-6.5z"/></svg></button><button type="button" id="rfull" aria-label="View full screen" title="View full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
+</div>
+</header>
+<main>
+ <section class="wrap first" id="film">
+  <div class="text"><h2>One auction, before the redesign</h2></div>
+  <figure class="film">
+    <div class="filmframe" data-src="proto/film.html"></div>
+  </figure>
+ </section>
+
+ <section class="wrap" id="context">
+  <div class="text"><h2>Product context</h2>
+   <p>Taabi Procurement is how companies pick transporters for their yearly tender contracts. A procurement manager runs an auction, and transporters compete to win each lane. A lane is a route and a vehicle type, auctioned on its own.</p>
+   <p>Before an auction goes live, the manager adds the lanes, chooses who can bid and sets the rules. This case study is about that setup flow.</p></div>
+  <dl class="facts"><div><dt>Company</dt><dd>Taabi Mobility · CEAT Limited</dd></div><div><dt>My role</dt><dd>Product designer, the only one</dd></div><div><dt>Team</dt><dd>1 PM, 5+ developers</dd></div><div><dt>Timeline</dt><dd>2 weeks</dd></div></dl>
+ </section>
+
+ <section class="wrap" id="training">
+  <div class="text"><h2>Training didn’t fix it</h2>
+   <p>We trained our customers and handed the product over. Two to three months later, they were still calling support to create an auction. Forms were abandoned part-way, errors needed correcting, and it often wasn’t clear what a step was asking for.</p>
+   <p>These weren’t people who didn’t know procurement. They ran it every day. They were busy, they lived in Excel, and they had no time to work out what a crowded screen wanted from them.</p>
+   <p>One auction can carry crores of rupees, so one mistyped value is costly.</p></div>
+ </section>
+
+ <section class="wrap" id="crowded">
+  <div class="text"><h2>Four steps, and every one was crowded</h2>
+   <p>We watched people create auctions with dummy data. The questions were basic ones, like “What exactly is considered a lane?”</p></div>
+  <figure class=""><div class="proto" data-src="proto/old.html" data-title="Previous four-step flow">
+ <div class="frame"><img class="still" src="assets/old-still.jpg" width="1920" height="1000" alt="Previous four-step flow, Contract Auctions screen" loading="lazy"></div>
+ <div class="protobar"><button type="button" class="full" hidden>Full screen</button><a href="proto/old.html" target="_blank" rel="noopener">Open prototype in a new tab</a></div>
+</div></figure>
+  <div class="text"><p>Four problems kept coming up:</p></div>
+  <div class="problems"><figure class="problem"><div class="head"><h3>It’s hard to guess what a lane is here</h3></div><img class="shot" src="assets/p1.jpg" width="1200" height="907" alt="Old lane step with repeated vehicle, trip, charge unit and price fields for each route" loading="lazy"></figure><figure class="problem"><div class="head"><h3>Hard to predict what a rule will do</h3></div><img class="shot" src="assets/p2.jpg" width="1200" height="902" alt="Old auction rules shown as a list of toggles and number boxes" loading="lazy"></figure><figure class="problem"><div class="head"><h3>Too many logics at once</h3></div><img class="shot" src="assets/p3.jpg" width="1200" height="900" alt="Old schedule step with dates, rules, ranking and bid logics on one screen" loading="lazy"></figure><figure class="problem"><div class="head"><h3>Transporters picked lane by lane</h3></div><img class="shot" src="assets/p4.jpg" width="1200" height="900" alt="The same Assign Transporters block repeated under each route" loading="lazy"></figure></div>
+ </section>
+
+ <section class="wrap" id="steps">
+  <div class="text"><h2>More steps, or fewer?</h2>
+   <p>I went through the support queries and watched session replays in Microsoft Clarity. The biggest thing I noticed was how confused people were.</p></div>
+  <blockquote><p>The problem wasn’t the number of steps. It was the number of high-stakes decisions on one screen, and the lack of clarity about what each decision might do to their auction.</p></blockquote>
+  <div class="text"><p>My answer to that was to split the form, so each screen asks for less. This is what I proposed:</p></div>
+  <figure><div class="maps"><div class="maphead"><h3>Before: 4 steps</h3><div></div><h3>After: 10 steps, numbered in order</h3></div><div class="maprow"><div class="old"><span class="n">1</span>Set contract duration</div><div class="to" aria-hidden="true">→</div><ul><li><span class="n">2</span>Contract period</li></ul></div><div class="maprow"><div class="old"><span class="n">2</span>Select lanes for auction</div><div class="to" aria-hidden="true">→</div><ul><li><span class="n">1</span>Lanes and ceiling price</li><li><span class="n">3</span>Charge unit and trip frequency</li><li><span class="n">5</span>Invite transporters</li></ul></div><div class="maprow"><div class="old"><span class="n">3</span>Set auction schedule</div><div class="to" aria-hidden="true">→</div><ul><li><span class="n">4</span>Trip commitment rule</li><li><span class="n">6</span>Auction schedule</li><li><span class="n">7</span>Extension rules</li><li><span class="n">8</span>Ranking logics</li><li><span class="n">9</span>Bid logics</li></ul></div><div class="maprow"><div class="old"><span class="n">4</span>Upload historical rates</div><div class="to" aria-hidden="true">→</div><ul><li><span class="n">10</span>Upload historical rates (optional)</li></ul></div></div>
+   <figcaption>Where each crowded step went.</figcaption></figure>
+  <div class="text"><p>My PM pushed back, and the concern was fair: more steps can look like more work. But short hadn’t made it easy.</p>
+   <p>So instead of arguing it out, or adding to the developers’ workload, <mark>I used Claude to build my version as a working variant</mark>. We tested it with users against the existing flow and let them speak for themselves. Going one step at a time, they were clearer every time about what to enter and what would happen next. It read less like a form and more like being onboarded.</p></div>
+  <div class="text"><p>Splitting the form was only the start. Three decisions made each step ask less.</p></div>
+ </section>
+
+ <section class="wrap" id="d1">
+  <div class="text">
+   <h2>Stop making people repeat themselves</h2>
+   <div class="block"><h3>What I did</h3><p>Now each transporter shows how well they match your routes and vehicle types, and one choice covers the whole auction. You can still invite anyone outside the recommendation.</p>
+    <p>For people who work in spreadsheets, lanes can come in through bulk upload, or straight from an existing RFQ (request for quotation).</p></div>
+  </div>
+  <figure class="compare" data-rest="0.5"><div class="mat"><div class="ba">
+ <div class="canvas" style="aspect-ratio:16/9">
+  <img class="layer" src="assets/cmp-tr-after.jpg" width="1920" height="1080" alt="After: one table of transporters with match percentages for the whole auction" loading="lazy">
+  <img class="layer before" src="assets/cmp-lanes-before.jpg" width="1920" height="1080" alt="Before: the first screen of the old lane step, with an Assign Transporters block under each route" loading="lazy">
+  
+  <div class="divider"><button type="button" class="grip" role="slider" aria-label="Before and after position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></button></div>
+ </div>
+</div></div>
+<div class="tabs"><button type="button" data-ba="0.94">Show before</button><button type="button" data-ba="0.06">Show after</button></div>
+<figcaption>Left of the handle: transporters chosen again under every route. Right: one table, one choice for the auction.</figcaption></figure>
+  <div class="text block"><h3>A lane that looks like a lane</h3><p>Now each lane is one row: site, route, vehicle type, trips and ceiling price. Charge unit and trip frequency are set once, in their own step.</p></div>
+  <figure class="compare" data-rest="0.5"><div class="mat"><div class="ba">
+ <div class="canvas" style="aspect-ratio:16/9">
+  <img class="layer" src="assets/cmp-lanes-after.jpg" width="1920" height="1080" alt="After: one row per lane with site, route, vehicle type, trips and ceiling price" loading="lazy">
+  <img class="layer before" src="assets/cmp-lanes-before.jpg" width="1920" height="1080" alt="Before: the old lane step, with several fields and a transporter block under each route" loading="lazy">
+  
+  <div class="divider"><button type="button" class="grip" role="slider" aria-label="Before and after position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></button></div>
+ </div>
+</div></div>
+<div class="tabs"><button type="button" data-ba="0.94">Show before</button><button type="button" data-ba="0.06">Show after</button></div>
+</figure>
+ </section>
+
+ <section class="wrap" id="d2">
+  <div class="text">
+   <h2>Show the consequence before the commitment</h2>
+   <div class="block"><h3>What I did</h3><p>Extension rules got their own step, with plainer wording, and common values filled in based on user feedback. Before moving on from the schedule, you see in one line how long the auction can actually run, such as 8 days, 5 hours, 39 minutes.</p></div>
+  </div>
+  <figure><div class="mat inset"><div class="clip" data-id="popdur"><video muted loop playsinline preload="none" poster="assets/popdur.jpg" width="1920" height="1080" aria-label="Total duration check"><source src="assets/popdur.mp4" type="video/mp4"></video><div class="ctl"><button type="button" class="pp" aria-label="Play clip: Total duration check" title="Play clip: Total duration check"><span class="i-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M8 5.5v13l11-6.5z"/></svg></span><span class="i-pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></span></button><button type="button" class="fs" aria-label="View full screen: Total duration check" title="View full screen: Total duration check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div></div></figure>
+  <div class="text block"><h3>A price gap you can see</h3><p>One extension rule depends on the gap between rank 1 and rank 2, and a percentage is hard to picture. This motion exploration draws the two prices and shows when the gap crosses the limit.</p></div>
+  <figure><div class="mat inset"><div class="clip" data-id="ext3"><video muted loop playsinline preload="none" poster="assets/ext3.jpg" width="1920" height="1080" aria-label="Gap between rank 1 and 2"><source src="assets/ext3.mp4" type="video/mp4"></video><div class="ctl"><button type="button" class="pp" aria-label="Play clip: Gap between rank 1 and 2" title="Play clip: Gap between rank 1 and 2"><span class="i-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M8 5.5v13l11-6.5z"/></svg></span><span class="i-pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></span></button><button type="button" class="fs" aria-label="View full screen: Gap between rank 1 and 2" title="View full screen: Gap between rank 1 and 2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div></div><figcaption>The gap passes the 30% limit, so the auction gets 30 more minutes.</figcaption></figure>
+  <div class="text block"><h3>Every field says what to enter, and what happens next</h3><p>Each field now says what to enter and what it changes. Drag to compare.</p></div>
+  <figure class="compare" data-rest="0.28"><div class="mat"><div class="ba">
+ <div class="canvas" style="aspect-ratio:16/9">
+  <img class="layer" src="assets/sched-after.jpg" width="1920" height="1080" alt="After: the schedule screen, where each field has a heading and a short explanation" loading="lazy">
+  <img class="layer before" src="assets/sched-before.jpg" width="1920" height="1080" alt="Before: the schedule screen, with bare labels and empty boxes" loading="lazy">
+  <span class="hl" data-n="0" style="left:29.01%;top:16.57%;width:31.61%;height:20.65%"></span><button type="button" class="pin" data-n="0" data-x="0.5906" style="left:59.06%;top:19.63%" aria-label="Note 1: Start date">1</button><span class="hl" data-n="1" style="left:61.46%;top:16.57%;width:31.61%;height:20.65%"></span><button type="button" class="pin" data-n="1" data-x="0.9151" style="left:91.51%;top:19.63%" aria-label="Note 2: Duration">2</button><span class="hl" data-n="2" style="left:29.01%;top:38.70%;width:31.61%;height:20.65%"></span><button type="button" class="pin" data-n="2" data-x="0.5906" style="left:59.06%;top:41.76%" aria-label="Note 3: End time">3</button>
+  <div class="divider"><button type="button" class="grip" role="slider" aria-label="Before and after position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></button></div>
+ </div>
+ <div class="notes" aria-live="polite"><div class="note" data-n="0" style="--x:30.73%;--y:36.67%"><b>Pick the date the auction begins.</b><span>Transporters can see it and start bidding from then.</span></div><div class="note" data-n="1" style="--x:62.71%;--y:36.67%"><b>Enter how long each lane stays open.</b><span>Extension rules can add time to this.</span></div><div class="note" data-n="2" style="--x:30.73%;--y:58.70%"><b>Pick the latest time a lane can close.</b><span>Auto extensions stop once it’s reached.</span></div></div>
+</div></div>
+<div class="tabs"><button type="button" data-ba="0.94">Show before</button><button type="button" data-ba="0.28">Show after</button></div>
+<figcaption>The auction schedule screen. On the after side, select a number to read what that field tells you.</figcaption></figure>
+ </section>
+
+ <section class="wrap" id="cues">
+  <div class="text"><h3>Dive deeper: more rules, played out</h3>
+   <p>I explored the same idea for other rules, played out right where you set them.</p></div>
+  <div class="cuegroup"><div class="cuegrid"><article class="cue"><div class="clip" data-id="duration"><video muted loop playsinline preload="none" poster="assets/duration.jpg" width="1920" height="1080" aria-label="Lane auction duration"><source src="assets/duration.mp4" type="video/mp4"></video><div class="ctl"><button type="button" class="pp" aria-label="Play clip: Lane auction duration" title="Play clip: Lane auction duration"><span class="i-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M8 5.5v13l11-6.5z"/></svg></span><span class="i-pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></span></button><button type="button" class="fs" aria-label="View full screen: Lane auction duration" title="View full screen: Lane auction duration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div><div class="txt"><h3>Lane auction duration</h3><p>Extensions stack up, then stop at the end time.</p></div></article><article class="cue"><div class="clip" data-id="minpct"><video muted loop playsinline preload="none" poster="assets/minpct.jpg" width="1920" height="1080" aria-label="Minimum trip commitment"><source src="assets/minpct.mp4" type="video/mp4"></video><div class="ctl"><button type="button" class="pp" aria-label="Play clip: Minimum trip commitment" title="Play clip: Minimum trip commitment"><span class="i-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M8 5.5v13l11-6.5z"/></svg></span><span class="i-pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></span></button><button type="button" class="fs" aria-label="View full screen: Minimum trip commitment" title="View full screen: Minimum trip commitment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div><div class="txt"><h3>Minimum trip commitment</h3><p>Too few trips, so the cheaper bid loses rank 1.</p></div></article></div><details><summary>Show 8 more motion cues</summary><div class="cuegrid"><article class="cue"><div class="clip" data-id="ext0"><video muted loop playsinline preload="none" poster="assets/ext0.jpg" width="1920" height="1080" aria-label="Any first bid"><source src="assets/ext0.mp4" type="video/mp4"></video><div class="ctl"><button type="button" class="pp" aria-label="Play clip: Any first bid" title="Play clip: Any first bid"><span class="i-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M8 5.5v13l11-6.5z"/></svg></span><span class="i-pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></span></button><button type="button" class="fs" aria-label="View full screen: Any first bid" title="View full screen: Any first bid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div><div class="txt"><h3>Any first bid</h3><p>A first bid lands and minutes are added.</p></div></article><article class="cue"><div class="clip" data-id="ext1"><video muted loop playsinline preload="none" poster="assets/ext1.jpg" width="1920" height="1080" aria-label="New rank 1 near the end"><source src="assets/ext1.mp4" type="video/mp4"></video><div class="ctl"><button type="button" class="pp" aria-label="Play clip: New rank 1 near the end" title="Play clip: New rank 1 near the end"><span class="i-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M8 5.5v13l11-6.5z"/></svg></span><span class="i-pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></span></button><button type="button" class="fs" aria-label="View full screen: New rank 1 near the end" title="View full screen: New rank 1 near the end"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div><div class="txt"><h3>New rank 1 near the end</h3><p>A late new rank 1 extends the auction.</p></div></article><article class="cue"><div class="clip" data-id="ext2"><video muted loop playsinline preload="none" poster="assets/ext2.jpg" width="1920" height="1080" aria-label="First bid near the end"><source src="assets/ext2.mp4" type="video/mp4"></video><div class="ctl"><button type="button" class="pp" aria-label="Play clip: First bid near the end" title="Play clip: First bid near the end"><span class="i-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M8 5.5v13l11-6.5z"/></svg></span><span class="i-pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></span></button><button type="button" class="fs" aria-label="View full screen: First bid near the end" title="View full screen: First bid near the end"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div><div class="txt"><h3>First bid near the end</h3><p>A first bid at the last moment adds time.</p></div></article><article class="cue"><div class="clip" data-id="ext4"><video muted loop playsinline preload="none" poster="assets/ext4.jpg" width="1920" height="1080" aria-label="Too few transporters"><source src="assets/ext4.mp4" type="video/mp4"></video><div class="ctl"><button type="button" class="pp" aria-label="Play clip: Too few transporters" title="Play clip: Too few transporters"><span class="i-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M8 5.5v13l11-6.5z"/></svg></span><span class="i-pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></span></button><button type="button" class="fs" aria-label="View full screen: Too few transporters" title="View full screen: Too few transporters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div><div class="txt"><h3>Too few transporters</h3><p>Miss the target and time is added.</p></div></article><article class="cue"><div class="clip" data-id="bidmode"><video muted loop playsinline preload="none" poster="assets/bidmode.jpg" width="1920" height="1080" aria-label="Fixed or free bidding"><source src="assets/bidmode.mp4" type="video/mp4"></video><div class="ctl"><button type="button" class="pp" aria-label="Play clip: Fixed or free bidding" title="Play clip: Fixed or free bidding"><span class="i-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M8 5.5v13l11-6.5z"/></svg></span><span class="i-pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></span></button><button type="button" class="fs" aria-label="View full screen: Fixed or free bidding" title="View full screen: Fixed or free bidding"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div><div class="txt"><h3>Fixed or free bidding</h3><p>Fixed steps compared with free entry.</p></div></article><article class="cue"><div class="clip" data-id="attempts"><video muted loop playsinline preload="none" poster="assets/attempts.jpg" width="1920" height="1080" aria-label="Maximum bid attempts"><source src="assets/attempts.mp4" type="video/mp4"></video><div class="ctl"><button type="button" class="pp" aria-label="Play clip: Maximum bid attempts" title="Play clip: Maximum bid attempts"><span class="i-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M8 5.5v13l11-6.5z"/></svg></span><span class="i-pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></span></button><button type="button" class="fs" aria-label="View full screen: Maximum bid attempts" title="View full screen: Maximum bid attempts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div><div class="txt"><h3>Maximum bid attempts</h3><p>Attempts run out, then bidding locks.</p></div></article><article class="cue"><div class="clip" data-id="rank"><video muted loop playsinline preload="none" poster="assets/rank.jpg" width="1920" height="1080" aria-label="Ranking visibility"><source src="assets/rank.mp4" type="video/mp4"></video><div class="ctl"><button type="button" class="pp" aria-label="Play clip: Ranking visibility" title="Play clip: Ranking visibility"><span class="i-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M8 5.5v13l11-6.5z"/></svg></span><span class="i-pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></span></button><button type="button" class="fs" aria-label="View full screen: Ranking visibility" title="View full screen: Ranking visibility"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div><div class="txt"><h3>Ranking visibility</h3><p>What transporters see with Yes or No.</p></div></article><article class="cue"><div class="clip" data-id="rfq"><video muted loop playsinline preload="none" poster="assets/rfq.jpg" width="1920" height="1080" aria-label="Lanes arriving from an RFQ"><source src="assets/rfq.mp4" type="video/mp4"></video><div class="ctl"><button type="button" class="pp" aria-label="Play clip: Lanes arriving from an RFQ" title="Play clip: Lanes arriving from an RFQ"><span class="i-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M8 5.5v13l11-6.5z"/></svg></span><span class="i-pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></span></button><button type="button" class="fs" aria-label="View full screen: Lanes arriving from an RFQ" title="View full screen: Lanes arriving from an RFQ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div><div class="txt"><h3>Lanes arriving from an RFQ</h3><p>RFQ lanes fill in one row at a time.</p></div></article></div></details></div>
+ </section>
+
+ <section class="wrap" id="d3">
+  <div class="text">
+   <h2>Progressive disclosure to show only what’s needed</h2>
+   <div class="block"><h3>What I did</h3><p>Each step opens with one decision. The detail stays hidden until your answer makes it relevant.</p></div>
+  </div>
+  <div class="cuegroup"><div class="cuegrid"><article class="cue"><div class="clip" data-id="rfq"><video muted loop playsinline preload="none" poster="assets/rfq.jpg" width="1920" height="1080" aria-label="The RFQ picker"><source src="assets/rfq.mp4" type="video/mp4"></video><div class="ctl"><button type="button" class="pp" aria-label="Play clip: The RFQ picker" title="Play clip: The RFQ picker"><span class="i-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M8 5.5v13l11-6.5z"/></svg></span><span class="i-pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></span></button><button type="button" class="fs" aria-label="View full screen: The RFQ picker" title="View full screen: The RFQ picker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div><div class="txt"><h3>Create auction</h3><p>Choose Fetch from RFQ to open the picker.</p></div></article><article class="cue"><div class="clip" data-id="minpct"><video muted loop playsinline preload="none" poster="assets/minpct.jpg" width="1920" height="1080" aria-label="The percentage field and a worked example"><source src="assets/minpct.mp4" type="video/mp4"></video><div class="ctl"><button type="button" class="pp" aria-label="Play clip: The percentage field and a worked example" title="Play clip: The percentage field and a worked example"><span class="i-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M8 5.5v13l11-6.5z"/></svg></span><span class="i-pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></span></button><button type="button" class="fs" aria-label="View full screen: The percentage field and a worked example" title="View full screen: The percentage field and a worked example"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div><div class="txt"><h3>Trip commitment</h3><p>Say yes, and the minimum field appears.</p></div></article><article class="cue"><div class="clip" data-id="ext1"><video muted loop playsinline preload="none" poster="assets/ext1.jpg" width="1920" height="1080" aria-label="An animated explanation of that rule"><source src="assets/ext1.mp4" type="video/mp4"></video><div class="ctl"><button type="button" class="pp" aria-label="Play clip: An animated explanation of that rule" title="Play clip: An animated explanation of that rule"><span class="i-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M8 5.5v13l11-6.5z"/></svg></span><span class="i-pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></span></button><button type="button" class="fs" aria-label="View full screen: An animated explanation of that rule" title="View full screen: An animated explanation of that rule"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div><div class="txt"><h3>Extension rules</h3><p>Switch on a rule to see it play out.</p></div></article><article class="cue"><div class="clip" data-id="bidmode"><video muted loop playsinline preload="none" poster="assets/bidmode.jpg" width="1920" height="1080" aria-label="Fixed or free bidding, each with an example"><source src="assets/bidmode.mp4" type="video/mp4"></video><div class="ctl"><button type="button" class="pp" aria-label="Play clip: Fixed or free bidding, each with an example" title="Play clip: Fixed or free bidding, each with an example"><span class="i-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M8 5.5v13l11-6.5z"/></svg></span><span class="i-pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></span></button><button type="button" class="fs" aria-label="View full screen: Fixed or free bidding, each with an example" title="View full screen: Fixed or free bidding, each with an example"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div><div class="txt"><h3>Bid logics</h3><p>Minimum decrement reveals the bid types.</p></div></article><article class="cue"><div class="clip" data-id="popdur"><video muted loop playsinline preload="none" poster="assets/popdur.jpg" width="1920" height="1080" aria-label="The total duration, as a check"><source src="assets/popdur.mp4" type="video/mp4"></video><div class="ctl"><button type="button" class="pp" aria-label="Play clip: The total duration, as a check" title="Play clip: The total duration, as a check"><span class="i-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M8 5.5v13l11-6.5z"/></svg></span><span class="i-pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></span></button><button type="button" class="fs" aria-label="View full screen: The total duration, as a check" title="View full screen: The total duration, as a check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div><div class="txt"><h3>Auction schedule</h3><p>Press Next to check the total duration.</p></div></article><article class="cue"><img class="shot" src="assets/history.jpg" width="1600" height="833" alt="Upload historical rates step with a row of rate fields for each lane" loading="lazy"><div class="txt"><h3>Historical rates</h3><p>Only an organisation’s first auction sees it.</p></div></article></div></div>
+  <div class="text"><p>The same applies to people: only an organisation’s first auction sees historical rates.</p>
+   <table class="users"><thead><tr><th scope="col">Who is creating</th><th scope="col">Previous design</th><th scope="col">New design</th></tr></thead><tbody>
+    <tr><th scope="row">Organisation’s first auction</th><td>Sees the step</td><td class="yes">Sees the step</td></tr>
+    <tr><th scope="row">First-time creator</th><td>Sees the step</td><td>Skips it</td></tr>
+    <tr><th scope="row">Experienced creator</th><td>Sees the step</td><td>Skips it</td></tr></tbody></table></div>
+ </section>
+
+ <section class="wrap" id="review">
+  <div class="text"><h2>Review it the way you’ll manage it</h2>
+   <p>Auctions are run from a list, so I made the review a list too. It’s the last chance to catch a mistyped value.</p>
+   <p>It cost something: the cards showed transporter names, and the list shows only how many there are.</p></div>
+  <figure class="compare" data-rest="0.5"><div class="mat"><div class="ba">
+ <div class="canvas" style="aspect-ratio:1600/986">
+  <img class="layer" src="assets/review-after.jpg" width="1600" height="986" alt="After: review screen as a list, one row per auction" loading="lazy">
+  <img class="layer before" src="assets/review-before.jpg" width="1600" height="986" alt="Before: review screen as a grid of cards grouped by route" loading="lazy">
+  
+  <div class="divider"><button type="button" class="grip" role="slider" aria-label="Before and after position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></button></div>
+ </div>
+</div></div>
+<div class="tabs"><button type="button" data-ba="0.94">Show before</button><button type="button" data-ba="0.06">Show after</button></div>
+<figcaption>Left of the handle: cards grouped by route, so comparing lanes meant jumping between boxes. Right: one row per auction, with sortable columns and an edit action.</figcaption></figure>
+  <figure class=""><div class="mat"><img class="shot" src="assets/review-manage.jpg" width="1600" height="986" alt="Live auction screen listing each auction as a row" loading="lazy"></div><figcaption>Managing it live: the same row shape, now with lowest bid, status and time left.</figcaption></figure>
+ </section>
+
+ <section class="wrap" id="film2">
+  <div class="text"><h2>The same auction, after the redesign</h2></div>
+  <figure class="film">
+    <div class="filmframe" data-src="proto/film2.html" data-title="Illustrated story with voiceover: creating the same auction in the redesigned flow"></div>
+  </figure>
+ </section>
+
+<section class="wrap" id="changed">
+  <div class="outcome"><h2>What changed</h2>
+   <div class="stats"><div><div class="num">≈40%</div><p>less time to create an auction, on average, across 8 users observed side by side.</p></div>
+   <div><div class="num">≈70%</div><p>fewer form-related support calls from new customers. This one is our estimate.</p></div></div>
+   <p class="after">I’ve since moved off the project. What I’d track next: where people abandon the flow, which step they drop at, and how many finish without help.</p></div>
+ </section>
+
+ <section class="wrap" id="final">
+  <div class="text"><h2>Final prototype</h2></div>
+  <figure class=""><div class="proto" data-src="proto/new.html" data-title="Redesigned ten-step flow">
+ <div class="frame"><img class="still" src="assets/new-still.jpg" width="1920" height="1000" alt="Redesigned ten-step flow, Contract Auctions screen" loading="lazy"></div>
+ <div class="protobar"><button type="button" class="full" hidden>Full screen</button><a href="proto/new.html" target="_blank" rel="noopener">Open prototype in a new tab</a></div>
+</div><figcaption>Same controls as above. In Try mode you can also switch who is creating.</figcaption></figure>
+ </section>
+
+ <section class="wrap first" id="learned">
+  <div class="text"><h2>What I took away</h2>
+   <p>I used to count steps and fields. Now I count decisions: how many someone faces at once, and whether they can see what each one will do.</p>
+   <p>If I picked this up again, I’d start with duplicating a past auction. Returning users shouldn’t have to start from zero.</p></div>
+    <div class="next"><a href="../index.html">Back to all work</a> · <a href="mailto:ritesh.cbcs@gmail.com">ritesh.cbcs@gmail.com</a></div>
+ </section>
+</main>
+<footer class="wrap">Product screens are recreated prototypes with sample data. The motion cues are prototype explorations and have not been measured with users.</footer>
+<div id="viewer" role="dialog" aria-modal="true" aria-labelledby="vt" hidden>
+ <div class="vhead"><p><b id="vt"></b> <span id="vd"></span></p><button type="button" id="vclose">Close</button></div>
+ <video id="vv" muted playsinline controls loop></video>
+ <div class="vfoot"><button type="button" id="vprev">Previous</button><span id="vn" aria-live="polite"></span><button type="button" id="vnext">Next</button></div>
+</div>
+
+<script>const REEL={"order": ["rfq", "minpct", "duration", "popdur", "ext0", "ext1", "ext2", "ext3", "ext4", "rank", "bidmode", "attempts"], "info": {"duration": ["Lane auction duration", "Base time fills, extensions stack on, then stop at the maximum end time."], "popdur": ["Total duration check", "Your own start and end dates, with the total spelled out."], "ext0": ["Any first bid", "A first bid lands and minutes are added to the end."], "ext1": ["New rank 1 near the end", "The final window is shaded; a new rank 1 inside it extends the auction."], "ext2": ["First bid near the end", "No bids so far, then one inside the shaded window."], "ext3": ["Gap between rank 1 and 2", "Two price bars move apart until the gap crosses the limit."], "ext4": ["Too few transporters", "Seats fill, stop short of the target, and time is added."], "minpct": ["Minimum trip commitment", "The cheaper bidder commits too few trips, so the other one gets rank 1."], "bidmode": ["Fixed or free bidding", "Fixed steps move by a set amount; free entry takes any amount."], "attempts": ["Maximum bid attempts", "Attempts are used up one by one, then bidding locks."], "rank": ["Ranking visibility", "Yes and No side by side, from the transporter\u2019s side."], "rfq": ["Lanes arriving from an RFQ", "Placeholder rows fill in one by one with a count."]}, "reel": ["rfq", "minpct", "popdur", "ext1", "ext4", "bidmode"]};
+document.querySelectorAll('.compare').forEach(root=>{
+ const ba=root.querySelector('.ba'),canvas=root.querySelector('.canvas'),grip=root.querySelector('.grip');
+ const pins=[...root.querySelectorAll('.pin')],hls=[...root.querySelectorAll('.hl')],notes=[...root.querySelectorAll('.note')];
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const REST=+root.dataset.rest;
+ let pos=1,cur=0,touched=false,seen=false,raf=0,timer=0;
+ const paint=()=>{
+  ba.style.setProperty('--pos',(pos*100).toFixed(2)+'%');
+  grip.setAttribute('aria-valuenow',Math.round(pos*100));
+  grip.setAttribute('aria-valuetext',Math.round(pos*100)+'% before');
+  pins.forEach((p,k)=>{const open=+p.dataset.x>pos+.01;p.hidden=!open;
+   const on=open&&k===cur;p.classList.toggle('on',on);hls[k].classList.toggle('on',on);notes[k].classList.toggle('on',on)});
+ };
+ /* if the chosen note is covered by the before side, move to one that is showing */
+ const set=v=>{pos=Math.min(1,Math.max(0,v));if(pins.length&&+pins[cur].dataset.x<=pos+.01){const k=pins.findIndex(p=>+p.dataset.x>pos+.01);if(k>=0)cur=k}paint()};
+ const glide=(to,ms)=>{cancelAnimationFrame(raf);if(still)return set(to);const from=pos,t0=performance.now();
+  const step=t=>{const q=Math.min(1,Math.max(0,(t-t0)/ms));set(from+(to-from)*(q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2));if(q<1)raf=requestAnimationFrame(step)};
+  raf=requestAnimationFrame(step)};
+ const take=()=>{touched=true;cancelAnimationFrame(raf)};
+ const at=e=>{const r=canvas.getBoundingClientRect();set((e.clientX-r.left)/r.width)};
+ let drag=false;
+ canvas.addEventListener('pointerdown',e=>{if(e.target.closest('.pin'))return;take();drag=true;try{canvas.setPointerCapture(e.pointerId)}catch(_){}at(e)});
+ canvas.addEventListener('pointermove',e=>{if(drag)at(e)});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(n=>canvas.addEventListener(n,()=>drag=false));
+ grip.addEventListener('keydown',e=>{const d={ArrowLeft:-.05,ArrowDown:-.05,ArrowRight:.05,ArrowUp:.05,Home:-1,End:1}[e.key];if(d){e.preventDefault();take();set(pos+d)}});
+ let picked=false;
+ pins.forEach((p,k)=>p.addEventListener('click',()=>{take();picked=true;cur=k;paint()}));
+ root.querySelectorAll('[data-ba]').forEach(b=>b.addEventListener('click',()=>{take();glide(+b.dataset.ba,700)}));
+ paint();
+ new IntersectionObserver(([en])=>{
+  clearInterval(timer);
+  if(!en.isIntersecting)return;
+  if(!seen){seen=true;setTimeout(()=>{if(!touched)glide(REST,2200)},900)}
+  if(!still)timer=setInterval(()=>{if(picked||drag)return;for(let n=1;n<=pins.length;n++){const k=(cur+n)%pins.length;if(+pins[k].dataset.x>pos+.01){cur=k;paint();break}}},3800);
+ },{threshold:.5}).observe(canvas);
+});
+
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const src=i=>'assets/'+i+'.mp4',poster=i=>'assets/'+i+'.jpg',$=s=>document.querySelector(s);
+let viewing=false;
+const resume=[];
+document.querySelectorAll('.clip').forEach(c=>{
+ const v=c.querySelector('video'),b=c.querySelector('.pp'),name=v.getAttribute('aria-label');
+ let stopped=still,seen=false;
+ const label=()=>{const p=!v.paused,t=(p?'Pause':'Play')+' clip: '+name;b.classList.toggle('on',p);b.setAttribute('aria-label',t);b.title=t};
+ const sync=()=>{if(seen&&!stopped&&!viewing)v.play().catch(()=>{});else v.pause()};
+ v.addEventListener('play',label);v.addEventListener('pause',label);
+ b.addEventListener('click',()=>{stopped=!v.paused;sync()});
+ [v,c.querySelector('.fs')].forEach(el=>el.addEventListener('click',()=>openViewer(c.dataset.id,c.querySelector('.fs'))));
+ new IntersectionObserver(es=>es.forEach(e=>{seen=e.isIntersecting;sync()}),{threshold:.35}).observe(c);
+ resume.push(sync);
+});
+
+/* hero showreel: full screen, zoom to the cue, back to full screen */
+const O=REEL.order,R=REEL.reel,vids=[...document.querySelectorAll('.screen video')],playBtn=$('#rplay'),screen=$('.screen');
+let at=0,front=0,reelStopped=still,reelSeen=true,hold=0;
+const cur=()=>vids[front];
+const reelSync=()=>{if(reelSeen&&!reelStopped&&!viewing&&!document.hidden)cur().play().catch(()=>{});else{cur().pause();clearTimeout(hold)}};
+const reelLabel=()=>{const t=reelStopped?'Play':'Pause';playBtn.classList.toggle('on',!reelStopped);playBtn.setAttribute('aria-label',t);playBtn.title=t};
+function show(k){
+ clearTimeout(hold);at=(k+R.length)%R.length;
+ const old=cur(),next=vids[1-front];front=1-front;
+ old.pause();next.poster='assets/reel-'+R[at]+'.jpg';next.src='assets/reel-'+R[at]+'.mp4';next.removeAttribute('aria-hidden');old.setAttribute('aria-hidden','true');
+ next.classList.add('on');old.classList.remove('on');screen.setAttribute('aria-label','View full screen: '+REEL.info[R[at]][0]);reelSync();
+}
+vids.forEach(v=>v.addEventListener('ended',()=>{if(v===cur()&&!reelStopped&&!viewing)hold=setTimeout(()=>show(at+1),150)}));
+$('#rprev').addEventListener('click',()=>show(at-1));$('#rnext').addEventListener('click',()=>show(at+1));
+playBtn.addEventListener('click',()=>{reelStopped=!reelStopped;reelLabel();if(!reelStopped&&cur().ended)show(at+1);else reelSync()});
+[screen,$('#rfull')].forEach(el=>el.addEventListener('click',()=>openViewer(R[at],el)));
+new IntersectionObserver(es=>es.forEach(e=>{reelSeen=e.isIntersecting;reelSync()}),{threshold:.25}).observe(screen);
+document.addEventListener('visibilitychange',reelSync);
+resume.push(reelSync);reelLabel();
+
+/* full-screen viewer, shared by every animation */
+const viewer=$('#viewer'),vv=$('#vv');let vi=0,from=null;
+const outside=()=>[...document.body.children].filter(e=>e!==viewer&&e.tagName!=='SCRIPT');
+function load(k){vi=(k+O.length)%O.length;const i=O[vi];vv.poster=poster(i);vv.src=src(i);vv.setAttribute('aria-label',REEL.info[i][0]);
+ $('#vt').textContent=REEL.info[i][0];$('#vd').textContent=REEL.info[i][1];$('#vn').textContent=(vi+1)+' of '+O.length;vv.play().catch(()=>{})}
+function openViewer(id,opener){
+ viewing=true;from=opener;resume.forEach(f=>f());
+ viewer.hidden=false;outside().forEach(e=>e.inert=true);document.documentElement.style.overflow='hidden';
+ load(O.indexOf(id));$('#vclose').focus();
+ if(viewer.requestFullscreen)viewer.requestFullscreen().catch(()=>{});
+}
+function closeViewer(){
+ if(!viewing)return;viewing=false;vv.pause();viewer.hidden=true;outside().forEach(e=>e.inert=false);document.documentElement.style.overflow='';
+ if(document.fullscreenElement===viewer)document.exitFullscreen().catch(()=>{});
+ if(from)from.focus({preventScroll:true});resume.forEach(f=>f());
+}
+$('#vclose').addEventListener('click',closeViewer);$('#vprev').addEventListener('click',()=>load(vi-1));$('#vnext').addEventListener('click',()=>load(vi+1));
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)closeViewer()});
+addEventListener('keydown',e=>{if(!viewing)return;if(e.key==='Escape')closeViewer();else if(e.target!==vv&&e.key==='ArrowRight')load(vi+1);else if(e.target!==vv&&e.key==='ArrowLeft')load(vi-1)});
+document.querySelectorAll('.proto').forEach(p=>{
+ const frame=p.querySelector('.frame'),full=p.querySelector('.full');let f=null,on=false;
+ const tell=()=>f&&f.contentWindow&&f.contentWindow.postMessage({type:'vis',on:(on&&!viewing&&!document.hidden)||document.fullscreenElement===f},'*');
+ const make=()=>{if(f)return;f=document.createElement('iframe');f.src=p.dataset.src;f.title=p.dataset.title;f.allow='fullscreen';
+  f.addEventListener('load',tell);frame.appendChild(f);if(document.fullscreenEnabled)full.hidden=false};
+ new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){make();o.disconnect()}},{rootMargin:'400px'}).observe(frame);
+ new IntersectionObserver(es=>es.forEach(e=>{on=e.isIntersecting;tell()}),{threshold:.35}).observe(frame);
+ document.addEventListener('visibilitychange',tell);document.addEventListener('fullscreenchange',tell);resume.push(tell);
+ full.addEventListener('click',()=>{f&&f.requestFullscreen().catch(()=>{})});
+});
+document.querySelectorAll('.filmframe').forEach(holder=>{
+ let f=null,on=false;
+ const tell=()=>f&&f.contentWindow&&f.contentWindow.postMessage({type:'vis',on:on&&!viewing&&!document.hidden},'*');
+ const make=()=>{if(f)return;f=document.createElement('iframe');f.src=holder.dataset.src;f.title=holder.dataset.title||'Illustrated story with voiceover: creating an auction on the old form';f.allow='autoplay';
+  f.addEventListener('load',tell);holder.appendChild(f)};
+ holder.addEventListener('mouseleave',()=>f&&f.contentWindow&&f.contentWindow.postMessage({type:'leave'},'*'));
+ new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){make();o.disconnect()}},{rootMargin:'400px'}).observe(holder);
+ new IntersectionObserver(es=>es.forEach(e=>{on=e.intersectionRatio>=.5;tell()}),{threshold:[0,.5]}).observe(holder);
+ document.addEventListener('visibilitychange',tell);resume.push(tell);
+});
+const rail=document.querySelector('.rail'),links=[...rail.querySelectorAll('a')];
+const spy=()=>{const mid=innerHeight*.4;let on=null;links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s.getBoundingClientRect().top<mid)on=a});
+ links.forEach(a=>a.setAttribute('aria-current',a===on));
+ const wide=[...document.querySelectorAll('.film,.outcome,.proto,.mat,.stage,.two,.problems,.cuegroup')].some(e=>{const r=e.getBoundingClientRect();return r.top<innerHeight*.75&&r.bottom>innerHeight*.25&&r.left<rail.getBoundingClientRect().right+8});
+ rail.classList.toggle('off',!on||wide)};
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy();
+</script>
+<script src="../assets/nav-dock.js"></script>
+</body>
+</html>

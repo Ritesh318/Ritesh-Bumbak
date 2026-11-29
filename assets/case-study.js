@@ -38,3 +38,12 @@ let ticking=false;
 function onScroll(){ticking=false;navWrap.classList.toggle("is-scrolled",scrollY>8)}
 addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 })();
+
+/* old/new comparison tabs: the live prototype loads on first open */
+document.querySelectorAll("[data-cmp]").forEach(fig=>{
+  const tabs=fig.querySelectorAll("[data-tab]"),panes=fig.querySelectorAll("[data-pane]");
+  tabs.forEach(t=>t.addEventListener("click",()=>{
+    tabs.forEach(b=>b.setAttribute("aria-selected",String(b===t)));
+    panes.forEach(p=>{const on=p.dataset.pane===t.dataset.tab;p.hidden=!on;if(on){const f=p.querySelector("iframe[data-src]");if(f){f.src=f.dataset.src;f.removeAttribute("data-src")}}});
+  }));
+});

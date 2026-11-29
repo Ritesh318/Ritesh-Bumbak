@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One auction, before the redesign</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#DCE8F7}
+#view{position:fixed;inset:0}
+#stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;overflow:hidden;font-family:'Source Sans 3',system-ui,sans-serif}
+.shot{position:absolute;inset:0;display:none}
+.shot.on{display:block}
+svg.full{position:absolute;inset:0;width:1600px;height:900px;display:block}
+text{font-family:'Source Sans 3',system-ui,sans-serif}
+.lap{position:absolute;transform-origin:50% 50%}
+.bezel{position:absolute;left:-22px;top:-22px;right:-22px;bottom:-26px;background:#2B3140;border-radius:22px}
+.scr{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;background:#fff}
+.world{position:absolute;left:0;top:0;width:1920px;transform-origin:0 0}
+.world>img{display:block;width:1920px}
+.patch{position:absolute;overflow:hidden}
+.patch img{position:absolute;width:1920px;max-width:none}
+.ring{position:absolute;border:4px solid #E4572E;border-radius:10px}
+.typed{position:absolute;background:#fff;border:2px solid #126FDD;border-radius:4px;font:500 19px/42px Roboto,Arial,sans-serif;color:#111;padding-left:14px;white-space:nowrap}
+.caret{display:inline-block;width:2px;height:24px;background:#126FDD;vertical-align:-4px;margin-left:2px}
+.cur{position:absolute;left:0;top:0;width:30px;height:36px;transform-origin:0 0}
+#cap{position:fixed;left:8px;right:8px;bottom:max(74px,9vh);display:flex;justify-content:center;pointer-events:none;transition:bottom .2s}
+#cap span{background:rgba(27,26,24,.94);color:#fff;font:600 clamp(12px,1.9vw,22px)/1.3 'Source Sans 3',system-ui,sans-serif;padding:.35em .85em;border-radius:8px;text-align:center}
+button{font-family:'Source Sans 3',system-ui,sans-serif;cursor:pointer;border:0;color:#fff;background:transparent}
+button svg{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+button:focus-visible{outline:3px solid #7FB8F5;outline-offset:2px}
+#ctl{position:fixed;left:50%;bottom:14px;transform:translate(-50%,6px);display:flex;gap:4px;padding:5px;background:rgba(27,26,24,.94);border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+#ctl button{width:42px;height:38px;border-radius:8px;display:grid;place-items:center}
+#ctl button:hover{background:rgba(255,255,255,.16)}
+#prog{position:fixed;left:0;right:0;bottom:0;height:4px;background:rgba(27,26,24,.22);opacity:0;transition:opacity .2s}
+#prog i{display:block;height:100%;width:0;background:#E4572E}
+body.ui #ctl{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+body.ui #prog{opacity:1}
+#ctl:has(:focus-visible){opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.i-play,.i-loud{display:none}
+body.paused .i-play,body.sound .i-loud{display:block}
+body.paused .i-pause,body.sound .i-muted{display:none}
+#soundchip{position:fixed;right:12px;top:12px;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 11px;border-radius:999px;background:rgba(27,26,24,.94);font-size:15px}
+#soundchip b{font-weight:600}
+body.sound #soundchip{display:none}
+@media(max-width:600px){#soundchip{right:6px;top:6px;padding:6px}#soundchip b{display:none}#soundchip svg{width:18px;height:18px}
+ #ctl{bottom:7px;padding:2px;gap:0}#ctl button{width:34px;height:30px}#ctl svg{width:17px;height:17px}#cap{bottom:6px}body.ui #cap{bottom:48px}}
+</style>
+</head>
+<body>
+<div id="view"><div id="stage" role="img" aria-label="Animated story: a procurement manager tries to create an auction on the old form, gets overwhelmed and calls support."><div id="shots"></div></div></div>
+<div id="cap"><span></span></div>
+<button type="button" id="soundchip" aria-label="Turn the voiceover on"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l5 6M22 9l-5 6"/></svg><b>Play with sound</b></button>
+<div id="ctl" role="group" aria-label="Story controls">
+ <button type="button" data-c="step" data-v="-1" aria-label="Previous shot" title="Previous shot"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5l-10 7 10 7z"/></svg></button>
+ <button type="button" data-c="toggle" id="bplay" aria-label="Pause" title="Pause"><svg viewBox="0 0 24 24"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M7 4l13 8-13 8z"/></svg></button>
+ <button type="button" data-c="step" data-v="1" aria-label="Next shot" title="Next shot"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></button>
+ <button type="button" data-c="replay" aria-label="Replay" title="Replay"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/></svg></button>
+ <button type="button" data-c="sound" id="bsound" aria-label="Turn the voiceover on" title="Voiceover"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="i-muted" d="M17 9l5 6M22 9l-5 6"/><path class="i-loud" d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+</div>
+<div id="prog" aria-hidden="true"><i></i></div>
+<audio id="vo" preload="auto"></audio>
+<script>
+(()=>{
+const IMG=n=>`../assets/film-${n}.jpg`;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const out=t=>1-Math.pow(1-t,3);
+const p=(u,a,b)=>ease(clamp((u-a)/(b-a)));
+const lerp=(a,b,t)=>a+(b-a)*t;
+/* keyframes: [[time, v1, v2, ...], ...] */
+function key(k,u){if(u<=k[0][0])return k[0].slice(1);for(let i=1;i<k.length;i++)if(u<=k[i][0]){const a=k[i-1],b=k[i],t=ease((u-a[0])/(b[0]-a[0]));return a.slice(1).map((v,j)=>lerp(v,b[j+1],t))}return k[k.length-1].slice(1)}
+
+/* ---------- the character (original, flat vector) ---------- */
+const SKIN='#C98D66',SKIND='#B67A55',HAIR='#23201B',SHIRT='#0E5FB8',SHIRTD='#0B4D96';
+const POSE={ /* left elbow, left hand, right elbow, right hand (neck = 0,0) */
+ rest:[-132,172,-112,226,132,172,112,226],
+ type:[-152,170,-68,212,152,170,68,212],
+ typeB:[-152,170,-70,200,152,170,66,220],
+ hold:[-150,160,-92,150,150,160,92,150],
+ rub:[-140,176,-96,222,184,50,62,-134],
+ collar:[-140,176,-96,222,160,132,38,18],
+ head:[-168,150,-86,-86,168,150,86,-86],
+ phone:[-140,176,-96,222,176,92,102,-82]
+};
+const mix=(a,b,t)=>POSE[a].map((v,i)=>lerp(v,POSE[b][i],t));
+const arm=(sx,sy,ex,ey,hx,hy)=>`<path d="M${sx} ${sy}L${ex} ${ey}" stroke="${SHIRTD}" stroke-width="56" stroke-linecap="round" fill="none"/><path d="M${ex} ${ey}L${lerp(ex,hx,.8)} ${lerp(ey,hy,.8)}" stroke="${SHIRT}" stroke-width="46" stroke-linecap="round" fill="none"/>`;
+const hand=(x,y,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r})" stroke="#9C6043" stroke-width="3.5" stroke-linecap="round"><rect x="-27" y="-25" width="54" height="50" rx="23" fill="${SKIN}"/><path d="M-10 -24v22M6 -24v24M20 -17v15" fill="none"/></g>`;
+function head(f){
+ const {brow=0,mouth=.5,eye=1,look=0,lookY=0,sweat=0,open=0}=f;  /* brow: 0 calm, 1 worried. mouth: 1 smile, -1 frown */
+ const by=-124;
+ const eyes=[-30,30].map(x=>eye<.15?`<path d="M${x-9} -102h18" stroke="${HAIR}" stroke-width="4" stroke-linecap="round"/>`
+   :`<ellipse cx="${x}" cy="-102" rx="12" ry="${11*eye}" fill="#fff"/><circle cx="${x+look*5}" cy="${-102+lookY*4}" r="${6.2*Math.min(1,eye)}" fill="${HAIR}"/>`).join('');
+ const brows=`<path d="M-46 ${by+brow*5}L-15 ${by-brow*11}" /><path d="M46 ${by+brow*5}L15 ${by-brow*11}"/>`;
+ const my=-52;
+ const m=open>0?`<ellipse cx="0" cy="${my+2}" rx="${12+open*3}" ry="${4+open*9}" fill="#5A2E22"/>`
+   :`<path d="M-22 ${my-mouth*4}Q0 ${my+mouth*18} 22 ${my-mouth*4}" fill="none" stroke="#5A2E22" stroke-width="5" stroke-linecap="round"/>`;
+ return `<circle cx="-82" cy="-96" r="17" fill="${SKIND}"/><circle cx="82" cy="-96" r="17" fill="${SKIND}"/>
+ <path d="M-82 -112C-82 -166 -48 -188 0 -188S82 -166 82 -112V-88C82 -34 44 -6 0 -6S-82 -34 -82 -88Z" fill="${SKIN}"/>
+ <path d="M-86 -104C-100 -178 -50 -212 4 -208C66 -208 100 -170 86 -104C80 -128 74 -142 62 -150C30 -132 -24 -142 -50 -158C-58 -140 -74 -128 -80 -112Z" fill="${HAIR}"/>
+ <path d="M-62 -58C-54 -16 -26 -6 0 -6S54 -16 62 -58C46 -34 28 -30 0 -32S-46 -34 -62 -58Z" fill="${HAIR}" opacity=".1"/>
+ ${eyes}<g fill="none" stroke="${HAIR}" stroke-width="8" stroke-linecap="round">${brows}</g>
+ <path d="M2 -96L-7 -74Q0 -69 9 -73" fill="none" stroke="${SKIND}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>${m}
+ ${sweat>0?`<g opacity="${clamp(sweat)}" fill="#8FC3F2"><path d="M60 ${-150+sweat*20}q14 20 0 28q-14-8 0-28"/><path d="M-66 ${-134+sweat*14}q10 15 0 21q-10-6 0-21"/></g>`:''}`;
+}
+/* o: pose array, face, tilt, lean, loose */
+function man(o){
+ const a=o.pose,f=o.face||{},tilt=o.tilt||0,dy=o.dy||0,loose=o.loose||0;
+ const front=a[7]<40||a[3]<40; /* hands near the face are drawn over the head */
+ const hands=hand(a[2],a[3],a[3]<150?30:0)+hand(a[6],a[7],a[7]<150?-35:0);
+ const L=arm(-96,50,a[0],a[1],a[2],a[3]),Rr=arm(96,50,a[4],a[5],a[6],a[7]);
+ return `<g transform="translate(0 ${dy})">
+ <path d="M-122 300V92C-122 34 -80 6 -34 0H34C80 6 122 34 122 92V300Z" fill="${SHIRT}"/>
+ <path d="M-30 -30h60v40q-30 26-60 0Z" fill="${SKIND}"/>
+ <path d="M-34 0L0 ${34+loose*14}L34 0L${46+loose*8} 22L${14+loose*10} ${48+loose*12}L0 ${34+loose*14}L${-14-loose*10} ${48+loose*12}L${-46-loose*8} 22Z" fill="#fff"/>
+ <path d="M-9 ${38+loose*20}h18l8 ${112}l-17 22l-17-22Z" fill="#1B2A4A"/>
+ ${front?'':L+Rr}
+ <g transform="rotate(${tilt} 0 -20)">${head(f)}</g>
+ ${front?L+Rr:''}
+ ${o.phone?`<g transform="translate(${a[6]+4} ${a[7]-18}) rotate(14)"><rect x="-17" y="-44" width="34" height="76" rx="9" fill="#1B1A18"/></g>`:''}
+ ${hands}</g>`;
+}
+const blink=u=>(u%2.7>2.58)?0:1;
+
+/* ---------- office ---------- */
+function office(dusk){
+ const wall=dusk?'#BFCDE6':'#DCE8F7',sky=dusk?'#F2B880':'#BFE0FF';
+ return `<rect width="1600" height="900" fill="${wall}"/>
+ <g><rect x="110" y="90" width="420" height="330" rx="12" fill="#fff"/><rect x="126" y="106" width="388" height="298" fill="${sky}"/>
+  <rect x="126" y="330" width="388" height="74" fill="${dusk?'#8B93A8':'#A9B8C9'}"/>
+  <g transform="translate(150 282)"><rect width="104" height="50" rx="4" fill="#fff"/><path d="M104 14h28l18 18v18h-46Z" fill="#0B3C78"/><circle cx="24" cy="54" r="11" fill="#2B3140"/><circle cx="86" cy="54" r="11" fill="#2B3140"/><circle cx="132" cy="54" r="11" fill="#2B3140"/></g>
+  <g transform="translate(346 296) scale(.8)"><rect width="104" height="50" rx="4" fill="#E4572E"/><path d="M104 14h28l18 18v18h-46Z" fill="#0B3C78"/><circle cx="24" cy="54" r="11" fill="#2B3140"/><circle cx="86" cy="54" r="11" fill="#2B3140"/><circle cx="132" cy="54" r="11" fill="#2B3140"/></g>
+  <path d="M320 106v298M126 250h388" stroke="#fff" stroke-width="10"/></g>
+ <g transform="translate(1090 100)"><rect width="190" height="190" rx="10" fill="#fff"/><rect width="190" height="46" rx="10" fill="#A3324A"/>
+  ${[0,1,2,3].map(r=>[0,1,2,3,4].map(c=>`<rect x="${20+c*32}" y="${64+r*28}" width="22" height="16" rx="3" fill="#E6E4E0"/>`).join('')).join('')}<circle cx="127" cy="128" r="20" fill="none" stroke="#E4572E" stroke-width="6"/></g>
+ <g transform="translate(1400 150)"><circle r="54" fill="#fff"/><circle r="54" fill="none" stroke="#2B3140" stroke-width="8"/><path d="${dusk?'M0 0V-36M0 0L-6 28':'M0 0V-36M0 0L26 -12'}" stroke="#2B3140" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+ <rect x="1300" y="390" width="230" height="16" rx="6" fill="#8A93A3"/><rect x="1324" y="316" width="34" height="74" fill="#0E5FB8"/><rect x="1362" y="330" width="28" height="60" fill="#E4572E"/><rect x="1394" y="310" width="36" height="80" fill="#2F8F6B"/>
+ <g transform="translate(60 640)"><path d="M0 0q-30-90 10-150q20 60 10 150M14 0q40-110 96-120q-20 70-82 120M8 0q-70-60-60-130q55 30 66 130" fill="#2F8F6B"/><path d="M-34 -4h90l-12 78h-66Z" fill="#E4572E"/></g>`;
+}
+function desk(){return `<rect x="0" y="676" width="1600" height="30" rx="4" fill="#B07F54"/><rect x="0" y="706" width="1600" height="194" fill="#9A6B45"/>`}
+const lidBack=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M0 0L22 -170Q24 -184 38 -184H292Q306 -184 304 -170L282 0Z" fill="#3A4150"/><circle cx="152" cy="-92" r="15" fill="#8A93A3"/><rect x="-40" y="-8" width="362" height="14" rx="7" fill="#8A93A3"/></g>`;
+const papers=(x,y,n)=>`<g transform="translate(${x} ${y})">${Array.from({length:n},(_,i)=>`<rect x="${(i%2)*10-5}" y="${-i*11}" width="190" height="10" rx="3" fill="${i%3?'#fff':'#EEF1F5'}" stroke="#C9D3E0"/>`).join('')}</g>`;
+const mug=(x,y,steam,u)=>`<g transform="translate(${x} ${y})">${steam?`<path d="M18 -62q${Math.sin(u*3)*10} -18 0 -34M40 -62q${Math.cos(u*3)*10} -18 0 -34" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>`:''}<rect y="-52" width="60" height="52" rx="8" fill="#fff"/><path d="M60 -42q26 0 22 18t-22 12" stroke="#fff" stroke-width="8" fill="none"/></g>`;
+
+/* ---------- laptop screen with a zooming camera ---------- */
+function laptop(root,x,y,w){
+ const h=w*9/16;
+ const el=document.createElement('div');el.className='lap';
+ el.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
+ el.innerHTML='<div class="bezel"></div><div class="scr"><div class="world"></div></div>';
+ root.appendChild(el);
+ const world=el.querySelector('.world'),s=w/1920;
+ return{el,world,
+  /* centre (cx,cy) of the 1920-wide screen image, zoom z */
+  cam(cx,cy,z,H=1080){const vw=1920/z,vh=1080/z;cx=clamp(cx,vw/2,1920-vw/2);cy=clamp(cy,vh/2,H-vh/2);
+   world.style.transform=`scale(${s*z}) translate(${-(cx-vw/2)}px,${-(cy-vh/2)}px)`}};
+}
+const el=(parent,html)=>{const t=document.createElement('div');t.innerHTML=html;const e=t.firstElementChild;parent.appendChild(e);return e};
+const img=(world,n)=>el(world,`<img src="${IMG(n)}" alt="">`);
+const patch=(world,n,x,y,w,h)=>el(world,`<div class="patch" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><img src="${IMG(n)}" style="left:${-x}px;top:${-y}px" alt=""></div>`);
+const cursor=world=>el(world,`<div class="cur"><svg width="30" height="36" viewBox="0 0 20 24"><path d="M1 1v18l4.6-4.2 3 7.4 3.4-1.4-3-7.2H15z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg></div>`);
+const move=(c,k,u,z=1)=>{const[x,y]=key(k,u);c.style.transform=`translate(${x}px,${y}px) scale(${1/Math.sqrt(z)*1.15})`};
+/* POV: his hands on the keyboard under the screen */
+function hands(root){
+ const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','full');root.appendChild(s);
+ return u=>{const a=Math.sin(u*13)*5,b=Math.cos(u*11)*5;
+  const h=(x,dx,dy)=>`<g transform="translate(${x+dx} ${858+dy})"><path d="M-70 90Q-66 20 -22 4H34Q74 20 80 90Z" fill="${SKIN}"/><g fill="${SKIN}">${[-42,-16,10,36].map((fx,i)=>`<rect x="${fx}" y="${-28+(i%2)*(-8)}" width="23" height="62" rx="11.5"/>`).join('')}</g><path d="M-86 92h182v60h-182Z" fill="${SHIRT}"/></g>`;
+  s.innerHTML=`<path d="M196 699H1404L1560 900H40Z" fill="#8A93A3"/><rect x="196" y="697" width="1208" height="11" rx="5" fill="#A8B0BE"/><g fill="#737C8D">${[0,1,2,3].map(r=>Array.from({length:18},(_,i)=>`<rect x="${442+i*40-r*5}" y="${728+r*30}" width="32" height="22" rx="4"/>`).join('')).join('')}</g>${h(250,a*.4,a)}${h(1350,b*.4,b)}`;}
+}
+function pov(root){
+ root.style.background='#DCE8F7';
+ const lap=laptop(root,232,34,1136);
+ return{lap,hands:hands(root)};
+}
+function svg(root,cls='full'){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class',cls);s.setAttribute('viewBox','0 0 1600 900');root.appendChild(s);return s}
+const bubble=(x,y,t,o,rot=0)=>o<=0?'':`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${.7+.3*out(clamp(o))})" opacity="${clamp(o)}"><rect x="${-t.length*9-26}" y="-34" width="${t.length*18+52}" height="68" rx="34" fill="#fff" stroke="#A3324A" stroke-width="4"/><text text-anchor="middle" y="12" font-size="36" font-weight="600" fill="#A3324A">${t}</text></g>`;
+
+/* ---------- shots ---------- */
+const SHOTS=[];
+const shot=(id,dur,still,cap,build)=>SHOTS.push({id,dur,still,cap,build});
+
+/* 1. wide: he sits down */
+shot('wide',4,3,"You’re a procurement manager. You have an auction to create.",root=>{
+ const s=svg(root);
+ return u=>{
+  const sit=p(u,.1,1.2),z=1+.12*p(u,1.2,3.6);
+  const pose=mix('rest','type',p(u,1.6,2.3));
+  s.innerHTML=`<g transform="translate(800 520) scale(${z}) translate(-800 -520)">${office()}
+   <rect x="632" y="380" width="296" height="330" rx="60" fill="#2B3140"/>
+   <g transform="translate(780 ${lerp(250,456,sit)}) scale(1.12)">${man({pose,face:{mouth:.8,eye:blink(u)},tilt:Math.sin(u*1.6)*1.5})}</g>
+   ${desk()}${papers(250,668,4)}${lidBack(960,672)}${mug(520,676,true,u)}</g>`;
+ };
+});
+
+/* 2. top-down desk: documents land */
+shot('desk',3.4,3,"You gather everything first.",root=>{
+ const s=svg(root);
+ const sheet=(w,h,title,body)=>`<rect x="8" y="12" width="${w}" height="${h}" rx="10" fill="#000" opacity=".12"/><rect width="${w}" height="${h}" rx="10" fill="#fff"/><text x="28" y="52" font-size="32" font-weight="600" fill="#1B1A18">${title}</text>${body}`;
+ const lines=n=>Array.from({length:n},(_,i)=>`<rect x="28" y="${82+i*34}" width="${[300,260,290,210,280,240,170][i%7]}" height="12" rx="6" fill="#D5DCE6"/>`).join('');
+ const grid=`<rect x="28" y="76" width="444" height="40" fill="#2F8F6B"/><text x="40" y="103" font-size="22" fill="#fff">Origin</text><text x="196" y="103" font-size="22" fill="#fff">Destination</text><text x="360" y="103" font-size="22" fill="#fff">Vehicle</text>${[['Nashik','Delhi','32 ft'],['Nashik','Nagpur','32 ft'],['Panipat','Chandigarh','20 ft'],['Panipat','Jaipur','20 ft'],['Nashik','Pune','22 ft'],['Panipat','Lucknow','32 ft']].map((r,i)=>`<rect x="28" y="${116+i*38}" width="444" height="38" fill="${i%2?'#F5F8FA':'#fff'}" stroke="#DDE3EA"/>${r.map((t,j)=>`<text x="${[40,196,360][j]}" y="${142+i*38}" font-size="22" fill="#3A4150">${t}</text>`).join('')}`).join('')}`;
+ const people=['Supreme Freight','Radhe Krishna','Vardhman','Bharat Express','GlobeWay'].map((n,i)=>`<circle cx="46" cy="${96+i*48}" r="16" fill="${['#0E5FB8','#E4572E','#2F8F6B','#8C5BC0','#C98A00'][i]}"/><text x="76" y="${104+i*48}" font-size="24" fill="#3A4150">${n}</text>`).join('');
+ const place=(x,y,r,delay,u,from,inner)=>{const t=out(clamp((u-delay)/.55));return t<=0?'':`<g transform="translate(${x+(1-t)*from[0]} ${y+(1-t)*from[1]}) rotate(${r+(1-t)*8})" opacity="${clamp(t*2)}">${inner}</g>`};
+ return u=>{
+  const z=1.02+.08*p(u,0,3.4);
+  s.innerHTML=`<g transform="translate(800 450) scale(${z}) translate(-800 -450)"><rect x="-100" y="-100" width="1800" height="1100" fill="#B07F54"/>
+  <g stroke="#A6764D" stroke-width="4">${[90,290,500,720].map(y=>`<path d="M-100 ${y}H1700"/>`).join('')}</g>
+  ${place(110,150,-5,.15,u,[-500,0],sheet(380,500,'RFQ · Contract freight',lines(11)))}
+  ${place(545,105,1.5,.75,u,[0,-600],sheet(500,372,'Lanes.xlsx',grid))}
+  ${place(1110,180,5,1.35,u,[560,0],sheet(360,340,'Transporters',people))}
+  <rect x="520" y="560" width="560" height="380" rx="24" fill="#3A4150"/><rect x="548" y="586" width="504" height="220" rx="8" fill="#2B3140"/>
+  ${mug(1250,720,false,u)}
+  ${[[420,0],[1180,1]].map(([x,i])=>`<g transform="translate(${x} ${lerp(1150,760,p(u,1.9,2.5))+Math.sin(u*7+i)*5})"><path d="M-80 300V90H80V300Z" fill="${SHIRT}"/><rect x="-62" y="-10" width="124" height="130" rx="54" fill="${SKIN}"/><g fill="${SKIN}">${[-52,-23,6,35].map(f=>`<rect x="${f}" y="-60" width="24" height="90" rx="12"/>`).join('')}</g></g>`).join('')}
+  </g>`;
+ };
+});
+
+/* 3. POV: contract dates fill in */
+shot('pov1',5,4.4,"You start filling the form. Easy so far.",root=>{
+ const {lap,hands:h}=pov(root),w=lap.world;
+ img(w,'contract-e');
+ const f=[patch(w,'contract-f',606,256,420,58),patch(w,'contract-f',1132,256,420,58),patch(w,'contract-f',606,361,464,58)];
+ const c=cursor(w);
+ return u=>{
+  h(u<3?u:3);
+  const [cx,cy,z]=key([[0,960,540,1],[.5,960,540,1],[1.3,1091,305,1.742],[3.6,1091,305,1.742],[4.4,960,540,1]],u);
+  lap.cam(cx,cy,z);
+  [1.4,2.7,3.5].forEach((t,i)=>f[i].style.opacity=u>t?1:0);
+  move(c,[[0,1300,700],[.6,1300,700],[1.3,850,290],[2,850,290],[2.6,1370,290],[2.9,1370,290],[3.4,780,395],[3.9,780,395],[4.7,1735,90]],u,z);
+ };
+});
+
+/* 4. face: the first frown */
+function faceShot(root,draw){
+ const s=svg(root);
+ return u=>{const d=draw(u),z=d.z||1;
+  s.innerHTML=`<rect width="1600" height="900" fill="#DCE8F7"/><g opacity=".7"><rect x="60" y="60" width="380" height="330" rx="14" fill="#fff"/><rect x="78" y="78" width="344" height="294" fill="#BFE0FF"/><rect x="1210" y="150" width="270" height="250" rx="14" fill="#fff"/><rect x="1210" y="150" width="270" height="62" rx="14" fill="#A3324A"/></g>
+  <g transform="translate(${800+(d.x||0)} ${600}) scale(${2.35*z})">${man(d)}</g>${d.over||''}`};
+}
+shot('face1',2.4,1.8,"Then you meet this.",root=>faceShot(root,u=>{
+ const t=p(u,.7,1.4);
+ return{pose:POSE.type,dy:t*8,tilt:-4*t,face:{mouth:lerp(.7,-.35,t),brow:t,eye:blink(u+.9)*lerp(1,.75,t),lookY:.6},z:1+.18*p(u,0,2.4)};
+}));
+
+/* 5. POV: lanes and transporters */
+shot('pov2',10.4,7.6,u=>u<3.2?"What counts as a lane here?":u<6.4?"Pick transporters. Then again for every lane.":"One route and vehicle type is one auction. So that’s six.",root=>{
+ const {lap,hands:h}=pov(root),w=lap.world;
+ const tall=img(w,'lanes'),modal=img(w,'modal');
+ modal.style.cssText='position:absolute;left:0;top:0';
+ const rings=[[638,506,1146,176],[638,1012,1146,176],[652,724,640,42],[652,1230,640,42]].map(r=>el(w,`<div class="ring" style="left:${r[0]}px;top:${r[1]}px;width:${r[2]}px;height:${r[3]}px"></div>`));
+ const c=cursor(w);
+ return u=>{
+  h(u*.4);
+  const M=u>=6.4;
+  modal.style.display=M?'':'none';tall.style.visibility=M?'hidden':'';
+  const [cx,cy,z]=M?key([[6.4,960,540,1],[6.9,960,540,1],[7.8,960,540,1.65],[10.4,960,540,1.75]],u)
+   :key([[0,960,540,1],[.4,960,540,1],[1.2,1200,600,1.45],[2,1200,600,1.45],[2.9,1200,1100,1.45],[3.6,1200,1100,1.45],[4.2,1200,800,1.45],[4.7,1200,800,1.45],[5.3,1200,1306,1.45],[6.4,1200,1306,1.45]],u);
+  lap.cam(cx,cy,z,M?1080:2160);
+  [[1.1,3.9],[2.7,3.9],[4.1,6.4],[5.2,6.4]].forEach((r,i)=>{rings[i].style.opacity=u>r[0]&&u<r[1]?1:0});
+  c.style.display=M?'none':'';
+  move(c,[[0,1500,500],[1.2,980,580],[2,1250,640],[2.9,980,1080],[3.6,980,1080],[4.2,720,744],[4.7,860,744],[5.3,720,1250]],u,z);
+ };
+});
+
+/* 5b. reaction: rubs his forehead */
+shot('face2',3,1.5,"The same choices. Again and again.",root=>faceShot(root,u=>{
+ const t=p(u,.1,.7),r=u>.7?Math.sin(u*9)*10:0;
+ const pose=mix('type','rub',t);pose[6]+=r;
+ return{pose,tilt:-3+2*t,face:{mouth:-.45,brow:1,eye:lerp(.75,.1,p(u,.5,.9))},z:1.05};
+}));
+
+/* 6. over the shoulder: everything on one screen */
+shot('ots',3.9,2.4,"Dates, rules, ranking, bidding. All on one screen.",root=>{
+ root.style.background='#DCE8F7';
+ const g=document.createElement('div');g.style.cssText='position:absolute;inset:0;transform-origin:56% 40%';root.appendChild(g);
+ el(g,`<svg class="full" viewBox="0 0 1600 900"><rect x="60" y="70" width="300" height="330" rx="12" fill="#fff"/><rect x="76" y="86" width="268" height="298" fill="#BFE0FF"/><rect x="0" y="690" width="1600" height="210" fill="#9A6B45"/><path d="M462 652H1458L1510 694H410Z" fill="#8A93A3"/></svg>`);
+ const lap=laptop(g,500,110,920);img(lap.world,'sched-f');lap.cam(960,540,1,1500);
+ const s=svg(root);
+ return u=>{
+  g.style.transform=`scale(${1+.1*p(u,.2,3)})`;
+  const dx=-30*p(u,0,3),shake=u>1.4?Math.sin(u*10)*3:0;
+  s.innerHTML=`<g transform="translate(${dx+shake} 0)">
+   <path d="M-60 900V760C-40 640 60 590 170 575H330C450 590 540 660 570 900Z" fill="${SHIRT}"/>
+   <rect x="196" y="470" width="110" height="130" rx="40" fill="${SKIND}"/><path d="M190 585L250 625L312 585L300 568H202Z" fill="#fff"/>
+   <ellipse cx="368" cy="414" rx="24" ry="40" fill="${SKIND}"/>
+   <path d="M122 400C112 276 178 214 258 214S398 278 376 404C372 482 330 534 252 534S128 484 122 400Z" fill="${HAIR}"/>
+   <path d="M360 372q34 20 20 80q-24-10-26-30Z" fill="${SKIN}"/></g>
+   ${papers(1330,866,6)}`;
+ };
+});
+
+/* 6b. POV: zoom around the crowded schedule */
+shot('pov3',5.2,4.8,"Which of these matters? What happens first?",root=>{
+ const {lap,hands:h}=pov(root),w=lap.world;
+ img(w,'sched-f');
+ const c=cursor(w);
+ return u=>{
+  h(u*.3);
+  const [cx,cy,z]=key([[0,960,540,1],[.3,960,540,1],[.9,1192,372,1.45],[1.5,1192,372,1.45],[2.2,1192,825,1.45],[2.9,1192,825,1.45],[3.5,1192,1125,1.45],[4.2,1192,1125,1.45],[4.8,960,540,1]],u);
+  lap.cam(cx,cy,z,1500);
+  move(c,[[0,1400,500],[.9,800,290],[1.5,1150,290],[2.2,610,722],[2.9,1700,810],[3.5,640,1185],[4.2,900,1385],[4.8,1200,700]],u,z);
+ };
+});
+
+/* 7. POV: one toggle */
+shot('toggle',4.4,3.6,"What happens if you switch this on?",root=>{
+ const {lap,hands:h}=pov(root),w=lap.world;
+ img(w,'sched-f');
+ const on=patch(w,'sched-on',584,708,46,28);
+ const ring=el(w,`<div class="ring" style="left:576px;top:692px;width:826px;height:86px;border-width:3px"></div>`);
+ const c=cursor(w);const q=svg(root);
+ return u=>{
+  h(0);
+  const [cx,cy,z]=key([[0,960,540,1],[.9,988,735,2.2],[4.4,988,735,2.27]],u);
+  lap.cam(cx,cy,z,1500);
+  move(c,[[0,1300,900],[.9,720,780],[1.4,606,722],[4.4,606,722]],u,z);
+  on.style.opacity=u>1.7?1:0;ring.style.opacity=u>1.9?1:0;
+  q.innerHTML=bubble(760,66,'Does the end time move?',p(u,2.1,2.5),-4)+bubble(1170,150,'Will bids change?',p(u,2.6,3),4)+bubble(1100,590,'Can I undo it later?',p(u,3.1,3.5),3);
+ };
+});
+
+/* 7b. face: pressure */
+shot('face3',2.6,2,"Crores are riding on this auction.",root=>faceShot(root,u=>{
+ const t=p(u,.5,1.2);
+ return{pose:mix('type','collar',t),loose:t,tilt:Math.sin(u*2)*2,face:{mouth:-.6,brow:1,eye:blink(u+.4)*1.15,look:Math.sin(u*5)*1.1,sweat:p(u,.3,1.8)},z:1.12+.12*p(u,0,2.6)};
+}));
+
+/* 8. POV extreme close-up: one wrong digit */
+shot('digit',5.2,3.4,"One extra digit goes in, and nothing flags it.",root=>{
+ const {lap,hands:h}=pov(root),w=lap.world;
+ img(w,'lanes');
+ const box=el(w,`<div class="typed" style="left:1587px;top:548px;width:182px;height:48px"></div>`);
+ const ring=el(w,`<div class="ring" style="left:1578px;top:539px;width:200px;height:66px;border-width:3px"></div>`);
+ const c=cursor(w);
+ const seq=['','4','42','425','4,250','42,500','4,25,000'],at=[0,1,1.25,1.5,1.75,2,2.55];
+ return u=>{
+  let i=0;at.forEach((t,j)=>{if(u>=t)i=j});
+  h(u<2.7?u:2.7);
+  const [cx,cy,z]=key([[0,1200,600,1.45],[.8,1590,572,3.6],[3.4,1590,572,3.85],[4.3,1200,420,1.45],[5.2,1200,420,1.45]],u);
+  lap.cam(cx,cy,z,2160);
+  box.style.display=u>.7?'':'none';
+  box.innerHTML=seq[i]+(u<3&&(u%0.8<.5)?'<span class="caret"></span>':'');
+  ring.style.opacity=u>2.55&&u<3.5&&(u%0.5<.34)?1:0;
+  ring.style.display=u>3.6?'none':'';
+  move(c,[[0,1500,700],[.8,1725,590],[3.4,1740,600],[4.4,1700,90]],u,z);
+ };
+});
+
+/* 9. wide: head in hands, calls support */
+shot('call',6,4.8,u=>u<2.7?"So you stop.":"And call support.",root=>{
+ const s=svg(root);
+ return u=>{
+  const z=1.16-.16*p(u,2.4,4.6);
+  let pose=u<2.6?mix('type','head',p(u,.2,1)):mix('head','phone',p(u,2.6,3.4));
+  const ring=u>3.5&&u<5.4?(u*2)%1:0;
+  const t=p(u,4,4.5);
+  s.innerHTML=`<g transform="translate(800 520) scale(${z}) translate(-800 -520)">${office(true)}
+   <rect x="632" y="380" width="296" height="330" rx="60" fill="#2B3140"/>
+   <g transform="translate(780 456) scale(1.12)">${man({pose,phone:u>3,dy:u<2.6?26*p(u,.2,1.2):26*(1-p(u,2.6,3.4)),tilt:u<2.6?5*p(u,.3,1.2):-4,loose:1,
+     face:{mouth:-.7,brow:1,eye:u<2.6?lerp(1,.1,p(u,.5,1)):blink(u),open:u>4.2&&Math.sin(u*14)>0?.6:0}})}</g>
+   ${ring?`<g fill="none" stroke="#A3324A" stroke-width="6" stroke-linecap="round" opacity="${1-ring}"><path d="M${960+ring*30} ${300-ring*10}q26 40 0 80M${996+ring*45} ${278-ring*10}q44 62 0 124"/></g>`:''}
+   ${desk()}${papers(250,668,9)}${lidBack(960,672)}${mug(520,676,false,u)}
+   ${t>0?`<g transform="translate(1112 ${440-t*14})" opacity="${t}"><rect x="-96" y="-30" width="192" height="60" rx="30" fill="#1B1A18"/><text text-anchor="middle" y="10" font-size="30" font-weight="600" fill="#fff">Draft saved</text></g>`:''}
+  </g>`;
+ };
+});
+
+/* ---------- player ---------- */
+const stage=document.getElementById('stage'),holder=document.getElementById('shots'),capEl=document.querySelector('#cap span');
+const vo=document.getElementById('vo'),bar=document.querySelector('#prog i'),bplay=document.getElementById('bplay'),bsound=document.getElementById('bsound'),chip=document.getElementById('soundchip');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const solo=window.parent===window;
+/* shot lengths fitted to the recorded voiceover: [seconds, [on-screen time, animation time] pairs] */
+const FIT={wide:[3.9],desk:[2.6],pov1:[4],face1:[2.3],pov2:[9.9,[2.6,3.2],[6.1,6.4]],face2:[3.2],ots:[4.5],pov3:[4],toggle:[3.6],face3:[2.4],digit:[4.3],call:[5.4,[2.4,2.7]]};
+const interp=(k,x)=>{for(let i=1;i<k.length;i++)if(x<=k[i][0]){const a=k[i-1],b=k[i];return lerp(a[1],b[1],(x-a[0])/(b[0]-a[0]))}return k[k.length-1][1]};
+SHOTS.forEach(s=>{const[d,...mid]=FIT[s.id];s.knots=[[0,0],...mid,[d,s.dur]];s.dur=d;s.stillAt=interp(s.knots.map(([a,b])=>[b,a]),s.still)});
+let T=0;SHOTS.forEach(s=>{s.start=T;T+=s.dur;s.root=document.createElement('div');s.root.className='shot';holder.appendChild(s.root);s.update=s.build(s.root)});
+let t=0,visible=solo,wantPlay=!reduce,sound=false,heard=false,last=null,cur=-1,hover=false,tapped=0;
+const index=x=>{let i=SHOTS.length-1;while(i>0&&x<SHOTS[i].start)i--;return i};
+
+/* voiceover: loaded whole so that seeking always works; falls back to the plain file */
+const SRC='../assets/film-vo.mp3';
+fetch(SRC).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{vo.src=URL.createObjectURL(b)}).catch(()=>{vo.src=SRC});
+vo.addEventListener('error',()=>{if(vo.src.startsWith('blob:'))vo.src=SRC;else{sound=false;ui()}});
+const syncAudio=()=>{if(vo.readyState){try{vo.currentTime=Math.min(t,T-.05)}catch(e){}}};
+function playAudio(){const r=vo.play();r&&r.catch(e=>{if(e.name==='NotAllowedError'){sound=false;ui()}})}
+function audioState(){if(sound&&wantPlay&&visible&&t<T){if(vo.paused&&!vo.ended){if(Math.abs(vo.currentTime-t)>.25)syncAudio();playAudio()}}else if(!vo.paused)vo.pause()}
+
+function ui(){
+ const b=document.body.classList;
+ b.toggle('sound',sound);b.toggle('paused',!wantPlay);
+ b.toggle('ui',hover||Date.now()<tapped);
+ const pl=wantPlay?'Pause':'Play';bplay.setAttribute('aria-label',pl);bplay.title=pl;
+ bsound.setAttribute('aria-label',sound?'Turn the voiceover off':'Turn the voiceover on');
+}
+function draw(){
+ const i=index(t),s=SHOTS[i],u=interp(s.knots,t-s.start);
+ if(i!==cur){SHOTS[cur]&&SHOTS[cur].root.classList.remove('on');s.root.classList.add('on');cur=i}
+ s.update(u);
+ const c=typeof s.cap==='function'?s.cap(u):s.cap;
+ if(capEl.textContent!==c){capEl.textContent=c;capEl.style.display=c?'':'none'}
+ bar.style.width=(t/T*100)+'%';
+}
+function tick(now){
+ audioState();
+ if(wantPlay&&visible&&last!==null){
+  /* with sound on, the voiceover is the clock */
+  if(sound&&!vo.ended){if(!vo.paused&&!vo.seeking&&vo.readyState>2)t=vo.currentTime}
+  else t+=Math.min(.1,(now-last)/1000);
+  if(t>=T-.05){t=T;wantPlay=false;vo.pause();ui()}
+  draw();
+ }
+ if(tapped&&Date.now()>tapped){tapped=0;ui()}
+ last=now;requestAnimationFrame(tick);
+}
+function seek(x){t=x;syncAudio();draw()}
+function cmd(c,v){
+ if(c==='toggle'){if(t>=T){wantPlay=true;seek(0)}else wantPlay=!wantPlay}
+ else if(c==='replay'){wantPlay=true;seek(0)}
+ else if(c==='step'){wantPlay=false;const i=clamp(index(Math.min(t,T-.06))+v,0,SHOTS.length-1);seek(SHOTS[i].start+SHOTS[i].stillAt)}
+ else if(c==='sound'){
+  sound=!sound;
+  /* the first time, start over so the story is heard from the beginning */
+  if(sound&&(!heard||t>=T)){heard=true;wantPlay=true;seek(0)}else syncAudio();
+  if(sound&&wantPlay){visible=true;playAudio()}
+ }
+ audioState();ui();
+}
+document.querySelectorAll('#ctl button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();cmd(b.dataset.c,+b.dataset.v||0);if(touch)tapped=Date.now()+3500;ui()}));
+chip.addEventListener('click',e=>{e.stopPropagation();cmd('sound')});
+let touch=false;
+addEventListener('pointerdown',e=>{touch=e.pointerType!=='mouse'},true);
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!hover){hover=true;ui()}});
+document.documentElement.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hover=false;ui()}});
+document.getElementById('view').addEventListener('click',()=>{if(touch){tapped=Date.now()+3500;ui()}else cmd('toggle')});
+addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;if(e.key===' '){e.preventDefault();cmd('toggle')}if(e.key==='ArrowRight')cmd('step',1);if(e.key==='ArrowLeft')cmd('step',-1)});
+function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(${(innerWidth-1600*k)/2}px,${(innerHeight-900*k)/2}px) scale(${k})`}
+addEventListener('resize',fit);fit();
+addEventListener('message',e=>{const d=e.data;if(!d)return;if(d.type==='vis'){visible=!!d.on;audioState()}if(d.type==='leave'){hover=false;ui()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)vo.pause()});
+if(reduce)t=SHOTS[0].stillAt;
+window.__film={SHOTS,get t(){return t},get state(){return{sound,wantPlay,visible,at:vo.currentTime,paused:vo.paused,dur:vo.duration}},T,set(x){wantPlay=false;t=x;draw();ui()}};
+draw();ui();requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
