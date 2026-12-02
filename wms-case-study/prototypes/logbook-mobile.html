@@ -109,7 +109,7 @@ const M={
  'inspection-config':{hash:'#40',async play(){await type('[data-in=title]','Rear Wheels',{delay:130,after:500});hide();await zoom(1160,300,1.7,2600);await wide()}},
  'gatein':{hash:'#15',async play(){await sign('sig1');await sign('sig2');hide();await wait(900)}},
  'logbook-mobile':{hash:'#50',async play(){await type('[data-in="entry.l"]','61.5',{delay:170,after:300});await type('[data-in="entry.h"]','1301',{delay:150,after:400});await tap('[data-a=review]',{after:400});hide();await wait(2400)}},
- 'logbook-web':{async setup(){await hit('#app [aria-label="Open logbook of XX00EF5566"]',{after:900})},async play(){await tap('#app [data-go="journey"]',{after:900});hide();await zoom(1010,330,1.55,2800);await wide()}},
+ 'logbook-web':{async setup(){await hit('#app [aria-label="Open logbook of WB41H2865"]',{after:900})},async play(){await tap('#app [data-go="journey"]',{after:900});hide();await zoom(1010,330,1.55,2800);await wide()}},
  'ses':{async setup(){await hit('#app [data-go="new"]');await choose('newPO','PO-8700123');await hit('#app [data-go="create"]');await hit('#app [data-go="svc:0"]');await hit('#app [data-go="next"]',{after:800});
    await fill('#app [data-in="doc"]','2026-11-20');await fill('#app [data-in="posting"]','2026-11-29');await fill('#app [data-in="ref"]','INV/204');await fill('#app [data-in="loc"]','Northpur');await hit('#app [data-go="next"]',{after:900})},
   async play(){const r=(await find('#app [data-go="edit:a2"]')).getBoundingClientRect();await zoom(r.left+110,r.top-20,2);
@@ -159,18 +159,18 @@ const pill=(rightX,y,text,kind,h=34)=>{const k={pending:['#F3FACC','#6F8500'],ac
  return `<div style="left:auto;right:${412-rightX}px;top:${y}px;height:${h}px;"><span style="position:static!important;display:block;height:${h}px;line-height:${h}px;padding:0 10px;border-radius:6px;background:${k[0]};color:${k[1]};font-size:14px;font-weight:600">${text}</span></div>`};
 
 /* ---------- state: every person, company, vehicle and number is made up ---------- */
-const VEH='XX00AB1234',VEH2='XX00EF5566',GP='EGPL/LOG/6543567',GPL='EGPL/LOG/9876543';
+const VEH='WB39B7412',VEH2='WB41H2865',GP='EGPL/LOG/6543567',GPL='EGPL/LOG/9876543';
 const form0=()=>({vname:'',vphone:'',dname:'',dphone:'',plate:'',vtype:'',engine:'',chassis:'',hrkm:'',loc:'',div:''});
-const dieselSeed=()=>Array.from({length:7},()=>({t:'Today · 10:58 AM',l:'44.45',h:'1,286'}));
+const dieselSeed=()=>[['Today · 10:58 AM','44.45','1,286'],['Today · 07:12 AM','21.30','1,281'],['Yesterday · 05:46 PM','18.75','1,274'],['Yesterday · 09:20 AM','32.10','1,266'],['19 Aug · 04:05 PM','16.40','1,259'],['19 Aug · 08:33 AM','27.85','1,251'],['18 Aug · 11:17 AM','11.65','1,243']].map(([t,l,h])=>({t,l,h}));
 const S={role:'vendor',req:form0(),
  requests:[{s:'pending'},{s:'pending'},{s:'pending'},{s:'pending'},{s:'rejected'}],item:null,
- vendorList:[{s:'active',gp:GP},{s:'pending',gp:GP},{s:'active',gp:GP},{s:'expired',gp:GP}],empty:false,chips:false,status:'All',
+ vendorList:[{s:'active',gp:GP},{s:'pending',gp:'EGPL/LOG/6544102'},{s:'active',gp:'EGPL/LOG/6547731'},{s:'expired',gp:'EGPL/LOG/6489250'}],empty:false,chips:false,status:'All',
  search:'',pwd:false,pwdSeen:false,back:{},detailKind:'issued',
  diesel:dieselSeed(),entry:{l:'',h:''},added:0,
- trucks:[{no:VEH,in:false},{no:VEH,in:false},{no:VEH,in:false},{no:VEH,in:true},{no:VEH,in:true},{no:VEH,in:true}],truck:0,
+ trucks:[{no:VEH,in:false},{no:'JH05CK9318',in:false},{no:'WB37E5190',in:false},{no:VEH2,in:true},{no:'OD09P3571',in:true},{no:'WB23D8046',in:true}],truck:0,
  punch:{div:'',open:'',ohr:'',driver:'',shift:'',close:'',chr:''},
- rows:[['NSY','2345','10:00 AM','2345','06:00 PM','Ravi'],['NSY','2345','06:00 PM','2345','12:00 AM','Ravi'],['NSY','2345','12:00 AM','2345','10:00 AM','Ravi']],
- breaks:[{r:'A - Chain problem',a:10,b:12},{r:'A - Chain problem',a:13.2,b:14.2}],bd:{r:'A - Chain Problem',a:'4:00 PM',b:'6:00 PM',note:''},
+ rows:[['NSY','2345','10:00 AM','2353','06:00 PM','Ravi'],['Stores','2353','06:00 PM','2359','12:00 AM','Imran'],['Production','2359','12:00 AM','2368','10:00 AM','Bikash']],
+ breaks:[{r:'A - Chain problem',a:10,b:12},{r:'C - Hydraulic leak',a:13.2,b:14.2}],bd:{r:'A - Chain Problem',a:'4:00 PM',b:'6:00 PM',note:''},
  day:'Wed, 21 Aug 2026',byDate:'All',since:null,logFrom:29};
 let screen=4,sheet=null,toast='';
 const num=s=>parseFloat(String(s).replace(/[^\d.]/g,''))||0;
@@ -214,14 +214,16 @@ const rows=(y,pairs,x=33,rx=379)=>pairs.map(([k,v],i)=>T(x,y+i*43,k,14,500,'#555
 const infoCard=(y,h,head,pairs,ry,hy=29)=>card(16,y,380,h)+T(33,y+hy,head,20,500)+rows(ry,pairs);
 
 /* inspection report, shared by preview and view */
-const report=(off,live=false)=>{const v=(k)=>live?esc(V[k])||'—':'&lt;placeholder&gt;';const q=n=>Q[n].qs.map(q=>[q[2],v(q[0])]);
+const SMP={'Vendor Name':'Maa Tara Transport','Vendor Contact No.':'+91 90000 46318','Driver Name':'Suresh Mondal','Driver Contact No.':'+91 90000 14726','Owner Contact No.':'+91 90000 52907','Vehicle No. (In plate)':'WB39B7412','Type of Vehicle':'Bolero','Engine No.':'D4FAKJ72195','Chassis No.':'MA1TA2YBXK2F58314','Hour Meter / KM':'12,486 KMs','Working Location':'Pellet Plant','Working Division':'Logistics','Request Date':'17 Aug 2026'};
+const SMQ=k=>{try{const q=Object.values(Q).flatMap(s=>s.qs||[]).find(q=>q[0]===k);return(q&&q[4])||({tyre:'Rear left tread slightly worn',other:'Horn and mirrors checked at gate'})[k]||'Good'}catch(e){return'Good'}};
+const report=(off,live=false)=>{const v=(k)=>live?esc(V[k])||'—':SMQ(k);const q=n=>Q[n].qs.map(q=>[q[2],v(q[0])]);
  const sec=(top,h,head,hy)=>card(16,top+off,380,h)+T(33,hy+off,head,20,500);
  let o=sec(173,198,'Lights & Indicators',202)+rows(248+off,q(10))+sec(381,198,'Horns & Mirrors',410)+rows(456+off,q(11))
- +sec(589,241,'Vehicle Condition',618)+rows(664+off,[['Hour Meter/KM',live?(V.km?esc(V.km)+' KMs':'—'):'&lt;placeholder&gt;'],...q(12)])
- +sec(840,312,'Tyres Condition',869)+rows(915+off,q(13))+line(33,1065+off,346)+T(33,1086+off,'Tyre Remarks',12,500,'#555')+T(33,1115+off,live?esc(V.tyre)||'—':'&lt;answer&gt;',14,500,MID,'max-width:346px;overflow:hidden;text-overflow:ellipsis')
- +sec(1161,141,'Remarks',1191)+T(33,1236+off,'Other Remarks',12,500,'#555')+T(33,1265+off,live?esc(V.other)||'—':'&lt;answer&gt;',14,500,MID,'max-width:346px;overflow:hidden;text-overflow:ellipsis')
+ +sec(589,241,'Vehicle Condition',618)+rows(664+off,[['Hour Meter/KM',live?(V.km?esc(V.km)+' KMs':'—'):'12,486 KMs'],...q(12)])
+ +sec(840,312,'Tyres Condition',869)+rows(915+off,q(13))+line(33,1065+off,346)+T(33,1086+off,'Tyre Remarks',12,500,'#555')+T(33,1115+off,live?esc(V.tyre)||'—':'Rear left tread slightly worn',14,500,MID,'max-width:346px;overflow:hidden;text-overflow:ellipsis')
+ +sec(1161,141,'Remarks',1191)+T(33,1236+off,'Other Remarks',12,500,'#555')+T(33,1265+off,live?esc(V.other)||'—':'Horn and mirrors checked at gate',14,500,MID,'max-width:346px;overflow:hidden;text-overflow:ellipsis')
  +sec(1312,238,'Signature',1341)+T(33,1375+off,'Driver / Vendor',14,500,'#555')+T(33,1393+off,'Signature',14,500,'#555')+T(222,1375+off,'In-charge / Security',14,500,'#555')+T(222,1393+off,'Signature',14,500,'#555')+box(205,1366+off,1,166,'background:#E8E8E8');
- [['sig1',33],['sig2',222]].forEach(([k,x])=>{o+=box(x,1419+off,156,114,'background:#F5F5F5;border:1px solid #E5E5E5;border-radius:12px')+(live&&V[k]?`<img alt="Signature" src="${V[k]}" style="left:${x+4}px;top:${1423+off}px;width:148px;height:106px;object-fit:contain">`:TC(1477+off,'&lt;Sign&gt;',14,500,'#555',x,156))});
+ [['sig1',33],['sig2',222]].forEach(([k,x])=>{o+=box(x,1419+off,156,114,'background:#F5F5F5;border:1px solid #E5E5E5;border-radius:12px')+(live&&V[k]?`<img alt="Signature" src="${V[k]}" style="left:${x+4}px;top:${1423+off}px;width:148px;height:106px;object-fit:contain">`:TC(1477+off,(x<150?'R. Kumar':'S. Mondal'),14,500,'#555',x,156))});
  o+=sec(1561,362,'Vehicle Photo',1590)+img('truckp',33,1615+off,'class="photo"',346,290);
  return o};
 
@@ -234,16 +236,16 @@ R[4]=()=>[1058,0,img('tlogo',20,59)+T(16,168,'Select How You',40,400,INK,'letter
  +roleCard(514,119,'ptile',539,'Pump Operator',['Perform vehicle daily','operations'],'r_pump')
  +roleCard(645,119,'ltile4',670,'Logistics Team',['Perform daily logistics','operations'],'r_logi'),null];
 R[5]=()=>[1058,106,backBtn('role')+T(16,143,'Vendor Login',40,400,INK,'letter-spacing:-.2px')
- +label('Username',206)+input('user',227,'<placeholder>','')+label('Password',310)+input('pass',331,'<placeholder>','','','type="password" autocomplete="off"'),
+ +label('Username',206)+input('user',227,'Type here','')+label('Password',310)+input('pass',331,'Type here','','','type="password" autocomplete="off"'),
  H=>wide(H,'Login','pri','login','chev',85)];
 
 /* the three request steps */
 const stepTop=(n,of,t)=>backBtn('sback')+TC(76,`Step ${n} Of ${of}`,14,600,'#555')+title(t,139);
-const fields=list=>list.map(([k,t,ph,o],i)=>label(t,196+i*104)+(o?select('req.'+k,215+i*104,S.req[k],ph||'<placeholder>',o):input('req.'+k,215+i*104,'<placeholder>',S.req[k],'',/phone|hrkm/.test(k)?'inputmode="tel"':''))).join('');
+const fields=list=>list.map(([k,t,ph,o],i)=>label(t,196+i*104)+(o?select('req.'+k,215+i*104,S.req[k],ph||'Type here',o):input('req.'+k,215+i*104,'Type here',S.req[k],'',/phone|hrkm/.test(k)?'inputmode="tel"':''))).join('');
 R[6]=()=>[1209,150,stepTop(1,3,'Vendor &amp; Driver Details')+fields([['vname','Vendor Name'],['vphone','Vendor Contact No.'],['dname','Driver Name'],['dphone','Driver Contact No.']]),H=>stepFoot(H,'snext')];
 R[7]=()=>[1250,150,stepTop(2,3,'Vehicle Details')+fields([['plate','Vehicle No. (In Plate)'],['vtype','Type of Vehicle','',['Truck','Tipper','Bolero','Loader','Tanker']],['engine','Engine No.'],['chassis','Chassis No.'],['hrkm','Hour Meter / KM']]),H=>stepFoot(H,'snext')];
 R[8]=()=>[1002,150,stepTop(3,8,'Work Assignment')+fields([['loc','Working Location','',['Northpur Plant','Eastford Yard','Southvale Site']],['div','Working Division','',['Production','Civil','Mining','Logistics']]])
- +label('Date',404)+`<input class="field" aria-label="Date" readonly placeholder="&lt;Today by default read only&gt;" style="left:16px;top:423px;width:380px;height:48px">`,H=>stepFoot(H,'confirm')];
+ +label('Date',404)+`<input class="field" aria-label="Date" readonly placeholder="Wed, 21 Aug 2026" style="left:16px;top:423px;width:380px;height:48px">`,H=>stepFoot(H,'confirm')];
 
 const requestId=(y,lblCy)=>box(41,y,330,79,'background:#ECF4FF;border-radius:8px')+T(53,y+21,'Request ID:',14,500,MID)+T(53,y+58,'EGPL/NPR/LOG/',20,500,BLUE)+box(315,y+17,45,45,'background:#BFDBFF;border-radius:12px')+img('copy',326,y+28)+hit(315,y+17,45,45,'copy','Copy request ID',12);
 const art=y=>img('guard',41,y,'class="photo" data-art');
@@ -261,7 +263,7 @@ R[24]=()=>[928,106,ticket(T(41,216,'Approval Pending!',20,500),pillBox(41,389,13
 const vList=(chips)=>{let c=greet()+title('Approved Vehicles',121,MID)+searchBar(153),y=225;
  if(chips){c+=chipRow(210,[['Status',16,99,'c_status'],['Date',124,87,'c_none'],['Vendor',220,100,'c_none']]);y=279}
  let list=S.vendorList.map((a,i)=>[a,i]).filter(([a])=>S.status==='All'||ST[a.s][1].endsWith(S.status));
- list.forEach(([a,i],n)=>c+=bigCard(y+n*151.5,i,VEH,a.s,a.s==='expired'?'Expired':a.s==='active'?'Gate Pass Active':chips?'Pending':'Gate Pass Pending',a.gp));
+ list.forEach(([a,i],n)=>c+=bigCard(y+n*151.5,i,[VEH,'JH05CK9318','WB37E5190','OD09P3571'][i%4],a.s,a.s==='expired'?'Expired':a.s==='active'?'Gate Pass Active':chips?'Pending':'Gate Pass Pending',a.gp));
  if(!list.length)c+=TC(y+40,'No vehicles match this filter',14,400,'#666');
  return c};
 const chipRow=(y,list)=>list.map(([t,x,w,act])=>box(x,y,w,47,'background:#fff;border:1px solid #DCDCDC;border-radius:24px')+T(x+12,y+23.5,t,14,400,MID)+down(x+w-23,y+23.5)+`<button class="hit" data-a="${act}" data-k="${t}" aria-label="Filter by ${t}" style="left:${x}px;top:${y}px;width:${w}px;height:47px;border-radius:24px"></button>`).join('');
@@ -285,7 +287,7 @@ const logCard=(y,issued)=>card(16,y,380,issued?120:115,12,issued?`border-color:$
 const tile=(x,y,icon,name,act)=>card(x,y,182,88,12,'border-color:#EFEFEF',`class="tap" data-a="${act}" role="button" tabindex="0"`,img(icon,14,15)+chev(154,27,10,BLUE,-45,2)+T(15,62,name,16,600,BLUE));
 const noPass=y=>card(16,y,182,127,12,'border-color:#fff','class="tap" data-a="nopass" role="button" tabindex="0"',img('passg',14,15)+chev(154,27,10,'#555',-45,2)+box(15,50,150,62,'background:#F5F5F5;border-radius:8px')+T(26,72,'Gate Pass is not',12,400,'#555')+T(26,90,'issued yet',12,400,'#555'));
 const vehTile=y=>card(214,y,182,127,12,'border-color:#fff','class="tap" data-a="vdetails" role="button" tabindex="0"',img('truckb',14,15)+chev(154,27,10,BLUE,-45,2)+box(15,50,150,62,'background:#F5F5F5;border-radius:8px')+T(26,72,'View Vehicle',12,600,BLUE)+T(26,90,'Details',12,600,BLUE));
-R[16]=()=>[1034,0,head(VEH,'Gate Pass Active','active','vapproved')+info(180,[['Gate Pass',GPL],['Vendor','ABC Transport']])+logCard(281,false)+noPass(414)+vehTile(414),H=>fade(H),{home:'#fff'}];
+R[16]=()=>[1034,0,head(VEH,'Gate Pass Active','active','vapproved')+info(180,[['Gate Pass',GPL],['Vendor','Maa Tara Transport']])+logCard(281,false)+noPass(414)+vehTile(414),H=>fade(H),{home:'#fff'}];
 R[27]=()=>[1034,0,head(VEH,'Gate Pass Active','active','vapproved')+info(180,[['Gate Pass',GPL]])+logCard(240,false)+noPass(381)+vehTile(381),H=>fade(H),{home:'#fff'}];
 R[28]=()=>[1034,0,head(VEH,'Gate Pass Active','active','vapproved')+info(180,[['Gate Pass',GPL]])+logCard(240,false)+noPass(381)+vehTile(381),H=>fade(H),{home:'#fff'}];
 R[29]=()=>[1034,0,head(VEH,'Gate Pass Active','active','vapproved')+info(180,[['Gate Pass',GPL]])+logCard(240,true)+noPass(382)+vehTile(382),H=>fade(H),{home:'#fff'}];
@@ -303,7 +305,7 @@ const dayView=(logi)=>()=>{const rows=S.rows,extra=Math.max(0,rows.length-3)*43,
  let c=backBtn('logback')+title(S.day,138,INK,400);
  const brY=598,brH=Math.max(0,bs.length-2)*74,cardH=662+extra+brH;
  c+=box(24,196,373,cardH-8,'background:#E5C3E2;border-radius:12px')+box(17,172,373,cardH,'background:#fff;border-radius:12px')
- +T(25,187,'Vehicle: '+VEH2,10,400,'#555')+TR(381,187,'Transporter: ABC Transport',10,400,'#555')
+ +T(25,187,'Vehicle: '+VEH2,10,400,'#555')+TR(381,187,'Transporter: Maa Tara Transport',10,400,'#555')
  +box(25,213,356,33,'background:#F6EBF4');
  ['Division','Op. Hrs Mtr. &amp; Time','Cl. Hrs Mtr &amp; Time',logi?'Driver':'Total Hrs'].forEach((t,i)=>c+=T(cols[i]+5,229,t,10,400,'#555'));
  rows.forEach((r,i)=>{const y=246+i*43;c+=T(cols[0]+15,y+21,r[0],10,500)+T(cols[1]+5,y+14,r[1]+' Hrs Mtr.',10,500)+T(cols[1]+5,y+28,r[2],10,400,'#777')+T(cols[2]+5,y+14,r[3]?r[3]+' Hrs Mtr.':'--',10,500)+T(cols[2]+5,y+28,r[4]||'--',10,400,'#777')
@@ -330,16 +332,16 @@ R[43]=()=>{let c=backBtn('journeyback')+title('Wednesday, 20 Aug 2026',138,INK,4
  return[1506,0,c,H=>fade(H,130),{home:'#fff'}]};
 
 /* ---------- vehicle details, inspection, gate pass ---------- */
-const T5=v=>[['Type of Vehicle',v],['Engine No.',v],['Chassis No.',v],['Hour Meter / KM',v],['Request Date',v]];
-const T7=v=>['Driver Name','Vendor Name','Working Division','Driver Contact No.','Owner Contact No.','Working Location'].map(k=>[k,v]);
-const T4=v=>['Working Division','Driver Contact No.','Owner Contact No.','Working Location'].map(k=>[k,v]);
+const T5=v=>['Type of Vehicle','Engine No.','Chassis No.','Hour Meter / KM','Request Date'].map(k=>[k,SMP[k]]);
+const T7=v=>['Driver Name','Vendor Name','Working Division','Driver Contact No.','Owner Contact No.','Working Location'].map(k=>[k,SMP[k]]);
+const T4=v=>['Working Division','Driver Contact No.','Owner Contact No.','Working Location'].map(k=>[k,SMP[k]]);
 const viewCard=(y,act)=>card(16,y,380,132)+T(33,y+29,'View Inspection',20,500)+btn(33,y+67,346,48,'View inspection','line',act,'chev');
 const reqVals=(rows,item)=>rows.map(([k,v])=>{const f={'Type of Vehicle':'vtype','Engine No.':'engine','Chassis No.':'chassis','Hour Meter / KM':'hrkm','Driver Name':'dname','Vendor Name':'vname','Working Division':'div','Driver Contact No.':'dphone','Owner Contact No.':'vphone','Working Location':'loc'}[k];const d=item&&item.data;return[k,d&&f&&d[f]?esc(d[f]):d&&k==='Request Date'?new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):v]});
 const cards=(v,y,item)=>infoCard(y,285,'Vehicle Details',reqVals(T5(v),item),y+75,30)+infoCard(y+293,328,'Driver &amp; Vendor Details',reqVals(T7(v),item),y+367,30)+infoCard(y+628,243,'Work Assignment',reqVals(T4(v),item),y+702,29);
 R[40]=()=>[1347,110,head(VEH,'Gate Pass Active','active','detailback')+viewCard(175,'insp_ok')+cards('Type of Vehicle',315),H=>fade(H,120)+btn(272,H-97,124,48,'Back','white','detailback','back')];
 R[41]=()=>{const it=S.item||{};return[1464,122,head(it.no||VEH,'Rejected','rejected','vpending')+viewCard(175,'insp_no')+cards('&lt; Fetch answer&gt;',329,it),H=>tabs('inspect',0,H)]};
 const inspHead=(t,kind,back)=>backBtn(back)+img('htile',15,121)+T(63,138,'Inspection',28,500)+pill(395,122,t,kind,33);
-R[42]=()=>[2129,40,inspHead('Rejected','rejected','vdetailrej')+card(16,175,380,179)+T(33,202,'Rejection Remarks',20,500)+box(33,237,346,101,'background:#F7F7F7;border:1px solid #E5E5E5;border-radius:12px')+T(46,262,'&lt;Text input | &gt;',14,500,MID)+report(190),H=>tabs('inspect',0,H)];
+R[42]=()=>[2129,40,inspHead('Rejected','rejected','vdetailrej')+card(16,175,380,179)+T(33,202,'Rejection Remarks',20,500)+box(33,237,346,101,'background:#F7F7F7;border:1px solid #E5E5E5;border-radius:12px')+T(46,262,'Type your remarks',14,500,MID)+report(190),H=>tabs('inspect',0,H)];
 R[46]=()=>[2085,122,inspHead('Completed','done','vdetails')+report(0),H=>tabs('inspect',0,H)];
 
 /* ---------- lists for pump operator and logistics ---------- */
@@ -355,10 +357,10 @@ R[56]=()=>logiList(false);R[57]=()=>logiList(true);R[65]=()=>logiList(true);
 const stats=y=>logCard(y,true);
 const detail2=(back,pillText,kind,rows,btm,H0)=>{const n=rows.length*43;let y=180+n+15;
  return head(VEH,pillText,kind,back)+info(180,rows)+logCard(y,true)+tile(16,y+144,'passb','View Gate Pass','pass')+tile(214,y+144,'passb','View Vehicle Details','vdetails')};
-R[48]=()=>[920,106,detail2('plist','Gate Pass Active','active',[['Gate Pass',GPL],['Vendor','ABC Transport']]),H=>fade(H,120)+`<button class="b white" data-a="history" style="left:16px;top:${H-88}px;width:182px;height:48px;background:#fff;color:${BLUE}"><b style="gap:10px"><img src="${A.history[4]}"><u>View History</u></b></button><button class="b pri" data-a="refuel" style="left:214px;top:${H-88}px;width:182px;height:48px;background:${BLUE};color:#fff"><b style="gap:10px"><img src="${A.refuel[4]}"><u>Refuel</u></b></button>`,{home:'#fff'}];
-R[58]=()=>[1135,110,detail2('lavail','Active','active',[['Gate Pass',GPL],['Vendor','ABC Transport']]),H=>footer(H,'Punch In','punchin'),{home:'#fff'}];
+R[48]=()=>[920,106,detail2('plist','Gate Pass Active','active',[['Gate Pass',GPL],['Vendor','Maa Tara Transport']]),H=>fade(H,120)+`<button class="b white" data-a="history" style="left:16px;top:${H-88}px;width:182px;height:48px;background:#fff;color:${BLUE}"><b style="gap:10px"><img src="${A.history[4]}"><u>View History</u></b></button><button class="b pri" data-a="refuel" style="left:214px;top:${H-88}px;width:182px;height:48px;background:${BLUE};color:#fff"><b style="gap:10px"><img src="${A.refuel[4]}"><u>Refuel</u></b></button>`,{home:'#fff'}];
+R[58]=()=>[1135,110,detail2('lavail','Active','active',[['Gate Pass',GPL],['Vendor','Maa Tara Transport']]),H=>footer(H,'Punch In','punchin'),{home:'#fff'}];
 const clock=()=>{const t=truck(),s=(t.base??23748)+(S.since?Math.floor((Date.now()-(t.at||S.since))/1000):0);return[s/3600,s/60%60,s%60].map(v=>String(Math.floor(v)).padStart(2,'0')).join(':')};
-R[66]=()=>{const y=639;return[909,110,detail2('lpunched','Punched In','pending',[['Gate Pass',GPL],['Vendor','ABC Transport'],['Driver',esc(S.punch.driver||'Ravi Kumar')]])
+R[66]=()=>{const y=639;return[909,110,detail2('lpunched','Punched In','pending',[['Gate Pass',GPL],['Vendor','Maa Tara Transport'],['Driver',esc(S.punch.driver||'Ravi Kumar')]])
  +card(16,y,380,125,12,'overflow:hidden')+box(17,y+1,378,32,'background:#FBEBD0;border-radius:11px 11px 0 0')+TC(y+17,'Work in Progress',14,600,MID)+img('expand',363,y+6)+hit(357,y+1,32,32,'journey','Open full journey')
  +TC(y+65,clock(),18,600,INK,80,120).replace('<span ','<span data-clock ')+TC(y+91,'Time',14,400,'#555',80,120)+T(229,y+67,dieselTotal()==='172.5 L'?'130 L':(130+num(dieselTotal())-172.5)+' L',16,600)+T(229,y+91,'Diesel Taken',14,400,'#555'),H=>footer(H,'Punch Out','punchout'),{home:'#fff'}]};
 
@@ -368,7 +370,7 @@ R[49]=()=>{let c=backBtn('pdetail')+img('pumpt',16,120)+title('Diesel History',1
  S.diesel.forEach((d,i)=>{const y=220+i*94;c+=box(43,y-5,11,11,`border:3px solid ${BLUE};background:#fff;border-radius:50%`,i<S.added?'data-pop':'')+T(65,y,d.t,12,400,'#555')+T(65,y+23,'+'+d.l+' L',16,600,'#00A870')+T(65,y+44,`Hr/km: ${d.h} HR/KM · Diesel`,12,500,MID)+T(65,y+56,'level: Full',12,500,MID)});
  return[Math.max(1047,h+348),0,c,H=>fade(H),{home:'#fff'}]};
 R[50]=()=>[920,110,backBtn('pdetail')+img('otruck',16,120)+title('Enter Diesel Details',135,INK,500,63)+T(63,161,`Add the actual amount of Diesel filled in ${VEH2}.`,12,400,'#555')
- +label('Diesel Taken',215)+input('entry.l',234,'0.0',S.entry.l,'L','inputmode="decimal"')+label('Current Hrs Mtr',319)+input('entry.h',338,'<input fields>',S.entry.h,'Hr/km','inputmode="numeric"')+T(16,404,'Previous reading: 1,286 Hrs Mtr from Logbook',14,400,'#555'),H=>footer(H,'Review Entry','review','chev'),{home:'#fff'}];
+ +label('Diesel Taken',215)+input('entry.l',234,'0.0',S.entry.l,'L','inputmode="decimal"')+label('Current Hrs Mtr',319)+input('entry.h',338,'Enter reading',S.entry.h,'Hr/km','inputmode="numeric"')+T(16,404,'Previous reading: 1,286 Hrs Mtr from Logbook',14,400,'#555'),H=>footer(H,'Review Entry','review','chev'),{home:'#fff'}];
 const eL=()=>S.entry.l||'42.5', eH=()=>S.entry.h?num(S.entry.h).toLocaleString('en-US'):'1,286';
 const float=(x,y,w,h,inner)=>box(x,y,w,h,'background:#fff;border:1px solid #E5E5E5;border-radius:12px','data-float',inner);
 R[51]=()=>[920,170,backBtn('refuel')+img('otruck',16,120)+title('Review Diesel Entry',135,INK,500,63)
@@ -376,7 +378,7 @@ R[51]=()=>[920,170,backBtn('refuel')+img('otruck',16,120)+title('Review Diesel E
  +float(22,397,102,89,T(12,20,'Diesel',14,500,MID)+T(12,38,'Taken',14,500,MID)+T(12,66,'+ '+eL()+' L',20,600,'#00A870'))+float(240,397,151,72,T(12,22,'Hr/km',14,500,MID)+T(12,49,eH()+' HR/KM',20,600,'#00A870'))
  +img('pumpart',96,429,'data-art'),H=>fade(H,170)+btn(16,H-148,380,48,'Confirm Diesel Entry','pri','addfuel')+btn(16,H-88,380,48,'Edit Details','white','refuel').replace(`color:${BLUE}`,`color:${INK}`),{home:'#fff'}];
 const bigTick=y=>success(0,'#C8EEE1','#02BC7D',[],24,[0,y]);
-R[52]=()=>[920,110,backBtn('plist')+bigTick(296)+['Diesel Entry Added','Successfully For &lt;Vehicle','No.&gt; At &lt;Date &amp; Time&gt;'].map((t,i)=>TC(501+i*34,t,24,400,INK)).join('').replace('&lt;Vehicle','&lt;Vehicle')
+R[52]=()=>[920,110,backBtn('plist')+bigTick(296)+['Diesel Entry Added','Successfully For Vehicle','WB39B7412 At 10:58 AM'].map((t,i)=>TC(501+i*34,t,24,400,INK)).join('').replace('&lt;Vehicle','&lt;Vehicle')
  ,H=>footer(H,'Back To Home','plist'),{bg:'#E6F7F1',top:'#E6F7F1',home:'#fff'}];
 
 /* ---------- punch in and out ---------- */
@@ -397,15 +399,15 @@ R[69]=()=>{const v=pv();return[920,110,done('Punched Out Successfully',[['Divisi
 R[45]=()=>{const r=(y,list,step=41)=>list.map(([k,v],i)=>T(49,y+i*step,k,12,500,MID)+TR(363,y+i*step,v,12,500,INK)+(i<list.length-1?line(49,y+i*step+20,314,'#EEE'):'')).join('');
  const sec=(y,h,head,hy)=>card(32,y,348,h,12)+T(49,hy,head,14,600);
  let c=backBtn('passback')+TC(76,'Gate Pass',14,600,INK)+box(16,113,380,1521,'background:#fff;border-radius:16px')
- +T(32,145,'&lt;Vehicle Number&gt;',16,500)+T(32,171,'EGPL/NPR/LOG/2026-27/1125',12,400,MID)+pill(380,141,'Active','active',34)
+ +T(32,145,'WB39B7412',16,500)+T(32,171,'EGPL/NPR/LOG/2026-27/1125',12,400,MID)+pill(380,141,'Active','active',34)
  +box(32,205,14,14,'background:#C4C4C4;border-radius:3px')+`<div style="left:36px;top:208px;width:6px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)"></div>`+T(57,212,'Contractor Vehicle',12,400,'#555')+box(181,205,14,14,'border:1.5px solid #555;border-radius:3px')+T(204,212,'EGPL VENDOR VEHICLE',12,400,'#555')+box(16,243,380,1,'border-top:1.5px dashed #DADADA')
  +card(32,269,348,102,12,'background:#F5F8FF')+T(49,293,'Pass Validity',14,500)+T(49,321,'From',12,400,GREY)+TR(363,321,'To',12,400,GREY)+T(49,345,'1 Feb, 2026',14,500)+TR(363,345,'17 Oct, 2026',14,500)+box(162,332,88,1,'border-top:1px dashed #BBB')
- +card(32,396,348,125,12,'background:#F5F8FF')+T(49,419,'Service Order No.',14,500)+TR(363,419,'PO - 4500000123',14,500,BLUE)+T(49,459,'Service Validity',12,400,GREY)+TR(363,459,'Service Validity End',12,400,GREY)+T(49,483,'1 Feb, 2026',14,500)+TR(363,483,'17 Oct, 2026',14,500)+box(162,470,88,1,'border-top:1px dashed #BBB')
- +sec(546,224,'Contract &amp; Work Sites',569)+r(609,[['Contractor Name','ABC INFRA'],['Contractor No.','+91 90000 00000'],['Work Location`','Civil'],['Work Division','Civil']])
- +sec(796,347,'Vehicle Details',818)+r(858,[['Type of Vehicle','Bolero'],['Engine No.','ENG0000000'],['Chassis No.','CHS00000000000000'],['RC Valid Date','1 Feb, 2026'],['Insurance Valid Date','1 Feb, 2026'],['Pollution Valid Date','1 Feb, 2026'],['Registration Date','1 Feb, 2026']])
- +sec(1168,359,'Driver Details',1189)+r(1230,[['Driver Name','Ravi Kumar'],['DL No.','XX00 20260000000'],['DL Valid Date','1 Feb, 2026'],['Driver Aadhaar No.','0000 0000 0000'],['Driver Ph. No.','9000000001']])+line(49,1414,314,'#EEE')+T(49,1434,'Address',12,500,MID)+T(49,1467,'SAMPLE STREET, NORTHPUR, EASTFORD,',12,500)+T(49,1485,'SOUTHVALE 000000',12,500)
+ +card(32,396,348,125,12,'background:#F5F8FF')+T(49,419,'Service Order No.',14,500)+TR(363,419,'PO - 4500018372',14,500,BLUE)+T(49,459,'Service Validity',12,400,GREY)+TR(363,459,'Service Validity End',12,400,GREY)+T(49,483,'1 Feb, 2026',14,500)+TR(363,483,'17 Oct, 2026',14,500)+box(162,470,88,1,'border-top:1px dashed #BBB')
+ +sec(546,224,'Contract &amp; Work Sites',569)+r(609,[['Contractor Name','SHREE BALAJI INFRA'],['Contractor No.','+91 90000 46318'],['Work Location','Civil'],['Work Division','Civil']])
+ +sec(796,347,'Vehicle Details',818)+r(858,[['Type of Vehicle','Bolero'],['Engine No.','D4FAKJ72195'],['Chassis No.','MA1TA2YBXK2F58314'],['RC Valid Date','1 Feb, 2026'],['Insurance Valid Date','1 Feb, 2026'],['Pollution Valid Date','1 Feb, 2026'],['Registration Date','1 Feb, 2026']])
+ +sec(1168,359,'Driver Details',1189)+r(1230,[['Driver Name','Ravi Kumar'],['DL No.','WB39 20180047215'],['DL Valid Date','1 Feb, 2026'],['Driver Aadhaar No.','1482 7365 9042'],['Driver Ph. No.','9000014726']])+line(49,1414,314,'#EEE')+T(49,1434,'Address',12,500,MID)+T(49,1467,'14 STATION ROAD, NORTHPUR, EASTFORD,',12,500)+T(49,1485,'SOUTHVALE 713216',12,500)
  +card(32,1552,348,58,12)+T(49,1576,'Issuing Date',12,500,MID)+TR(363,1576,'July 28, 2026',12,500);
- return[1948,120,c,H=>box(0,H-130,412,130,'background:linear-gradient(rgba(60,110,170,0),rgba(60,110,170,.75));pointer-events:none')+btn(16,H-91,178,56,'Back','white','passback','back')+btn(218,H-91,178,56,'Dowload','white','download','dl'),{bg:'linear-gradient(#FAF4E8 0px,#FBF4EA 300px,#C4E3F8 900px,#70BEFE 1500px,#5AA8FF 100%)',top:'#FAF4E8',home:'#fff'}]};
+ return[1948,120,c,H=>box(0,H-130,412,130,'background:linear-gradient(rgba(60,110,170,0),rgba(60,110,170,.75));pointer-events:none')+btn(16,H-91,178,56,'Back','white','passback','back')+btn(218,H-91,178,56,'Download','white','download','dl'),{bg:'linear-gradient(#FAF4E8 0px,#FBF4EA 300px,#C4E3F8 900px,#70BEFE 1500px,#5AA8FF 100%)',top:'#FAF4E8',home:'#fff'}]};
 
 /* ---------- bottom sheets and dialog ---------- */
 const grab=(w=412)=>box(w/2-16,7,32,3,'background:#B9B9B9;border-radius:2px');
@@ -432,7 +434,7 @@ const SH={
  44:evSheet(507,'Diesel Required',[['Diesel level','22 L'],['Status','Diesel Required'],['Requested By','Logistics Team']]),
  61:()=>[745,412,grab()+T(16,48,'Add Breakdown',28,500)+label('Breakdown Reason',106)+select('bd.r',126,S.bd.r,'',['A - Chain Problem','B - Engine Problem','C - Hydraulic Leak','D - Tyre Puncture'])
   +label('Breakdown Start Time',210)+input('bd.a',230,'4:00 PM',S.bd.a.replace(/ ?[AP]M$/i,''),S.bd.a.match(/AM$/i)?'AM':'PM')+label('Breakdown End Time',314)+input('bd.b',334,'6:00 PM',S.bd.b.replace(/ ?[AP]M$/i,''),S.bd.b.match(/AM$/i)?'AM':'PM')
-  +label('Remarks (Optional)',418,false)+`<textarea data-in="bd.note" aria-label="Remarks" class="rem" placeholder="&lt;input&gt;" style="left:16px;top:438px;width:380px;height:96px;background:#fff">${esc(S.bd.note)}</textarea>`
+  +label('Remarks (Optional)',418,false)+`<textarea data-in="bd.note" aria-label="Remarks" class="rem" placeholder="Add a note" style="left:16px;top:438px;width:380px;height:96px;background:#fff">${esc(S.bd.note)}</textarea>`
   +fade(745,120)+btn(16,658,182,48,'Close','white','close').replace(`color:${BLUE}`,`color:${INK}`)+btn(214,658,182,48,'Add Breakdown','pri','dobreak')+home(745)],
  63:confirmSheet(true),68:confirmSheet(false)
 };

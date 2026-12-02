@@ -107,7 +107,7 @@ const M={
  'inspection-config':{hash:'#40',async play(){await type('[data-in=title]','Rear Wheels',{delay:130,after:500});hide();await zoom(1160,300,1.7,2600);await wide()}},
  'gatein':{hash:'#15',async play(){await sign('sig1');await sign('sig2');hide();await wait(900)}},
  'logbook-mobile':{hash:'#50',async play(){await type('[data-in="entry.l"]','61.5',{delay:170,after:300});await type('[data-in="entry.h"]','1301',{delay:150,after:400});await tap('[data-a=review]',{after:400});hide();await wait(2400)}},
- 'logbook-web':{async setup(){await hit('#app [aria-label="Open logbook of XX00EF5566"]',{after:900})},async play(){await tap('#app [data-go="journey"]',{after:900});hide();await zoom(1010,330,1.55,2800);await wide()}},
+ 'logbook-web':{async setup(){await hit('#app [aria-label="Open logbook of WB41H2865"]',{after:900})},async play(){await tap('#app [data-go="journey"]',{after:900});hide();await zoom(1010,330,1.55,2800);await wide()}},
  'ses':{async setup(){await hit('#app [data-go="new"]');await choose('newPO','PO-8700123');await hit('#app [data-go="create"]');await hit('#app [data-go="svc:0"]');await hit('#app [data-go="next"]',{after:800});
    await fill('#app [data-in="doc"]','2026-11-20');await fill('#app [data-in="posting"]','2026-11-29');await fill('#app [data-in="ref"]','INV/204');await fill('#app [data-in="loc"]','Northpur');await hit('#app [data-go="next"]',{after:900})},
   async play(){const r=(await find('#app [data-go="edit:a2"]')).getBoundingClientRect();await zoom(r.left+110,r.top-20,2);
@@ -143,9 +143,9 @@ const req=' <b style="color:#E61300;font-weight:400">*</b>';
 const esc=s=>String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
 
 /* ---------- data: every person, company and number here is made up ---------- */
-const PO={'PO-938765678':{po:'4500000123',s:'09.01.2026',e:'13.01.2028',cn:'ABC INFRA',cm:'9000000000',wl:'CIVIL',wd:'CIVIL'},
- 'PO-938765679':{po:'4500000456',s:'01.04.2026',e:'31.03.2027',cn:'NORTHPUR HAULAGE',cm:'9000000002',wl:'PELLET PLANT',wd:'LOGISTICS'}};
-const SAMPLE={rc:'2027-12-26',ins:'2027-07-13',pol:'2026-11-15',reg:'2012-12-28',dl:'XX00 20260000000',dld:'2046-12-23',aad:'0000 0000 0000',addr:'SAMPLE STREET, NORTHPUR, EASTFORD,',pin:'000000',vs:'2026-07-28T07:00',ve:'2026-11-14T14:20'};
+const PO={'PO-938765678':{po:'4500018372',s:'09.01.2026',e:'13.01.2028',cn:'SHREE BALAJI INFRA',cm:'9000046318',wl:'CIVIL',wd:'CIVIL'},
+ 'PO-938765679':{po:'4500021946',s:'01.04.2026',e:'31.03.2027',cn:'NORTHPUR HAULAGE',cm:'9000052907',wl:'PELLET PLANT',wd:'LOGISTICS'}};
+const SAMPLE={rc:'2027-12-26',ins:'2027-07-13',pol:'2026-11-15',reg:'2012-12-28',dl:'WB39 20180047215',dld:'2046-12-23',aad:'1482 7365 9042',addr:'14 STATION ROAD, NORTHPUR, EASTFORD,',pin:'713216',vs:'2026-07-28T07:00',ve:'2026-11-14T14:20'};
 let V={},kind=0,po='PO-938765678',menu=null,screen=2,toast='',tab=0,Q={};
 const FILL=!!window.FILL;
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -176,12 +176,12 @@ const sheet=(mode)=>{const d=sheetText(mode),kd=mode==='record'?0:kind;
   +head('Contractor &amp; Work Site',373)+cell(34,395,643,52)+cell(676,395,643,52)+cell(34,446,643,52)+cell(676,446,643,52)+F('cn',56,421,590,16,'#333','Contractor Name: ')+F('cm',698,421,590,16,'#333','Contractor Mobile: ')+F('wl',56,472,590,16,'#333','Work Location: ')+F('wd',698,472,590,16,'#333','Work Division: ')
   +head('Vehicle Details',554);
  const c1=[34,122,421,719,1019,1319],t1=[56,133,432,741,1040];
- ['Sl. No','Vehicle No.','Type Of Vehicle','Engine No.','Chassis No.'].forEach((h,i)=>o+=cell(c1[i],577,c1[i+1]-c1[i]+1,50,'#FAFAFA')+cell(c1[i],625,c1[i+1]-c1[i]+1,66)+T(t1[i],602,h,16,400,'#666')+T(t1[i],658,['1','XX00AB1234','BOLERO','ENG0000000','CHS00000000000000'][i],16,400,'#555'));
+ ['Sl. No','Vehicle No.','Type Of Vehicle','Engine No.','Chassis No.'].forEach((h,i)=>o+=cell(c1[i],577,c1[i+1]-c1[i]+1,50,'#FAFAFA')+cell(c1[i],625,c1[i+1]-c1[i]+1,66)+T(t1[i],602,h,16,400,'#666')+T(t1[i],658,['1','WB39B7412','BOLERO','D4FAKJ72195','MA1TA2YBXK2F58314'][i],16,400,'#555'));
  const c2=[34,355,676,997,1319];
  [['RC Valid Date','rc'],['Insurance Valid Date','ins'],['Pollution Valid Date','pol'],['Registration Date','reg']].forEach(([h,k],i)=>o+=cell(c2[i],697,c2[i+1]-c2[i]+1,50,'#FAFAFA')+cell(c2[i],745,c2[i+1]-c2[i]+1,66)+T(c2[i]+11,722,h,16,400,'#666')+F(k,c2[i]+11,779,290));
  o+=head('Driver Details',868);const c3=[34,151,342,467,632,781,1319],t3=[45,162,353,478,643,803];
  ['Driver Name','DL No.','DL Valid Date','Driver Aadhaar No.','Driver Phone No.','Address'].forEach((h,i)=>o+=cell(c3[i],890,c3[i+1]-c3[i]+1,66,'#FAFAFA')+cell(c3[i],955,c3[i+1]-c3[i]+1,66)+T(t3[i],923,h,16,400,'#666'));
- o+=T(45,987,'RAVI KUMAR',16,400,'#555')+F('dl',162,987,176)+F('dld',353,987,110)+F('aad',478,987,150)+T(643,987,'9000000001',16,400,'#555')
+ o+=T(45,987,'RAVI KUMAR',16,400,'#555')+F('dl',162,987,176)+F('dld',353,987,110)+F('aad',478,987,150)+T(643,987,'9000014726',16,400,'#555')
   +`<span data-f="addr" data-pre="" data-x="803" data-y="987" data-w="495" style="left:803px;top:961px;width:495px;height:52px;font-size:16px;line-height:26px;color:#555;white-space:normal;overflow:hidden;display:flex;align-items:center;word-break:break-word">${d.addr?esc(d.addr):'<em>—</em>'}</span>`
   +head('Gate Pass Validity',1076)+cell(34,1098,318,66)+cell(350,1098,319,66)+F('vs',56,1131,280,16,'#555','FROM DATE: ')+F('ve',372,1131,280,16,'#555','TO DATE: ')
   +T(1004,1165,'Logistics Department / Commercial /',16,600,'#111')+T(1004,1186,'Logistics Signature',16,600,'#111');
@@ -218,7 +218,7 @@ const crumbs=(list,x=104)=>{let o='';list.forEach(([t,w,go])=>{o+=T(x,114,t,16,6
 const title=(t,x=104)=>T(x,160,t,40,400,'#181818');
 const select=(x,y,w,key,list,v,ph,label)=>`<button data-menu="${key}" data-list="${list}" aria-label="${label}" style="left:${x}px;top:${y}px;width:${w}px;height:48px;border:1px solid #D1D1D1;border-radius:4px;background:#fff;font-size:16px;text-align:left;padding:0 40px 0 13px;white-space:nowrap;overflow:hidden;color:${v?'#181818':'#949494'}">${v||ph}</button>`+chev(x+w-28,y+17,9);
 const input=(x,y,w,key,ph,label,v)=>`<input aria-label="${label}" data-in="${key}" value="${esc(v??'')}" placeholder="${ph}" autocomplete="off" style="left:${x}px;top:${y}px;width:${w}px;height:48px;padding:0 13px;border:1px solid #D1D1D1;border-radius:4px;font-size:16px;color:#181818;background:#fff">`;
-const datef=(x,y,w,key,label,time)=>{return box(x,y,w,48,'border:1px solid #D1D1D1;border-radius:4px;background:#fff','class="dbox"')+T(x+13,y+24,V[key]??DRAWN[key]?nice(V[key]??DRAWN[key]):'&lt;Date&gt;',16,400,'#181818','',`data-d="${key}"`)+img('cal',x+w-36,y+11)+`<input type="${time?'datetime-local':'date'}" class="pick" aria-label="${label}" data-in="${key}" value="${V[key]??DRAWN[key]??''}" style="left:${x}px;top:${y}px;width:${w}px;height:48px">`};
+const datef=(x,y,w,key,label,time)=>{return box(x,y,w,48,'border:1px solid #D1D1D1;border-radius:4px;background:#fff','class="dbox"')+T(x+13,y+24,V[key]??DRAWN[key]?nice(V[key]??DRAWN[key]):'Select date',16,400,'#181818','',`data-d="${key}"`)+img('cal',x+w-36,y+11)+`<input type="${time?'datetime-local':'date'}" class="pick" aria-label="${label}" data-in="${key}" value="${V[key]??DRAWN[key]??''}" style="left:${x}px;top:${y}px;width:${w}px;height:48px">`};
 
 const S={};
 /* 2: gate pass list */
@@ -227,8 +227,9 @@ const ROWS=['Pending','Pending','Pending','Active','Active','Expired'];
 const TABS=[['All Statuses',103,124,120],['Pending',234,93,251],['Active',336,80,353],['Expired',424,90,441],['Draft',522,70,538]];
 const chip=(x,cy,t,bg,fg,w)=>box(x,cy-18,w,36,`background:${bg};color:${fg};border-radius:6px;font:600 16px/36px Geist;text-align:center`,'',t);
 const done=(x,cy)=>box(x,cy-18,135,36,'border:1px solid #E3E3E3;border-radius:6px;background:#fff')+img('dbl',x+9,cy-10)+T(x+42,cy,'Completed',16,500,'#00966D');
+const LIST=[['WB39B7412','Bolero','Shree Balaji Infra','Ravi Kumar','17 Aug 2026','0123'],['WB41H2865','Tipper','Maa Tara Transport','Suresh Mondal','16 Aug 2026','0122'],['JH05CK9318','Trailer','Sai Krupa Logistics','Imran Sheikh','14 Aug 2026','0119'],['WB37E5190','Hydra Crane','Durga Roadlines','Bikash Das','11 Aug 2026','0114'],['OD09P3571','Pickup','Ganga Carriers','Manoj Yadav','06 Aug 2026','0108'],['WB23D8046','Bolero','Northpur Haulage','Sanjay Ghosh','29 Jul 2026','0097']];
 S[2]={h:1186,r:()=>{const st=V.fst||'All Statuses';
- const f=ROWS.map((s,i)=>({s,i})).filter(r=>(st==='All Statuses'||r.s===st)&&(!Q.veh||'XX00AB1234'.toLowerCase().includes(Q.veh.toLowerCase()))&&(!Q.gp||SER.toLowerCase().includes(Q.gp.toLowerCase())));
+ const f=ROWS.map((s,i)=>({s,i})).filter(r=>(st==='All Statuses'||r.s===st)&&(!Q.veh||LIST[i%6][0].toLowerCase().includes(Q.veh.toLowerCase()))&&(!Q.gp||SER.toLowerCase().includes(Q.gp.toLowerCase())));
  let o=header()+crumbs([['Dashboard',83,2],['Logistics Gate Pass',150]],104)+title('Logistics Gate Pass')+T(100,222,'Filter By',16,400,'#3B3B3B');
  o+=input(100,244,207,'q:veh','Vehicle no.','Vehicle number',Q.veh)+input(323,244,207,'q:gp','Gate Pass no.','Gate pass number',Q.gp)+input(545,244,207,'q:po','Search PO no.','PO number',Q.po)+select(768,244,207,'vendor','vendor',V.vendor,'Vendor','Vendor')+select(990,244,207,'fst','fst',V.fst&&V.fst!=='All Statuses'?V.fst:'','All Statuses','Status');
  o+=box(1431,244,393,48,'background:#fff;border:1px solid #D1D1D1;border-radius:4px')+box(1589,252,1,32,'background:#E3E3E3')+T(1447,268,'Last 7 days')+chev(1548,261,8)+img('lcal',1616,257)+T(1646,268,'Jun 20 - Jun 27 2026');
@@ -243,24 +244,25 @@ S[2]={h:1186,r:()=>{const st=V.fst||'All Statuses';
  if(f.length>1)o+=box(100,467,1724,n*79+1,'border:1px solid transparent;pointer-events:none');
  if(!f.length)o+=T(124,507,'No gate passes match these filters',16,400,'#636363');
  f.forEach((r,j)=>{const cy=507+79*j,go=r.s==='Pending'?3:r.s==='Active'?10:11;
-  o+=T(124,cy,SER,16,500,'#0069E5','',`data-go="${go}" role="link"`)+T(412,cy,'XX00AB1234')+T(591,cy,'Bolero')+done(771,cy)+chip(950,cy,r.s,...{Pending:['#F3FACB','#7A8B10',83],Active:['#EDF4FE','#1769E0',70],Expired:['#F1F1F1','#444',79]}[r.s])+T(1129,cy,'&lt;Vendor&gt;')+T(1309,cy,'Ravi Kumar')+T(1488,cy,'17 Aug 2026');
+  o+=T(124,cy,SER.replace(/\d{4}$/,LIST[r.i%6][5]),16,500,'#0069E5','',`data-go="${go}" role="link"`)+T(412,cy,LIST[r.i%6][0])+T(591,cy,LIST[r.i%6][1])+done(771,cy)+chip(950,cy,r.s,...{Pending:['#F3FACB','#7A8B10',83],Active:['#EDF4FE','#1769E0',70],Expired:['#F1F1F1','#444',79]}[r.s])+T(1129,cy,LIST[r.i%6][2])+T(1309,cy,LIST[r.i%6][3])+T(1488,cy,LIST[r.i%6][4]);
   o+=r.s==='Pending'?img('plus',1669,cy-11)+T(1704,cy,'Create Pass',16,500,'#0069E5')+hit(1662,cy-20,140,40,3,'Create Pass '+(j+1)):img('leye',1668,cy-11)+T(1702,cy,'View Pass',16,500,'#0069E5')+hit(1662,cy-20,130,40,go,'View Pass '+(j+1))});
  o+=line(101,end+49,1722,'#E6E6E6')+T(116,end+76,(f.length===6?9:f.length)+' Results',16,500,'#0B1A2B')+img('lpager',1490,end+63);return o}};
 
 /* 3: inspection preview */
-const rows=(x,y,list)=>list.map((t,i)=>T(x+17,y+76+43*i,t,14,400,'#555')+TR(x+518,y+76+43*i,'&lt;placeholder&gt;',14,400,'#555')+(i<list.length-1?line(x+17,y+97+43*i,501,'#EDEDED'):'')).join('');
+const ANS=t=>/back light/i.test(t)?'Not working':/light|indicator|horn|wiper|battery|dynamo|brake|meter|reflector/i.test(t)?'Working':/tyre|side/i.test(t)?(/rear left/i.test(t)?'Average':'Good'):/kit|extinguisher|certificate|document|belt|triangle|box/i.test(t)?'Available':/leak|damage/i.test(t)?'None':'Good';
+const rows=(x,y,list)=>list.map((t,i)=>T(x+17,y+76+43*i,t,14,400,'#555')+TR(x+518,y+76+43*i,ANS(t),14,400,'#555')+(i<list.length-1?line(x+17,y+97+43*i,501,'#EDEDED'):'')).join('');
 const pcard=(x,y,w,h,t)=>box(x,y,w,h,'border:1px solid #E3E3E3;border-radius:12px;background:#fff')+T(x+17,y+30,t,20,500);
 S[3]={h:1814,r:()=>{const acts=y=>btn(1522,y+0,56,'Back','text',2)+btn(1619,y,201,'Create Gate Pass'+gap(16)+'<i style="font:300 26px/1 Geist;font-style:normal;vertical-align:-3px">+</i>','pri',4);
  let o=header()+crumbs([['Dashboard',83,2],['Gate Pass Creation',146,2],['Request - SL - 0000123',182]])+title('Gate Pass Creation')+acts(104)+card(104,212,1716,108,16);
- [['Vendor Name','ABC Infra'],['Vendor Number','3000000000'],['Driver Name','Ravi Kumar'],['Driver Number','9000000001'],['Vehicle No.','XX00AB1234'],['Vehicle Type','Bolero'],['Work Location','Civil'],['Work Division','Civil'],['Inspection Date','17 Aug 2026']].forEach(([k,v],i)=>{const x=104+190.6*i;if(i)o+=box(x,213,1,106,'background:#EDEDED');o+=T(x+32,252,k,16,400,'#636363')+T(x+32,280,v,16,500,'#333')});
+ [['Vendor Name','Shree Balaji Infra'],['Vendor Number','3000048217'],['Driver Name','Ravi Kumar'],['Driver Number','9000014726'],['Vehicle No.','WB39B7412'],['Vehicle Type','Bolero'],['Work Location','Civil'],['Work Division','Civil'],['Inspection Date','17 Aug 2026']].forEach(([k,v],i)=>{const x=104+190.6*i;if(i)o+=box(x,213,1,106,'background:#EDEDED');o+=T(x+32,252,k,16,400,'#636363')+T(x+32,280,v,16,500,'#333')});
  o+=card(104,340,1716,1160,16)+T(136,386,'Inspection Preview',28,500)+pcard(136,424,534,243,'Lights &amp; Indicators')+rows(136,424,['Head Light','Back Light','indicators'])+pcard(695,424,534,243,'Horns &amp; Mirrors')+rows(695,424,['Front Horn','Reverse Horn','Rear View Mirror'])+pcard(1253,424,535,243,'Vehicle Condition')+rows(1253,424,['Hour Meter/KM','Dala Condition','Battery','Dynamo'])
-  +pcard(136,691,534,357,'Remarks')+T(153,766,'Other Remarks',12,500,'#555')+T(153,795,'&lt;answer&gt;',14,400,'#444')+line(153,816,501,'#EDEDED')
-  +pcard(695,691,534,357,'Signature')+T(712,755,'Driver / Vendor Signature',14,400,'#555')+T(978,755,'In-charge / Security Signature',14,400,'#555')+box(962,746,1,266,'background:#E3E3E3')+[712,978].map(x=>box(x,780,234,232,'background:#F7F7F7;border:1px solid #E3E3E3;border-radius:12px')+TC(x+117,896,'&lt;Sign&gt;',14,400,'#555')).join('')
-  +pcard(1253,691,535,357,'Tyres Condition')+rows(1253,691,['Front Left Side','Front Right Side','Rear Left Side','Rear Right Side'])+line(1270,917,501,'#EDEDED')+T(1270,938,'Tyre Remarks',12,500,'#555')+T(1270,967,'&lt;answer&gt;',14,400,'#444')
+  +pcard(136,691,534,357,'Remarks')+T(153,766,'Other Remarks',12,500,'#555')+T(153,795,'Reflectors replaced before entry',14,400,'#444')+line(153,816,501,'#EDEDED')
+  +pcard(695,691,534,357,'Signature')+T(712,755,'Driver / Vendor Signature',14,400,'#555')+T(978,755,'In-charge / Security Signature',14,400,'#555')+box(962,746,1,266,'background:#E3E3E3')+[712,978].map(x=>box(x,780,234,232,'background:#F7F7F7;border:1px solid #E3E3E3;border-radius:12px')+TC(x+117,896,(x<900?'R. Kumar':'S. Mondal'),14,400,'#555')).join('')
+  +pcard(1253,691,535,357,'Tyres Condition')+rows(1253,691,['Front Left Side','Front Right Side','Rear Left Side','Rear Right Side'])+line(1270,917,501,'#EDEDED')+T(1270,938,'Tyre Remarks',12,500,'#555')+T(1270,967,'Rear left tread slightly worn',14,400,'#444')
   +pcard(695,1072,534,396,'Vehicle Photo')+img('photo',713,1128,'class="round"')+acts(1520);return o}};
 
 /* 4-6: the three form steps, with the live document on the right */
-const form=(step,total,bars,head,sub,next)=>header()+box(0,72,917,1693,'background:#fff')+crumbs([['Dashboard',83,2],['Gate Pass for &lt;Vehicle Number&gt;',246]])+title('Gate Pass for &lt;Vehicle Number&gt;')
+const form=(step,total,bars,head,sub,next)=>header()+box(0,72,917,1693,'background:#fff')+crumbs([['Dashboard',83,2],['Gate Pass for WB39B7412',193]])+title('Gate Pass for WB39B7412')
  +btn(1427,104,108,'Cancel','text',2)+btn(1557,104,146,'Save Draft','ghost','draft')+btn(1719,104,101,'Next','pri',next)
  +box(118,244,34,34,'border:1px solid #0069E5;border-radius:6px')+img('back',124,250)+hit(118,244,34,34,screen-1,'Previous step')+T(164,261,`Step ${step}/${total}`,16,600,'#E99A00')
  +bars.map(([x,on])=>box(x,259,87,4,`background:${on?'#E99A00':'#F8E6BE'};border-radius:2px`)).join('')+T(118,316,head,28,500,'#555')+T(118,348,sub,14,400,'#777')+livePane();
@@ -273,18 +275,18 @@ const okmark=(x,y,k,show)=>`<div data-v="${k}" style="left:${x}px;top:${y}px;wid
 S[5]={h:1765,r:()=>{let o=form(2,3,[[245,0],[335,1],[425,0]],'Vehicle Details','Enter the vehicle information for this gate pass.',6);
  [[118,454,'rc','RC Valid Date'],[490,454,'ins','Insurance Valid Date'],[118,558,'pol','Pollution Valid Date'],[490,558,'reg','Registration Date']].forEach(([x,y,k,l])=>{o+=T(x,y-20,l+req,16,400,'#3B3B3B')+datef(x,y,348,k,l)+okmark(x+226,y+12,k,k==='reg'||!V[k]||state(V[k])==='Valid')});
  return o+tag(465,'rc','Under 6 month')+tag(837,'ins','Expired')+tag(465,'pol','')+foot(670,6)}};
-const vErr=()=>{const a=V.vs??DRAWN.vs,b=V.ve??DRAWN.ve;if(V.vs===undefined&&V.ve===undefined)return'&lt;Error text if any&gt;';return a&&b&&b<=a?'End date must be after the start date':''};
+const vErr=()=>{const a=V.vs??DRAWN.vs,b=V.ve??DRAWN.ve;if(V.vs===undefined&&V.ve===undefined)return'';return a&&b&&b<=a?'End date must be after the start date':''};
 S[6]={h:1765,r:()=>{let o=form(3,3,[[245,0],[335,0],[425,1]],'Driver Details','Enter the driver information for this vehicle.',7);
- o+=T(118,434,'Driving License No.'+req,16,400,'#3B3B3B')+TR(465,434,V.dl?'':'Expired',14,500,'#E61300','data-s="dl"')+input(118,454,348,'dl','&lt;input&gt;','Driving license number',V.dl)
+ o+=T(118,434,'Driving License No.'+req,16,400,'#3B3B3B')+TR(465,434,V.dl?'':'Expired',14,500,'#E61300','data-s="dl"')+input(118,454,348,'dl','Enter license number','Driving license number',V.dl)
   +T(490,434,'Driving License Validity Date'+req,16,400,'#3B3B3B')+TR(837,434,V.dld?(state(V.dld)==='Valid'?'':state(V.dld)):'Under 6 month',14,500,'#E61300','data-s="dld"')+datef(490,454,348,'dld','Driving license validity date')
-  +T(118,538,'Aadhaar No.'+req,16,400,'#3B3B3B')+input(118,558,348,'aad','&lt;input&gt;','Aadhaar number',V.aad)
-  +T(118,642,'Address'+req,16,400,'#3B3B3B')+`<textarea aria-label="Address" data-in="addr" maxlength="90" placeholder="&lt;input&gt;" style="left:118px;top:662px;width:720px;height:105px">${esc(V.addr??'')}</textarea>`
-  +T(118,803,'PIN Code'+req,16,400,'#3B3B3B')+input(118,823,348,'pin','&lt;input&gt;','PIN code',V.pin)+okmark(391,835,'pin',V.pin===undefined||/^\d{6}$/.test(V.pin))
+  +T(118,538,'Aadhaar No.'+req,16,400,'#3B3B3B')+input(118,558,348,'aad','Enter Aadhaar number','Aadhaar number',V.aad)
+  +T(118,642,'Address'+req,16,400,'#3B3B3B')+`<textarea aria-label="Address" data-in="addr" maxlength="90" placeholder="Enter address" style="left:118px;top:662px;width:720px;height:105px">${esc(V.addr??'')}</textarea>`
+  +T(118,803,'PIN Code'+req,16,400,'#3B3B3B')+input(118,823,348,'pin','Enter PIN code','PIN code',V.pin)+okmark(391,835,'pin',V.pin===undefined||/^\d{6}$/.test(V.pin))
   +box(118,919,720,222,'border:1px solid #E3E3E3;border-radius:16px')+T(143,952,'Gate Pass Validity',16,600,'#333')+T(143,1002,'Start Date'+req,16,400,'#3B3B3B')+datef(143,1022,288,'vs','Validity start',1)+box(461,1029,34,34,'background:#F1F1F1;border-radius:6px')+img('swap',466,1034)+hit(461,1029,34,34,'swap','Swap dates')+T(525,1002,'End Date'+req,16,400,'#3B3B3B')+datef(525,1022,288,'ve','Validity end',1)+T(143,1108,vErr(),16,600,'#E61300','','data-err');
  return o+foot(1205,7)}};
 
 /* 7: preview, 8: created, 10/11: view */
-S[7]={h:1765,r:()=>header()+crumbs([['Dashboard',83,2],['Gate Pass for &lt;Vehicle Number&gt;',246]])+title('Preview')+btn(1106,104,108,'Cancel','text',2)+btn(1235,104,146,'Save Draft','ghost','draft')+btn(1397,104,210,'Edit Gate Pass'+gap(38),'ghost',4)+img('pen',1550,117)+btn(1623,104,197,'Create Gate Pass','pri',8)+doc(284,244)};
+S[7]={h:1765,r:()=>header()+crumbs([['Dashboard',83,2],['Gate Pass for WB39B7412',193]])+title('Preview')+btn(1106,104,108,'Cancel','text',2)+btn(1235,104,146,'Save Draft','ghost','draft')+btn(1397,104,210,'Edit Gate Pass'+gap(38),'ghost',4)+img('pen',1550,117)+btn(1623,104,197,'Create Gate Pass','pri',8)+doc(284,244)};
 const say='say:Download and print are not part of this prototype';
 S[8]={h:1765,r:()=>header()+btn(284,96,130,gap(26)+'Dashboard','line',2)+img('arr',293,110)+T(284,192,'Gate Pass created successfully',40)+chip(873,192,'Active','#DDEBFD','#1769E0',122).replace('font:600 16px/36px','font:600 24px/56px').replace('top:174px','top:164px').replace('height:36px','height:56px')
  +btn(1145,164,256,'Download Gate Pass'+gap(38),'ghost',say)+img('dlb',1346,177)+btn(1417,164,217,'Print Gate Pass'+gap(36),'pri',say)+img('prw',1578,177)+doc(284,250)};
@@ -295,7 +297,7 @@ S[10]={h:1765,r:()=>view(false)};S[11]={h:1765,r:()=>view(true)};
 
 /* 13-15: the purchase order seen after vehicles are assigned */
 const poPage=on=>{let o=header()+crumbs([['Dashboard',83,2],['Manage NFAs',105],['PO-74285719',103]])+title('PO-74285719');
- [[105,'Document Type','NFO Purchase Order'],[309,'PR no.','PR - 3638438'],[465,'Plant','Plant - Name Placeholder'],[707,'Requisitioner','301B-AUTOMO. - 301B-AUTOMO.EXP.NFA']].forEach(([x,k,v])=>o+=T(x,220,k,16,400,'#636363')+T(x,248,v,16,500,'#333'));
+ [[105,'Document Type','NFO Purchase Order'],[309,'PR no.','PR - 3638438'],[465,'Plant','Common Aluminium Plant'],[707,'Requisitioner','301B-AUTOMO. - 301B-AUTOMO.EXP.NFA']].forEach(([x,k,v])=>o+=T(x,220,k,16,400,'#636363')+T(x,248,v,16,500,'#333'));
  o+=card(105,281,1693,138,16)+line(145,319,1613,'#03A171',2)+[145,973,1758].map(x=>img('tick',x-9,311,'class="dot"')).join('')+T(137,351,'L1 - NFA Created',16,500)+T(137,380,'Neha Rao • 15 May 2020 8:00 am',14,400,'#333')+TC(973,351,'Commercial Approved',16,500)+TC(973,380,'Kabir Sen • 15 May 2020 8:00 am',14,400,'#333')+TR(1766,351,'NFO Published',16,500);
  o+=box(105,447,538,56,'background:#F1F1F1;border:1px solid #EBEBEB;border-radius:10px')+box(on?360:109,452,on?158:241,46,'background:#fff;border-radius:8px')+T(125,475,'Vehicle Assignment Details',16,600,on?'#666':'#181818')+T(375,475,'Vehicle Logbook',16,600,on?'#181818':'#666')+T(543,475,'PO Details',16,600,'#666')+hit(109,452,241,46,15,'Vehicle Assignment Details')+hit(360,452,158,46,14,'Vehicle Logbook')+hit(526,452,112,46,'say:PO Details has no screen in this file','PO Details');return o};
 const empty=(h,badge,bx,bw,art,t,cy)=>card(105,523,1691,h,16)+box(bx,565,bw,36,'background:#F3FACB;color:#E8960C;border-radius:8px;font:600 16px/36px Geist;text-align:center','',badge)+art+TC(951,cy,t,28,500);
@@ -304,10 +306,10 @@ S[14]={h:1141,r:()=>poPage(1)+empty(328,'Vehicle Logbook Unavailable',831,241,im
 S[15]={h:1141,r:()=>{let o=poPage(0)+card(105,523,1723,191,16)+box(121,539,1692,159,'border:1px solid #E3E3E3')+box(122,540,1690,78,'background:#FAFAFA')+line(122,618,1690,'#E3E3E3');
  const xs=[121,363,604,846,1088,1329,1571];xs.slice(1).forEach(x=>o+=box(x,539,1,159,'background:#E3E3E3'));
  ['Vehicle No.','Inspection','Gate Pass Status','Vendor','Vehicle Type','Driver','Requested Date'].forEach((t,i)=>o+=T(xs[i]+24,579,t,16,500));
- return o+T(145,658,'XX00AB1234')+done(387,658)+chip(628,658,'Active','#EDF4FE','#1769E0',70)+T(870,658,'&lt;Vendor&gt;')+T(1111,658,'Bolero')+T(1353,658,'Ravi Kumar')+T(1595,658,'17 Aug 2026')}};
+ return o+T(145,658,'WB39B7412')+done(387,658)+chip(628,658,'Active','#EDF4FE','#1769E0',70)+T(870,658,'Shree Balaji Infra')+T(1111,658,'Bolero')+T(1353,658,'Ravi Kumar')+T(1595,658,'17 Aug 2026')}};
 
 /* ---------- render and events ---------- */
-const O={po:Object.keys(PO),vendor:['ABC Infra','Northpur Haulage'],fst:['All Statuses','Pending','Active','Expired','Draft']};
+const O={po:Object.keys(PO),vendor:['Shree Balaji Infra','Northpur Haulage'],fst:['All Statuses','Pending','Active','Expired','Draft']};
 let k=1;
 function render(){
  const y=scrollY,s=S[screen];k=Math.min(innerWidth,document.documentElement.clientWidth)/1920;
@@ -343,7 +345,7 @@ stage.addEventListener('input',e=>{const key=e.target.dataset.in;if(!key)return;
  if(key.startsWith('q:')){const f=key.slice(2),at=e.target.selectionStart;Q[f]=v;render();const el=stage.querySelector(`[data-in="${key}"]`);el.focus();el.setSelectionRange(at,at);return}
  V[key]=v;
  /* update in place so the caret and the date picker are never interrupted */
- const q=s=>stage.querySelector(s),d=q(`[data-d="${key}"]`);if(d)d.innerHTML=v?nice(v):'&lt;Date&gt;';
+ const q=s=>stage.querySelector(s),d=q(`[data-d="${key}"]`);if(d)d.innerHTML=v?nice(v):'Select date';
  const tagEl=q(`[data-s="${key}"]`);if(tagEl)tagEl.textContent=key==='dl'?(v?'':'Expired'):(v&&state(v)!=='Valid'&&key!=='reg'?state(v):'');
  const ok=q(`[data-v="${key}"]`);if(ok)ok.style.opacity=(key==='pin'?/^\d{6}$/.test(v):!!v&&(key==='reg'||state(v)==='Valid'))?1:0;
  const er=q('[data-err]');if(er)er.innerHTML=vErr();

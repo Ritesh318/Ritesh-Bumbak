@@ -282,6 +282,9 @@ footer .soc svg{width:17px;height:17px;stroke:#444;fill:none;stroke-width:1.6}
   .feature .txt{flex-direction:column;align-items:flex-start}
   .dl{margin-top:20px}
 }
+/* phones: keep the hero and experience list inside the screen */
+@media(max-width:700px){.hero h1{font-size:min(26px,calc((100vw - 52px) / 14.8))}.hero .cta{flex-wrap:wrap;padding-inline:16px}}
+@media(max-width:640px){.xtitle{flex:1 1 0;min-width:0}.xlogo,.xyear{flex:none}.xyear{text-align:right}}
 </style>
 </head>
 <body>
@@ -336,7 +339,7 @@ footer .soc svg{width:17px;height:17px;stroke:#444;fill:none;stroke-width:1.6}
     <article class="card feature" data-cursor data-href="wms-case-study/index.html">
       <div class="vis"><img src="assets/wms-project.jpg" alt="Workflow Management System"></div>
       <div class="txt">
-        <h3>Reduced Enterprise Workflow TAT</h3>
+        <h3>Six kinds of users, each with a different job. One workflow.</h3>
         <a class="btn btn--primary" href="wms-case-study/index.html">View Case Study <svg><use href="#i-arr-r"/></svg></a>
       </div>
     </article>

@@ -135,7 +135,7 @@ const M={
  'inspection-config':{hash:'#40',async play(){await type('[data-in=title]','Rear Wheels',{delay:130,after:500});hide();await zoom(1160,300,1.7,2600);await wide()}},
  'gatein':{hash:'#15',async play(){await sign('sig1');await sign('sig2');hide();await wait(900)}},
  'logbook-mobile':{hash:'#50',async play(){await type('[data-in="entry.l"]','61.5',{delay:170,after:300});await type('[data-in="entry.h"]','1301',{delay:150,after:400});await tap('[data-a=review]',{after:400});hide();await wait(2400)}},
- 'logbook-web':{async setup(){await hit('#app [aria-label="Open logbook of XX00EF5566"]',{after:900})},async play(){await tap('#app [data-go="journey"]',{after:900});hide();await zoom(1010,330,1.55,2800);await wide()}},
+ 'logbook-web':{async setup(){await hit('#app [aria-label="Open logbook of WB41H2865"]',{after:900})},async play(){await tap('#app [data-go="journey"]',{after:900});hide();await zoom(1010,330,1.55,2800);await wide()}},
  'ses':{async setup(){await hit('#app [data-go="new"]');await choose('newPO','PO-8700123');await hit('#app [data-go="create"]');await hit('#app [data-go="svc:0"]');await hit('#app [data-go="next"]',{after:800});
    await fill('#app [data-in="doc"]','2026-11-20');await fill('#app [data-in="posting"]','2026-11-29');await fill('#app [data-in="ref"]','INV/204');await fill('#app [data-in="loc"]','Northpur');await hit('#app [data-go="next"]',{after:900})},
   async play(){const r=(await find('#app [data-go="edit:a2"]')).getBoundingClientRect();await zoom(r.left+110,r.top-20,2);
@@ -227,7 +227,7 @@ const phone=()=>{const s=steps[cur];
  <div class="ph-scroll"><div class="ph-flow"><h3 data-p="title">${esc(s.title)||'<em>Screen title</em>'}</h3>`;
  s.qs.forEach((qn,i)=>{o+=`<section data-p="q:${i}"><h4>${i+1}. <span data-p="qt:${i}">${esc(qn.t)||'<em>Question</em>'}</span>${qn.req?' <b>*</b>':''}</h4>`;
   if(qn.type.includes('Select'))o+=`<div class="ph-opts">${qn.o.map((v,j)=>{const sel=(picks[cur+':'+i]||[]).includes(j);return`<button class="ph-opt${sel?' on':''}" data-a="ppick" data-i="${i}" data-j="${j}" data-p="o:${i}:${j}"><i></i><span>${esc(v)||'<em>Option</em>'}</span></button>`}).join('')}</div>`;
-  else o+=qn.type==='Number Input'?'<div class="ph-in">&lt;Number input | &gt;<em>KMs</em></div>':'<div class="ph-in tall">&lt;Text input | &gt;</div>';
+  else o+=qn.type==='Number Input'?'<div class="ph-in">Enter reading<em>KMs</em></div>':'<div class="ph-in tall">Type your remarks</div>';
   o+='</section>'});
  o+=`</div></div><div class="ph-bar"><button class="ph-rej" data-a="preject">Reject<i>×</i></button><button class="ph-next" data-a="pnext">${cur===steps.length-1?'Complete':'Next'}<i>›</i></button></div><div class="ph-home"></div>`;
  return`<div class="phz"><div class="ph">${o}</div></div>`};

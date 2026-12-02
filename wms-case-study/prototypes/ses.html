@@ -117,7 +117,7 @@ const M={
  'inspection-config':{hash:'#40',async play(){await type('[data-in=title]','Rear Wheels',{delay:130,after:500});hide();await zoom(1160,300,1.7,2600);await wide()}},
  'gatein':{hash:'#15',async play(){await sign('sig1');await sign('sig2');hide();await wait(900)}},
  'logbook-mobile':{hash:'#50',async play(){await type('[data-in="entry.l"]','61.5',{delay:170,after:300});await type('[data-in="entry.h"]','1301',{delay:150,after:400});await tap('[data-a=review]',{after:400});hide();await wait(2400)}},
- 'logbook-web':{async setup(){await hit('#app [aria-label="Open logbook of XX00EF5566"]',{after:900})},async play(){await tap('#app [data-go="journey"]',{after:900});hide();await zoom(1010,330,1.55,2800);await wide()}},
+ 'logbook-web':{async setup(){await hit('#app [aria-label="Open logbook of WB41H2865"]',{after:900})},async play(){await tap('#app [data-go="journey"]',{after:900});hide();await zoom(1010,330,1.55,2800);await wide()}},
  'ses':{async setup(){await hit('#app [data-go="new"]');await choose('newPO','PO-8700123');await hit('#app [data-go="create"]');await hit('#app [data-go="svc:0"]');await hit('#app [data-go="next"]',{after:800});
    await fill('#app [data-in="doc"]','2026-11-20');await fill('#app [data-in="posting"]','2026-11-29');await fill('#app [data-in="ref"]','INV/204');await fill('#app [data-in="loc"]','Northpur');await hit('#app [data-go="next"]',{after:900})},
   async play(){const r=(await find('#app [data-go="edit:a2"]')).getBoundingClientRect();await zoom(r.left+110,r.top-20,2);
@@ -164,9 +164,12 @@ const check=(x,y,on,go,label,muted,s=20)=>box(x,y,s,s,on?`background:${muted?'#A
 const SUP='1000 - Common Aluminium Plant Northpur',REQ='101B-AUTOMO. - 101B-AUTOMO.EXP.NFA';
 const POS=['PO-00034567','PO-45000121','PO-5600122','PO-8700123','PO-23400124','PO-12300125'];
 const row=(ses,po,val,date='Jan 19, 2020',st='Published')=>({ses,po,val,date,st});
-const LIST=[row('SES-43500001','PO-45000121',1200),row('SES-6780002','PO-45000121',1200),row('SES-7230003','PO-45000121',1200),row('SES-19820004','PO-5600122',1200),row('SES-73920005','PO-8700123',23226),row('SES-73920006','PO-23400124',21190),row('SES-73920007','PO-12300125',1200,'Feb 1, 2020'),row('SES-73920008','PO-8700123',1200,'Feb 1, 2020'),row('SES-73920009','PO-5600122',1200,'Feb 2, 2020')];
+const LIST=[row('SES-43500001','PO-45000121',1200),row('SES-6780002','PO-45000121',8640,'Jan 17, 2020'),row('SES-7230003','PO-45000121',4315,'Jan 14, 2020'),row('SES-19820004','PO-5600122',12780,'Jan 11, 2020'),row('SES-73920005','PO-8700123',23226,'Jan 8, 2020'),row('SES-73920006','PO-23400124',21190,'Jan 6, 2020'),row('SES-73920007','PO-12300125',6950,'Feb 1, 2020'),row('SES-73920008','PO-8700123',15420,'Feb 3, 2020'),row('SES-73920009','PO-5600122',3875,'Feb 5, 2020')];
+const PICK=(a,i)=>a[i%a.length];
+const SVC=i=>PICK(['30000968 - Haulage Charges','30000972 - Loading Charges','30000981 - Detention Charges','30000994 - Fuel Surcharge'],i);
+const GL=i=>PICK(['54000000','54000120','54000240','54000360'],i);
 const act=(id,total,pub)=>({id,total,pub});
-const BASE=[{name:'Car Service',label:'1/2 Activity Published',acts:[act('a1',5,3),act('a2',8,3)]},{name:'Caaaaaar Service',acts:[act('b1',5,5),act('b2',8,8)]}];
+const BASE=[{name:'Car Service',label:'1/2 Activity Published',acts:[act('a1',5,3),act('a2',8,3)]},{name:'Crane Service',acts:[act('b1',5,5),act('b2',8,8)]}];
 const blank=()=>({po:'PO-00034567',sel:{},qty:{},doc:'',posting:'',ref:'inv/001',loc:'',ext:'',text:'',from:'2026-06-29',to:'2026-06-29',started:false});
 const BOOK={};
 const services=po=>BOOK[po]||(BOOK[po]=BASE.map(s=>({...s,acts:s.acts.map(a=>({...a}))})));
@@ -219,7 +222,7 @@ const listing=()=>{
 
 /* ---------- shared head of the three steps and the preview ---------- */
 const head=()=>crumbs([['Dashboard','to:16'],['Service Entry Sheet','to:16']])
- +[['PO No.',D.po.replace('PO-','PO - '),104],['Plant','&lt;Plant Placeholder&gt;',272],['Requisitioner',REQ,474]].map(([l,v,x])=>T(x,221,l,16,400,'#5C5C5C')+T(x,249,v,16,600,'#242424')).join('');
+ +[['PO No.',D.po.replace('PO-','PO - '),104],['Plant','Common Aluminium Plant',272],['Requisitioner',REQ,510]].map(([l,v,x])=>T(x,221,l,16,400,'#5C5C5C')+T(x,249,v,16,600,'#242424')).join('');
 const topBtns=publish=>publish
  ?btn(1405,104,110,'Cancel','to:16','text')+btn(1535,104,146,'Save Draft','draft','ghost')+btn(1697,104,123,'Publish','publish','pri',48,'text-align:left;padding-left:16px;')+at('pub',1792,128)
  :btn(1421,104,111,'Cancel','to:16','text')+btn(1552,104,146,'Save Draft','draft','ghost')+btn(1714,104,101,'Next','next');
@@ -245,7 +248,7 @@ const step1=()=>{
   const label=s.label&&!done?s.label:`${done}/${s.acts.length} Activity Published`;
   const open=s.acts.filter(a=>a.pub<a.total),allOn=open.length>0&&open.every(a=>D.sel[a.id]);
   o+=card(98,y,1722,370)+check(131,y+35,allOn,'svc:'+si,'Select '+s.name,false,22)+T(162,y+46,s.name,28,500)
-   +meta(y+99,[['Service Text','service text here',130],['Tax Code','364324872348',288],['Delivery Date','Monday, 29 June 2026',440],['Currency','EUR',639],['Exchange Rate','1 ₤ AED = &nbsp;₹ 56 INR',745]]);
+   +meta(y+99,[['Service Text','Pickup with driver',130],['Tax Code','364324872348',288],['Delivery Date','Monday, 29 June 2026',440],['Currency','EUR',639],['Exchange Rate','1 ₤ AED = &nbsp;₹ 56 INR',745]]);
   const bx=full?1561:1564;
   o+=box(bx,y+(full?33:32),1788-bx,85,`border-radius:10px;border:1px solid ${full?'#CFF6E8':'#FCEBCF'};background:${full?'#E6FBF3':'#FFF8EC'}`)+T(bx+16,y+57,'Completion Status',16,500,'#333')+at(full?'gck':'pieo',bx+27,y+91)+T(bx+43,y+91,label,16,400,'#4A4A4A')
    +T(130,y+172,'Activities for Service Entry Sheet',16,600,'#424242');
@@ -254,8 +257,8 @@ const step1=()=>{
   o+=grid([130,206,533,861,1116,1371,1511,1647,1787],ty,[['SELECT',146],['SERVICE ACTIVITY NUMBER &amp; SHORT TEXT',222],['COST CENTRE/TRACKING',541],['TOTAL QUANTITY',869],['QUANTITY PUBLISHED',1124],['G/L ACCOUNT',1379],['GROSS PRICE',1519],['NET VALUE',1655]],s.acts.length);
   s.acts.forEach((a,i)=>{const cy=ty+70+47*i,comp=a.pub>=a.total;
    o+=check(146,cy-10,!!D.sel[a.id],comp?'say:This activity is already fully published':'sel:'+a.id,`Select activity ${i+1} of ${s.name}`)
-    +T(222,cy,'30000001 - Haulage Charges',14,400,'#4A4A4A')+T(541,cy,'1000AUTOMO - Automobile Expenses',14,400,'#4A4A4A')+T(869,cy,a.total,14,400,'#4A4A4A')+at(comp?'gck':'pieo',1134,cy)+T(1150,cy,`${a.pub}/${a.total} QTY SES Published`,14,400,'#4A4A4A')
-    +T(1379,cy,'54000000',14,400,'#4A4A4A')+T(1519,cy,'₹ 4,57,356',14,400,'#4A4A4A')+T(1655,cy,'₹ 16,57,356',14,400,'#4A4A4A')})});
+    +T(222,cy,SVC(i),14,400,'#4A4A4A')+T(541,cy,'1000AUTOMO - Automobile Expenses',14,400,'#4A4A4A')+T(869,cy,a.total,14,400,'#4A4A4A')+at(comp?'gck':'pieo',1134,cy)+T(1150,cy,`${a.pub}/${a.total} QTY SES Published`,14,400,'#4A4A4A')
+    +T(1379,cy,GL(i),14,400,'#4A4A4A')+T(1519,cy,PICK(['₹ 4,57,356','₹ 86,420','₹ 32,750','₹ 1,18,900'],i),14,400,'#4A4A4A')+T(1655,cy,PICK(['₹ 16,57,356','₹ 6,91,360','₹ 1,63,750','₹ 9,51,200'],i),14,400,'#4A4A4A')})});
  o+=botBtns(1194,1820);
  return{o,h:1306}};
 
@@ -265,9 +268,9 @@ const step2=()=>{
  const lab=(x,cy,t,req)=>T(x,cy,t+(req?' <b style="color:#E61300;font-weight:400">*</b>':''),16,400,'#333');
  return{o:head()+T(104,161,'Service Entry Sheet',40,400)+topBtns()+stepper()+card(104,390,1715,403)+T(136,437,'Accept Details',28,600)
   +lab(136,487,'Document Date (Invoice Date)',1)+datef(136,506,810,'doc',D.doc,'Enter date','Document date')
-  +lab(978,487,'Posting Date',1)+datef(978,506,810,'posting',D.posting,'&lt;Today date (Editable with Backdate)&gt;','Posting date')
-  +lab(136,593,'Reference (Invoice no.)',1)+count(945,'ref',100)+input(136,610,810,'ref',D.ref,'&lt;Input&gt;','Reference invoice number',100)
-  +lab(978,593,'Service Location')+count(1787,'loc',25)+input(978,610,810,'loc',D.loc,'&lt;Input&gt;','Service location',25)
+  +lab(978,487,'Posting Date',1)+datef(978,506,810,'posting',D.posting,'Select posting date','Posting date')
+  +lab(136,593,'Reference (Invoice no.)',1)+count(945,'ref',100)+input(136,610,810,'ref',D.ref,'Enter invoice number','Reference invoice number',100)
+  +lab(978,593,'Service Location')+count(1787,'loc',25)+input(978,610,810,'loc',D.loc,'Enter location','Service location',25)
   +lab(136,695,'External no.')+input(136,714,810,'ext',D.ext,'Max 40 character','External number',40)
   +lab(978,695,'Document Text')+input(978,714,810,'text',D.text,'Max 40 character','Document text',40)
   +botBtns(826,1820),h:1186}};
@@ -283,12 +286,12 @@ const step3=()=>{
   +T(130,487,'From Period <b style="color:#E61300;font-weight:400">*</b>',16,400,'#333')+datef(130,506,810,'from',D.from,'Enter date','From period')
   +T(972,487,'To Period <b style="color:#E61300;font-weight:400">*</b>',16,400,'#333')+datef(972,506,810,'to',D.to,'Enter date','To period')
   +card(98,610,1716,ce-610)+T(130,657,'Car Service',28,600)
-  +meta(709,[['Service Text','service text here',130],['Tax Code','364324872348',288],['Delivery Date','Monday, 29 June 2026',440],['Cost Centre/Tracking',REQ,639]])
+  +meta(709,[['Service Text','Pickup with driver',130],['Tax Code','364324872348',288],['Delivery Date','Monday, 29 June 2026',440],['Cost Centre/Tracking',REQ,639]])
   +T(130,783,'Verify Service Activities',16,600,'#424242')
   +grid([130,502,874,1014,1154,1259,1399,1535,1641,1782],ty,[['SERVICE ACTIVITY NUMBER &amp; SHORT TEXT',146],['COST CENTRE/TRACKING',510],['G/L ACCOUNT',882],['UOM',1022],['QUANTITY',1162],['TAX TARIFF CODE',1267],['GROSS PRICE',1407],['TAX CODE',1543,1],['NET VALUE',1649]],n)
   +infoTip(1066,830);
  list.forEach((a,i)=>{const cy=877+47*i;const g='#4A4A4A';
-  o+=T(146,cy,'30000001 - Haulage Charges',14,400,g)+T(510,cy,'1000AUTOMO - Automobile Expenses',14,400,g)+T(882,cy,'54000000',14,400,g)+T(1022,cy,'&lt;Unit&gt;',14,400,g)+qtyCell(a,1162,cy,1242)+T(1267,cy,'&lt;code&gt;',14,400,g)+T(1407,cy,inr(a.gross),14,400,g)+T(1543,cy,'CS',14,400,g)+T(1649,cy,inr(a.net),14,400,g,'',`data-net="${a.id}"`)});
+  o+=T(146,cy,SVC(i),14,400,g)+T(510,cy,'1000AUTOMO - Automobile Expenses',14,400,g)+T(882,cy,GL(i),14,400,g)+T(1022,cy,'TRP',14,400,g)+qtyCell(a,1162,cy,1242)+T(1267,cy,'V5',14,400,g)+T(1407,cy,inr(a.gross),14,400,g)+T(1543,cy,'CS',14,400,g)+T(1649,cy,inr(a.net),14,400,g,'',`data-net="${a.id}"`)});
  o+=botBtns(ce+32,1814);
  return{o,h:Math.max(1787,ce+200)}};
 
@@ -296,12 +299,12 @@ const step3=()=>{
 const preview=()=>{
  const list=chosen(),n=list.length,ty=496,te=ty+47+47*n,ce=te+32,by=ce+21,sel=list.filter(a=>a.sel).length;
  let o=head()+T(104,161,'Preview Entry Sheet',40,400)+topBtns(true)+card(104,296,1715,ce-296)+T(136,343,'Car Service',28,500)
-  +meta(395,[['Service Text','service text here',136],['Tax Code','364324872348',294],['Delivery Date','Monday, 29 June 2026',446],['Currency','EUR',645],['Exchange Rate','1 ₤ AED = &nbsp;₹ 56 INR',751]])
+  +meta(395,[['Service Text','Pickup with driver',136],['Tax Code','364324872348',294],['Delivery Date','Monday, 29 June 2026',446],['Currency','EUR',645],['Exchange Rate','1 ₤ AED = &nbsp;₹ 56 INR',751]])
   +T(136,470,'Activities for Service Entry Sheet',16,600,'#424242')+R(1787,470,`${sel}/${n} Selected`,16,500,'#4A4A4A')+at('pieb',1787-tw(`${sel}/${n} Selected`,16,500)-16,470)
   +grid([136,212,546,880,1020,1160,1265,1405,1541,1647,1787],ty,[['SELECT',152],['SERVICE ACTIVITY NUMBER &amp; SHORT TEXT',228],['COST CENTRE/TRACKING',554],['G/L ACCOUNT',888],['UOM',1028],['QUANTITY',1168],['TAX TARIFF CODE',1273],['GROSS PRICE',1413],['TAX CODE',1549,1],['NET VALUE',1655]],n)
   +infoTip(1072,520);
  list.forEach((a,i)=>{const cy=567+47*i,g='#4A4A4A';
-  o+=check(152,cy-10,a.sel,null,'',true)+T(228,cy,'30000001 - Haulage Charges',14,400,g)+T(554,cy,'1000AUTOMO - Automobile Expenses',14,400,g)+T(888,cy,'54000000',14,400,g)+T(1028,cy,'&lt;Unit&gt;',14,400,g)+qtyCell(a,1168,cy,1248)+T(1273,cy,'&lt;code&gt;',14,400,g)+T(1413,cy,inr(a.gross),14,400,g)+T(1549,cy,'CS',14,400,g)+T(1655,cy,inr(a.net),14,400,g,'',`data-net="${a.id}"`)});
+  o+=check(152,cy-10,a.sel,null,'',true)+T(228,cy,SVC(i),14,400,g)+T(554,cy,'1000AUTOMO - Automobile Expenses',14,400,g)+T(888,cy,GL(i),14,400,g)+T(1028,cy,'TRP',14,400,g)+qtyCell(a,1168,cy,1248)+T(1273,cy,'V5',14,400,g)+T(1413,cy,inr(a.gross),14,400,g)+T(1549,cy,'CS',14,400,g)+T(1655,cy,inr(a.net),14,400,g,'',`data-net="${a.id}"`)});
  const dd=v=>v?nice(v):'Monday, 29 June 2026';
  o+=card(104,by,1715,183)+line(767,by+1,1,'#E6E6E6',181)+T(136,by+46,'Service Period',28,600)+at('pen',353,by+45)+hit(337,by+29,32,32,'step:2','Edit service period')
   +T(816,by+46,'Accept Details',28,600)+at('pen',1028,by+45)+hit(1012,by+29,32,32,'step:1','Edit accept details');
@@ -316,7 +319,7 @@ const poPage=()=>{
  const po=D.po,g='#4A4A4A';
  let o=crumbs([['Dashboard','to:16'],[po]])+T(104,161,po,40,400)
   +`<button data-go="newfor" style="left:1664px;top:104px;width:155px;height:48px;border-radius:4px;background:${BLUE};color:#fff;font-size:16px;font-weight:600;text-align:left;padding-left:52px">Create SES</button>`+at('wplus',1693,128)
-  +[['PO No.',po,104],['Plant','&lt;Plant Placeholder&gt;',306],['Requisitioner',REQ,508]].map(([l,v,x])=>T(x,221,l,16,400,'#5C5C5C')+T(x,249,v,16,600,'#242424')).join('')
+  +[['PO No.',po,104],['Plant','Common Aluminium Plant',306],['Requisitioner',REQ,544]].map(([l,v,x])=>T(x,221,l,16,400,'#5C5C5C')+T(x,249,v,16,600,'#242424')).join('')
   +box(104,305,1692,138,'background:#fff;border-radius:16px')+line(144,343,1613,'#02A36B',2);
  [144,600,972,1344].forEach(x=>o+=box(x-9,335,18,18,'background:#02A36B;border-radius:50%')+box(x-4,340,8,5,'border:solid #fff;border-width:0 0 1.8px 1.8px;transform:rotate(-45deg)'));
  o+=box(1747,334,20,20,`border:3px solid ${BLUE};border-radius:50%;background:#fff`)+box(1755,342,4,4,`background:${BLUE};border-radius:50%`)
@@ -330,25 +333,25 @@ const poPage=()=>{
  o+=card(104,548,1690,583)+line(651,549,1,'#EDEDED',366)+line(105,732,1688,'#EDEDED')+line(105,915,1688,'#EDEDED')+line(1216,732,1,'#EDEDED',183);
  const sec=(t,x,y)=>T(x,y,t,28,500),f=(l,v,x,y)=>T(x,y,l,16,400,MUTE)+T(x,y+28,v,16,500,'#333');
  o+=sec('Supplier Details',136,595)+f('Supplier','3000 - Northpur Local Pur',136,664)+sec('Organization Details',700,595)+f('Purchase Org.','3000 - Northpur Local Pur',700,664)+f('Purchase Group','J02 - Arjun Mehta',1071,664)+f('Company Code','EGPL - Example Steel and Power Ltd.',1442,664)
-  +sec('Delivery Details',136,779)+f('Payment Terms','0001 - Payable immediately due net',136,848)+sec('Communication Details',700,779)+f('Our Reference','TEST',700,848)+f('Your Reference','TEST',983,848)+sec('Validity Details',1265,779)+f('Validity Start Date','TEST',1265,848)+f('Validity End Date','TEST',1548,848)
-  +sec('Customer Data',136,962)+f('Purchase Type','CS',136,1032)+T(490,1032,'Justification (if PT is Single Source, OEM)',16,400,MUTE)+T(490,1064,'Please find the attached table containing the Purchase Organization and',16,500,'#333')+T(490,1088,'the corresponding Company Code details.',16,500,'#333');
- o+=card(104,1152,1690,524)+T(145,1199,'1. Car Service',28,500)+meta(1247,[['Service Text','service text here',136],['Tax Code','364324872348',293],['Delivery Date','Monday, 29 June 2026',445],['Currency','EUR',644],['Exchange Rate','1 ₤ AED = &nbsp;₹ 56 INR',750]])
+  +sec('Delivery Details',136,779)+f('Payment Terms','0001 - Payable immediately due net',136,848)+sec('Communication Details',700,779)+f('Our Reference','NFO/LOG/0482',700,848)+f('Your Reference','SBI/QTN/117',983,848)+sec('Validity Details',1265,779)+f('Validity Start Date','01 Dec 2026',1265,848)+f('Validity End Date','30 Nov 2027',1548,848)
+  +sec('Customer Data',136,962)+f('Purchase Type','CS',136,1032)+T(490,1032,'Justification (if PT is Single Source, OEM)',16,400,MUTE)+T(490,1064,'Existing vendor already has trained drivers and valid plant passes,',16,500,'#333')+T(490,1088,'so vehicles can be deployed without a fresh safety induction.',16,500,'#333');
+ o+=card(104,1152,1690,524)+T(145,1199,'1. Car Service',28,500)+meta(1247,[['Service Text','Pickup with driver',136],['Tax Code','364324872348',293],['Delivery Date','Monday, 29 June 2026',445],['Currency','EUR',644],['Exchange Rate','1 ₤ AED = &nbsp;₹ 56 INR',750]])
   +line(105,1311,1688,'#EDEDED')+T(136,1371,'Add Tax Codes for each service activity',22,400,'#5C5C5C')+box(1358,1363,262,35,'background:#CCE1FA;border-radius:8px 8px 0 0')+T(1368,1380,'Tax Codes',14,600,BLUE)
   +grid([136,177,375,574,697,818,959,1088,1223,1358,1620,1762],1398,[['#',151],['SERVICE ACTIVITY NUMBER',192],['COST CENTRE/TRACKING',383],['UOM',582],['QUANTITY',705],['TAX TARIFF CODE',826],['G/L ACCOUNT',967],['GROSS PRICE',1096],['NET VALUE',1231],['TAX CODE',1366,1],['ADD ACTIVITY TEXTS',1631,1]],2)+infoTip(641,1422);
  [[1,'120','₤ 14,57,356','Add Texts'],[2,'111','₤ 14,57,35','View Texts (1)']].forEach(([i,q,net,t],j)=>{const cy=1469+47*j,m='#7D7D7D';
-  o+=T(148,cy,'1.'+i,14,600,g)+T(192,cy,'30000001 - Haulage C...',14,400,m)+T(383,cy,'1000AUTOMO - Automobil...',14,400,m)+T(582,cy,'&lt;unit&gt;',14,400,m)+T(705,cy,q,14,400,m)+T(826,cy,'&lt;code&gt;',14,400,m)+T(967,cy,'54000000',14,400,m)+T(1096,cy,'₤ 4,57,356',14,400,m)+T(1231,cy,net,14,400,m)+T(1366,cy,'47583473',14,400,m)+C(1620,142,cy,t,14,500,BLUE)+hit(1630,cy-18,122,36,'say:Activity texts have no screen in the design',t)});
- o+=box(136,1579,1626,65,'border:1px solid #D9D9D9')+T(159,1601,'Item Description',14,400,MUTE)+T(159,1623,'This is some placeholder text related to item description',14,500,'#333')+T(560,1601,'Delivery Text',14,400,MUTE)+T(560,1623,'This is some placeholder text related to delivery',14,500,'#333')
+  o+=T(148,cy,'1.'+i,14,600,g)+T(192,cy,['30000968 - Haulage C...','30000972 - Loading C...','30000981 - Detentio...'][j%3],14,400,m)+T(383,cy,'1000AUTOMO - Automobil...',14,400,m)+T(582,cy,'TRP',14,400,m)+T(705,cy,q,14,400,m)+T(826,cy,'V5',14,400,m)+T(967,cy,'54000000',14,400,m)+T(1096,cy,'₤ 4,57,356',14,400,m)+T(1231,cy,net,14,400,m)+T(1366,cy,'47583473',14,400,m)+C(1620,142,cy,t,14,500,BLUE)+hit(1630,cy-18,122,36,'say:Activity texts have no screen in the design',t)});
+ o+=box(136,1579,1626,65,'border:1px solid #D9D9D9')+T(159,1601,'Item Description',14,400,MUTE)+T(159,1623,'Bolero pickup with driver for plant movement',14,500,'#333')+T(560,1601,'Delivery Text',14,400,MUTE)+T(560,1623,'Report at Gate 2, Pellet Plant, by 8 AM',14,500,'#333')
   +card(104,1697,1690,303)+T(136,1744,'Texts',28,500)+box(136,1780,1626,48,'background:#FAFAFA');
  for(let i=0;i<5;i++)o+=line(136,1780+47*i+(i?1:0),1626,'#E6E6E6');
  [136,284,1761].forEach(x=>o+=line(x,1780,1,'#E6E6E6',189));
- o+=T(151,1804,'Test Type',16,500,'#333')+T(299,1804,'Text find',16,500,'#333');
- [1,2,3].forEach((n,i)=>o+=T(151,1851+47*i,'Type '+n,16,500,'#333')+T(299,1851+47*i,'Please find the attached table containing the Purchase Organization and the corresponding Company Code details.',16,500,'#333'));
+ o+=T(151,1804,'Header text',16,500,'#333')+T(299,1804,'Vehicle hire for internal material movement.',16,500,'#333');
+ [1,2,3].forEach((n,i)=>o+=T(151,1851+47*i,['Delivery terms','Payment terms','Penalty clause'][n-1],16,500,'#333')+T(299,1851+47*i,['Vehicles to report at Gate 2 before 8 AM.','Payment within 30 days of a published service entry.','Delay beyond 4 hours is deducted from the day rate.'][i],16,500,'#333'));
  return{o,h:2480}};
 
 /* ---------- modals ---------- */
 const MODAL={
  new:()=>({w:563,h:408,o:T(32,47,'Create SES with PO',28,600)+`<button data-go="shut" aria-label="Close" style="left:499px;top:26px;width:40px;height:40px;font-size:30px;font-weight:300;line-height:38px;color:#181818">×</button>`
-  +T(32,142,'Select PO Number <b style="color:#E61300;font-weight:400">*</b>',16,400,'#333')+select(32,161,499,'newPO',newPO,'&lt;PO Number dropdown&gt;','PO number',`color:${INK};padding-left:13px`)
+  +T(32,142,'Select PO Number <b style="color:#E61300;font-weight:400">*</b>',16,400,'#333')+select(32,161,499,'newPO',newPO,'Select PO number','PO number',`color:${INK};padding-left:13px`)
   +box(37,241,14,14,'border:1.5px solid #5C5C5C;border-radius:50%;font:600 10px/11px Geist;text-align:center;color:#5C5C5C','','i')+T(64,239,'Service lines from this Purchase Order will be auto-fetched. You can',14,400,MUTE)+T(64,259,'review and update the details before submitting the Service Entry Sheet.',14,400,MUTE)
   +btn(263,328,97,'Cancel','shut','text')+btn(395,328,136,'Create SES','create')}),
  confirm:()=>({w:436,h:212,o:T(25,46,'Are you sure you want to this',28,500)+T(25,88,'SES publish?',28,500)+btn(27,140,212,'No, Add More Activities','more','ghost')+btn(255,140,157,'Yes, Publish','dopublish','pri',48,'text-align:left;padding-left:16px;')+at('pub',384,164)}),

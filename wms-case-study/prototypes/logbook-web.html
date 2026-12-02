@@ -115,7 +115,7 @@ const M={
  'inspection-config':{hash:'#40',async play(){await type('[data-in=title]','Rear Wheels',{delay:130,after:500});hide();await zoom(1160,300,1.7,2600);await wide()}},
  'gatein':{hash:'#15',async play(){await sign('sig1');await sign('sig2');hide();await wait(900)}},
  'logbook-mobile':{hash:'#50',async play(){await type('[data-in="entry.l"]','61.5',{delay:170,after:300});await type('[data-in="entry.h"]','1301',{delay:150,after:400});await tap('[data-a=review]',{after:400});hide();await wait(2400)}},
- 'logbook-web':{async setup(){await hit('#app [aria-label="Open logbook of XX00EF5566"]',{after:900})},async play(){await tap('#app [data-go="journey"]',{after:900});hide();await zoom(1010,330,1.55,2800);await wide()}},
+ 'logbook-web':{async setup(){await hit('#app [aria-label="Open logbook of WB41H2865"]',{after:900})},async play(){await tap('#app [data-go="journey"]',{after:900});hide();await zoom(1010,330,1.55,2800);await wide()}},
  'ses':{async setup(){await hit('#app [data-go="new"]');await choose('newPO','PO-8700123');await hit('#app [data-go="create"]');await hit('#app [data-go="svc:0"]');await hit('#app [data-go="next"]',{after:800});
    await fill('#app [data-in="doc"]','2026-11-20');await fill('#app [data-in="posting"]','2026-11-29');await fill('#app [data-in="ref"]','INV/204');await fill('#app [data-in="loc"]','Northpur');await hit('#app [data-go="next"]',{after:900})},
   async play(){const r=(await find('#app [data-go="edit:a2"]')).getBoundingClientRect();await zoom(r.left+110,r.top-20,2);
@@ -159,18 +159,18 @@ const mins=t=>{const m=/(\d+):(\d+)\s*([AP])M/i.exec(t);if(!m)return 0;return((+
 const t12=v=>{if(!v)return'';const[h,m]=v.split(':').map(Number);return `${h%12||12}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`};
 const t24=t=>{const m=mins(t);return `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`};
 const span=(a,b)=>{let d=mins(b)-mins(a);if(d<=0)d+=1440;return d};
-const DRAWN_ROWS=[['10:00 AM','06:00 PM'],['06:00 PM','12:00 AM'],['12:00 AM','10:00 AM']].map(([o,c])=>({div:'NSY',om:'2345',o,cm:'2345',c,hrs:'8 Hrs'}));
+const DRAWN_ROWS=[['NSY','2345','10:00 AM','2353','06:00 PM','8 Hrs'],['Stores','2353','06:00 PM','2359','12:00 AM','6 Hrs'],['Production','2359','12:00 AM','2370','10:00 AM','10 Hrs']].map(([div,om,o,cm,c,hrs])=>({div,om,o,cm,c,hrs}));
 const chain=()=>({why:'A - Chain Problem',hrs:3,note:''});
 const veh=(plate,o)=>Object.assign({plate,issued:true,rows:[],open:null,breaks:[],added:0,sessions:0,workedMin:0,meter:null,extraEvents:[],reasons:[]},o);
 const V={
- ab:veh('XX00AB1234',{issued:false}),
- ef:veh('XX00EF5566',{rows:DRAWN_ROWS.slice(),open:{div:'Production',time:'10:00 AM',meter:'1244',driver:'Ravi',shift:'A - Evening',drawn:true},breaks:[chain(),chain()],reasons:['A - Chain problem','A - Chain problem'],downHrs:3,bars:true,diesel:'130 L',taken:'+ 120L'}),
- gh:veh('XX00GH9012',{})
+ ab:veh('WB39B7412',{issued:false}),
+ ef:veh('WB41H2865',{rows:DRAWN_ROWS.slice(),open:{div:'Production',time:'10:00 AM',meter:'1244',driver:'Ravi',shift:'A - Evening',drawn:true},breaks:[chain(),{why:'C - Hydraulic Leak',hrs:1,note:''}],reasons:['A - Chain problem','C - Hydraulic leak'],downHrs:3,bars:true,diesel:'130 L',taken:'+ 120L'}),
+ gh:veh('JH05CK9318',{})
 };
 let vid='ab',screen=73,menu=null,toast='',modal=null,F={},day=0,poFilter='',range='Last 7 days',nameQ='',orgQ='';
 const v=()=>V[vid];
-const vendor=()=>({code:'3000000',name:'ABC INDUSTRIES',phone:'+91 90000 00000',email:'vendor@mail.com',date:'17 Aug 2026'});
-const VD=Array.from({length:9},vendor);let vpage=0,made=null;
+const vendor=()=>({code:'3000000',name:'DURGA ROADLINES',phone:'+91 90000 00000',email:'vendor@mail.com',date:'17 Aug 2026'});
+const VD=[['3000417','DURGA ROADLINES','46318','durga.roadlines','17 Aug 2026'],['3000429','MAA TARA TRANSPORT','27584','maatara','12 Aug 2026'],['3000436','SAI KRUPA LOGISTICS','52907','saikrupa','04 Aug 2026'],['3000458','GANGA CARRIERS','14726','ganga.carriers','28 Jul 2026'],['3000471','SHREE BALAJI INFRA','83051','balaji.infra','19 Jul 2026'],['3000483','NORTHPUR HAULAGE','60492','northpur.haulage','02 Jul 2026'],['3000502','EASTFORD CARRIERS','37165','eastford','21 Jun 2026'],['3000519','SOUTHVALE EXPRESS','95823','southvale','09 Jun 2026'],['3000534','KABIR FREIGHT','71640','kabir.freight','30 May 2026']].map(([code,name,p,m,date])=>({code,name,phone:'+91 90000 '+p,email:m+'@example.com',date}));let vpage=0,made=null;
 
 const OPTS={po:()=>['All vehicles selected',...Object.values(V).map(x=>x.plate)],
  veh:()=>Object.values(V).filter(x=>x.issued||x===v()).map(x=>x.plate),
@@ -202,9 +202,9 @@ const poRows=()=>['ab','ef','gh'].map((id,i)=>{const x=V[id];
 const po=()=>{
  const all=Object.values(V),dm=all.reduce((s,x)=>s+x.workedMin,0),dhr=all.reduce((s,x)=>s+x.added,0),ds=all.reduce((s,x)=>s+x.sessions,0),nd=[V.ab,V.gh].filter(x=>x.sessions).length;
  let o=box(72,72,1848,140,'background:#FAFAFA')
-  +crumbRow([['Dashboard','to:73'],['Manage NFOs','say:Manage NFOs is in the NFO prototype'],['PO-4500123']],104,114)+T(104,161,'PO-4500123',40,400)
+  +crumbRow([['Dashboard','to:73'],['Manage NFOs','say:Manage NFOs is in the NFO prototype'],['PO-4501837']],104,114)+T(104,161,'PO-4501837',40,400)
   +box(102,202,1748,194,'background:#fff;border-radius:16px');
- [['Document Type','NFO Purchase Order',134],['PR no.','PR - 4000012',319],['Plant','Plant - Name Placeholder',462],['Requisitioner','101B-AUTOMO. - 101B-AUTOMO.EXP.NFA',680],['Vendor','ABC Transport',1001]].forEach(([l,val,x])=>o+=T(x,232,l,14,400,MUTE)+T(x,259,val,14,500));
+ [['Document Type','NFO Purchase Order',134],['PR no.','PR - 4000012',319],['Plant','Common Aluminium Plant',462],['Requisitioner','101B-AUTOMO. - 101B-AUTOMO.EXP.NFA',680],['Vendor','Maa Tara Transport',1001]].forEach(([l,val,x])=>o+=T(x,232,l,14,400,MUTE)+T(x,259,val,14,500));
  o+=line(170,306,1613,'#02A36B',2);
  [170,999,1783].forEach(x=>o+=box(x-9,298,18,18,'background:#02A36B;border-radius:50%')+box(x-4,303,8,5,'border:solid #fff;border-width:0 0 1.8px 1.8px;transform:rotate(-45deg)'));
  o+=T(162,337,'L1 - NFA Created',14,500)+T(162,365,'Arjun Mehta • 15 May 2020 8:00 am',14,500,'#333')
@@ -246,10 +246,10 @@ const logbook=()=>{
  const drawnDay=!today;
  const rows=drawnDay?DRAWN_ROWS:[...x.rows,...(inShift&&!x.open.drawn?[{div:x.open.div,om:x.open.meter,o:x.open.time,cm:'–',c:'',hrs:'In progress'}]:[])];
  const newMin=x.workedMin,events=18+x.extraEvents.length,work=hm(520+newMin),cur=x.meter&&x.meter>1310?x.meter:1310;
- let o=crumbRow([['Dashboard','to:73'],['Manage NFOs','say:Manage NFOs is in the NFO prototype'],['PO-4500123','to:73'],[x.plate]],80,90,20)
+ let o=crumbRow([['Dashboard','to:73'],['Manage NFOs','say:Manage NFOs is in the NFO prototype'],['PO-4501837','to:73'],[x.plate]],80,90,20)
   +T(80,132,x.plate,32,400);
- [['PO no.','PO - 4500123',80],['Vendor','ABC Transport',206],['Driver','Ravi Kumar',334],['Gate Pass ID','EGPL/LOG/2026',457]].forEach(([l,val,lx])=>o+=T(lx,180,l,14,400,MUTE)+T(lx,205,val,14,500));
- o+=T(574,205,'View',14,600,BLUE,'','data-go="say:The gate pass view is in the Gate Pass prototype" role="button"')+line(85,238,1322,'#DEDEDE')
+ [['PO no.','PO - 4501837',80],['Vendor','Maa Tara Transport',206],['Driver','Ravi Kumar',372],['Gate Pass ID','EGPL/LOG/2026',495]].forEach(([l,val,lx])=>o+=T(lx,180,l,14,400,MUTE)+T(lx,205,val,14,500));
+ o+=T(612,205,'View',14,600,BLUE,'','data-go="say:The gate pass view is in the Gate Pass prototype" role="button"')+line(85,238,1322,'#DEDEDE')
   +T(86,290,'Vehicle Logbook',24,500)+select(743,265,268,'veh','All Vehicle Selected','','Vehicle','font-size:14px;font-weight:500',6,15)+rangeBox(1034,265,373,1192,1050,1153,1229,1250)
   +box(85,332,1322,89,'background:#fff;border-radius:12px');
  const total=hm(1563+newMin),mtr=nf(cur)+' HR';
@@ -364,7 +364,7 @@ const vendors=()=>{
  rows.forEach((d,i)=>{const cy=443+79*i;
   o+=T(124,cy,d.code,16,500,BLUE,'',`data-go="vedit:${d.i}" role="button"`)+box(412,cy-16,222,32,'overflow:hidden;text-overflow:ellipsis;font:400 16px/32px Geist;white-space:nowrap','',esc(d.name))
    +box(670,cy-16,222,32,'overflow:hidden;font:400 16px/32px Geist;white-space:nowrap','',esc(d.phone))+box(928,cy-16,222,32,'overflow:hidden;text-overflow:ellipsis;font:400 16px/32px Geist;white-space:nowrap','',esc(d.email))
-   +T(1185,cy,'&lt;Set password&gt;',16,400)+T(1443,cy,d.date,16,400)+at('vpen',1710,cy)+T(1734,cy,'Edit',16,600,BLUE)+hit(1692,cy-22,86,44,'vedit:'+d.i,'Edit '+d.name)});
+   +T(1185,cy,'Password set',16,400)+T(1443,cy,d.date,16,400)+at('vpen',1710,cy)+T(1734,cy,'Edit',16,600,BLUE)+hit(1692,cy-22,86,44,'vedit:'+d.i,'Edit '+d.name)});
  if(!rows.length)o+=C(100,1723,520,'No vendors match this search',16,400,MUTE);
  o+=T(116,953,`${list.length} Results`,16,600,'#0B1B33')+img('lpager',1490,940)+hit(1718,938,50,30,'vpage:-1','Previous page')+hit(1770,938,50,30,'vpage:1','Next page');
  return{o,h:1186}};
@@ -373,7 +373,7 @@ const vendors=()=>{
 const X=(w,y=33)=>`<button data-go="shut" aria-label="Close" style="left:${w-80}px;top:${y}px;width:40px;height:40px;border-radius:8px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.07);color:${BLUE};font-size:26px;font-weight:300;line-height:38px">×</button>`;
 const check=(cx,y)=>box(cx-66,y,132,132,'background:#C8EEE1;border-radius:26px')+box(cx-46,y+20,92,92,'background:#02BC7D;border-radius:20px','',`<svg width="92" height="92" viewBox="0 0 92 92" fill="none" style="display:block"><path d="M27 48l13 13 26-28" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
 const lab=(x,cy,t,req=true)=>T(x,cy,t+(req?' <b style="color:#E61300;font-weight:400">*</b>':''),16,400,'#333');
-const timef=(x,y,w,key,val,label)=>box(x,y,w,48,'border:1px solid #D6D6D6;border-radius:8px;background:#fff','class="dbox"')+T(x+11,y+24,val||'&lt;Time&gt;',16,400,INK,'',`data-d="${key}"`)+at('clock',x+w-18,y+24)+`<input type="time" class="pick" aria-label="${label}" data-in="${key}" value="${val?t24(val):''}" style="left:${x}px;top:${y}px;width:${w}px;height:48px">`;
+const timef=(x,y,w,key,val,label)=>box(x,y,w,48,'border:1px solid #D6D6D6;border-radius:8px;background:#fff','class="dbox"')+T(x+11,y+24,val||'Select time',16,400,INK,'',`data-d="${key}"`)+at('clock',x+w-18,y+24)+`<input type="time" class="pick" aria-label="${label}" data-in="${key}" value="${val?t24(val):''}" style="left:${x}px;top:${y}px;width:${w}px;height:48px">`;
 const suffix=(x,cy,t)=>R(x,cy,t,16,400,MUTE);
 const off=(x,y,w,val)=>box(x,y,w,48,'border:1px solid #D6D6D6;border-radius:8px;background:#fff;font:400 16px/46px Geist;color:#B4B4B4;padding-left:11px;overflow:hidden;white-space:nowrap','',esc(val));
 const rowsCard=(y,rows)=>{const h=rows.length*43+3;let o=box(177,y,379,h,'background:#fff;border:1px solid #E6E6E6;border-radius:12px');
@@ -383,10 +383,10 @@ const MODAL={
  issue:()=>{const p=V[F.id].plate;return{w:611,h:216,o:T(32,52,'Issue Logbook To Vehicle',28,400)+T(32,88,p+'?',28,400)+X(611)+btn(258,136,122,'Cancel','shut','text')+btn(415,136,164,'Issue Logbook','doissue')}},
  issued:()=>({w:611,h:404,o:check(306,40)+C(0,611,223,'Logbook has been issues to',24,400)+C(0,611,267,V[F.id].plate,36,600)+btn(217,316,177,'Back','shut')}),
  punchin:()=>({w:733,h:676,o:img('tblue',36,42)+T(87,59,'Punch In',28,400)+T(87,83,'Enter the vehicle and gate pass details to continue.',12,400,MUTE)+X(733)
-  +lab(40,134,'Division')+select(40,154,314,'div',F.div,'&lt;input&gt;','Division','',8,10)+lab(378,134,'Opening Time')+timef(378,154,314,'time',F.time,'Opening Time')
-  +lab(40,238,'Opening Hrs Mtr.')+input(40,258,314,'meter',F.meter,'&lt;input&gt;','Opening hours meter','padding-right:70px','inputmode="numeric"')+suffix(342,282,'Hr/km')+lab(378,238,'Driver')+input(378,258,314,'driver',F.driver,'&lt;input&gt;','Driver')
-  +lab(40,342,'Shift')+input(40,362,314,'shift',F.shift,'&lt;input&gt;','Shift')
-  +lab(40,446,'Remarks')+`<textarea data-in="remarks" aria-label="Remarks" placeholder="&lt;input&gt;" style="left:40px;top:466px;width:652px;height:98px;border-radius:8px">${esc(F.remarks)}</textarea>`
+  +lab(40,134,'Division')+select(40,154,314,'div',F.div,'Select division','Division','',8,10)+lab(378,134,'Opening Time')+timef(378,154,314,'time',F.time,'Opening Time')
+  +lab(40,238,'Opening Hrs Mtr.')+input(40,258,314,'meter',F.meter,'Enter reading','Opening hours meter','padding-right:70px','inputmode="numeric"')+suffix(342,282,'Hr/km')+lab(378,238,'Driver')+input(378,258,314,'driver',F.driver,'Enter driver name','Driver')
+  +lab(40,342,'Shift')+input(40,362,314,'shift',F.shift,'Select shift','Shift')
+  +lab(40,446,'Remarks')+`<textarea data-in="remarks" aria-label="Remarks" placeholder="Add a note" style="left:40px;top:466px;width:652px;height:98px;border-radius:8px">${esc(F.remarks)}</textarea>`
   +btn(385,592,85,'Cancel','shut','text')+btn(529,590,164,'Punch In','dopunchin','pri',46)}),
  pinok:()=>({w:733,h:714,o:X(733)+check(366,40)+C(0,733,222,F.plate,36,600)+C(0,733,276,'Punched in successfully',36,400)
   +rowsCard(335,[['Punch in Time','Today, '+F.time],['Vehicle',F.plate],['Gate Pass','GP-2026-00410'],['Division',F.div+' Division'],['Final Diesel','54.9 L'],['Current HR/KM',nf(F.meter)+' HR/KM']])+btn(177,627,379,'Close','shut','pri',48,16,8)}),
@@ -395,7 +395,7 @@ const MODAL={
   const after=rowsN?cardsTop+rowsN*208-24:698+ex;
   let o=img('torange',36,42)+T(87,55,'Punch Out',28,400)+T(87,81,'Enter the vehicle and gate pass details to continue.',12,400,MUTE)+X(733,40)
    +lab(40,134,'Division')+off(40,154,314,o0.div)+lab(378,134,'Closing Time')+timef(378,154,314,'time',F.time,'Closing Time')
-   +lab(40,238,'Closing Hrs Mtr.')+input(40,258,314,'meter',F.meter,'&lt;input&gt;','Closing hours meter','padding-right:92px','inputmode="numeric"')+suffix(342,282,'Hrs mtr.')+lab(378,238,'Driver')+off(378,258,314,o0.driver)
+   +lab(40,238,'Closing Hrs Mtr.')+input(40,258,314,'meter',F.meter,'Enter reading','Closing hours meter','padding-right:92px','inputmode="numeric"')+suffix(342,282,'Hrs mtr.')+lab(378,238,'Driver')+off(378,258,314,o0.driver)
    +lab(40,342,'Shift')+off(40,362,314,o0.shift)
    +box(40,434,653,264+ex,'border:1px solid #E6E6E6;border-radius:16px;background:#fff0')
    +T(64,465,'Breakdown',14,400,'#4A4A4A')+T(64,490,`${list.length} Breakdown`,16,600)+line(181,455,1,'#E6E6E6',44)+T(196,465,'Diesel Taken',14,400,'#4A4A4A')+T(196,490,x.diesel||'0 L',16,600)
@@ -405,27 +405,27 @@ const MODAL={
   ['10 AM','12 PM','2 PM','4 PM','6 PM','8 PM'].forEach((t,i)=>o+=i<5?T(64+116.2*i,598,t,11,400,MUTE):R(669,598,t,11,400,MUTE));
   o+=btn(64,627,605,'Add Breakdown','addbr','grey',48,14,8);
   if(add){o+=box(64,699,605,517,'background:#F0F7FF;border-radius:16px')+T(88,737,F.edit!=null?'Edit Breakdown':'Add Breakdown',20,500)
-    +lab(88,791,'Breakdown Reason')+select(88,811,557,'why',F.why,'&lt;input&gt;','Breakdown reason','',6,11)
-    +lab(88,895,'Breakdown Duration (Hrs)')+input(88,915,557,'dur',F.dur,'&lt;input&gt;','Breakdown duration in hours','padding-right:60px;border-radius:6px','inputmode="numeric"')+suffix(632,939,'Hrs')
-    +lab(88,999,'Remarks (Optional)',false)+`<textarea data-in="note" aria-label="Breakdown remarks" placeholder="&lt;input&gt;" style="left:88px;top:1019px;width:557px;height:98px;border-radius:6px">${esc(F.note)}</textarea>`
+    +lab(88,791,'Breakdown Reason')+select(88,811,557,'why',F.why,'Select reason','Breakdown reason','',6,11)
+    +lab(88,895,'Breakdown Duration (Hrs)')+input(88,915,557,'dur',F.dur,'Enter hours','Breakdown duration in hours','padding-right:60px;border-radius:6px','inputmode="numeric"')+suffix(632,939,'Hrs')
+    +lab(88,999,'Remarks (Optional)',false)+`<textarea data-in="note" aria-label="Breakdown remarks" placeholder="Add a note" style="left:88px;top:1019px;width:557px;height:98px;border-radius:6px">${esc(F.note)}</textarea>`
     +btn(175,1145,95,'Close','closebr','text')+btn(375,1145,270,F.edit!=null?'Save Breakdown':'Add Breakdown','savebr')}
   list.forEach((b,i)=>{const cx=i%2?379:40,y=cardsTop+Math.floor(i/2)*208;
    o+=box(cx,y,314,184,'border:1px solid #E6E6E6;border-radius:12px;background:#fff')+box(cx+17,y+16,248,28,'font:400 20px/28px Geist;white-space:nowrap;overflow:hidden;text-overflow:ellipsis','',esc(b.why))
     +at('pen',cx+284,y+29)+hit(cx+268,y+13,32,32,'editbr:'+i,'Edit breakdown '+(i+1))+T(cx+17,y+76,'Breakdown Duration',14,500,'#333')+R(cx+297,y+76,b.hrs+' Hrs',14,500,'#333')+line(cx+17,y+97,280,'#E6E6E6')
-    +T(cx+17,y+118,'Other Remarks',12,400,'#4A4A4A')+box(cx+17,y+136,280,22,'font:400 14px/22px Geist;color:#4A4A4A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis','',esc(b.note)||'&lt;answer&gt;')});
+    +T(cx+17,y+118,'Other Remarks',12,400,'#4A4A4A')+box(cx+17,y+136,280,22,'font:400 14px/22px Geist;color:#4A4A4A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis','',esc(b.note)||'No remarks added')});
   o+=btn(388,after+33,85,'Cancel','shut','text')+btn(529,after+33,164,'Punch Out','dopunchout');
   return{w:733,h:after+121,o}},
  pinout:()=>({w:733,h:800,o:X(733)+check(366,40)+C(0,733,222,F.plate,36,600)+C(0,733,276,'Punched Out successfully',36,400)
   +rowsCard(335,[['Punch Out Time','Today, '+F.time],['Breakdown',F.br?F.br.why:'None'],['Breakdown Duration',F.br?F.br.hrs+' hrs':'0 hrs'],['Vehicle',F.plate],['Gate Pass','GP-2026-00410'],['Division',F.div+' Division'],['Final Diesel','54.9 L'],['Current HR/KM',nf(F.meter)+' HR/KM']])+btn(177,713,379,'Close','shut','pri',48,16,8)}),
  vform:()=>{const edit=F.i!=null,ph='class="vp"';
   return{w:733,h:512,o:img('tblue',36,40)+T(87,57,edit?'Edit Vendor':'Add A New Vendor',28,400)+X(733,40)
-   +lab(40,124,'Vendor Name')+input(40,144,314,'name',F.name,'&lt;Input&gt;','Vendor Name','',ph)+lab(378,124,'Contact Number')+input(378,144,314,'phone',F.phone,'&lt;Input&gt;','Contact Number','',ph+' inputmode="tel"')
-   +lab(40,228,'Email ID')+input(40,248,314,'email',F.email,'&lt;Input&gt;','Email ID','',ph)+lab(378,228,'Create Password')+input(378,248,314,'pw',F.pw,'*****','Create Password','',ph+' type="password"')
+   +lab(40,124,'Vendor Name')+input(40,144,314,'name',F.name,'Enter vendor name','Vendor Name','',ph)+lab(378,124,'Contact Number')+input(378,144,314,'phone',F.phone,'Enter contact number','Contact Number','',ph+' inputmode="tel"')
+   +lab(40,228,'Email ID')+input(40,248,314,'email',F.email,'Enter email ID','Email ID','',ph)+lab(378,228,'Create Password')+input(378,248,314,'pw',F.pw,'*****','Create Password','',ph+' type="password"')
    +lab(40,332,'Confirm Password')+input(40,352,314,'pw2',F.pw2,'*****','Confirm Password','',ph+' type="password"')
    +btn(385,424,85,'Cancel','shut','text')+btn(529,424,164,'Punch In','vsave')}},
  vaddok:()=>({w:611,h:576,o:check(306,40)+C(0,611,239,'Login created successfully for',24,400)+box(20,262,571,44,'font:600 36px/44px Geist;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis','',esc(made.name))
-  +box(40,348,500,30,'font:400 20px/30px Geist;color:#0069E5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis','',`Username: ${esc(made.email||'emailid@mail.com')} or ${esc(made.phone||'<Mobile number>')}`)+at('copy',559,361)+hit(543,345,34,34,'copy:u','Copy username')
-  +line(40,393,531,'#E3E3E3')+T(40,425,`Password: ${esc(made.pw||'<Set password>')}`,20,400,BLUE)+at('copy',559,423)+hit(543,407,34,34,'copy:p','Copy password')+btn(217,488,177,'Back','shut')}),
+  +box(40,348,500,30,'font:400 20px/30px Geist;color:#0069E5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis','',`Username: ${esc(made.email||'emailid@mail.com')} or ${esc(made.phone||'Enter mobile number')}`)+at('copy',559,361)+hit(543,345,34,34,'copy:u','Copy username')
+  +line(40,393,531,'#E3E3E3')+T(40,425,`Password: ${esc(made.pw||'Set password')}`,20,400,BLUE)+at('copy',559,423)+hit(543,407,34,34,'copy:p','Copy password')+btn(217,488,177,'Back','shut')}),
  veditok:()=>({w:611,h:436,o:check(306,40)+C(0,611,239,'Vendor detailed are updated for',24,400)+box(20,262,571,44,'font:600 36px/44px Geist;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis','',esc(made.name))+btn(217,348,177,'Back','shut')})
 };
 
@@ -511,7 +511,7 @@ stage.addEventListener('input',e=>{const key=e.target.dataset.in;if(!key)return;
  if(key==='q:org'){orgQ=val;vpage=0;return render()}
  if(key==='meter'){val=val.replace(/\D/g,'').slice(0,7);e.target.value=val}
  if(key==='dur'){val=val.replace(/\D/g,'').slice(0,2);e.target.value=val;const gh=stage.querySelector('[data-ghost]');if(gh){const left=parseFloat(gh.style.left);gh.style.display=+val?'':'none';gh.style.width=Math.min((+val||0)*58,669-left)+'px'}}
- if(key==='time'){val=t12(val);const d=stage.querySelector('[data-d="time"]');if(d)d.innerHTML=val||'&lt;Time&gt;'}
+ if(key==='time'){val=t12(val);const d=stage.querySelector('[data-d="time"]');if(d)d.innerHTML=val||'Select time'}
  F[key]=val});
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(menu){menu=null;render()}else if(modal){modal=null;render()}});
 addEventListener('resize',render);
