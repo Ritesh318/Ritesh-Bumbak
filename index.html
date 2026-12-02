@@ -11,6 +11,7 @@ if (new URLSearchParams(location.search).get('me') === '1') { posthog.register({
 <title>Ritesh Bumbak | Product Designer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/playground.css">
 <style>
 :root{
   --bg:#faf9f6; --ink:#16161a; --muted:#5d5f66; --line:#e6e4de; --card:#fff;
@@ -364,6 +365,29 @@ footer .soc svg{width:17px;height:17px;stroke:#444;fill:none;stroke-width:1.6}
     </div>
   </section>
 
+  <section id="playground">
+    <div class="sh"><h2>Playground</h2><p>Things I explore apart from product design.</p></div>
+    <div class="pg-grid pg-grid--2">
+      <button type="button" class="pg-card" data-video="assets/playground/procure-film.mp4" data-tags="video">
+        <span class="pg-media"><span class="pg-bg" style="background-image:url(assets/playground/procure-film.jpg)"></span><video muted loop playsinline preload="none" poster="assets/playground/procure-film.jpg" src="assets/playground/procure-film-preview.mp4" aria-hidden="true" tabindex="-1"></video><span class="pg-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+        <span class="pg-info"><b>Taabi Procure</b><span>Product film</span></span>
+      </button>
+      <button type="button" class="pg-card" data-video="assets/playground/vision-safety.mp4" data-tags="video">
+        <span class="pg-media"><span class="pg-bg" style="background-image:url(assets/playground/vision-safety.jpg)"></span><video muted loop playsinline preload="none" poster="assets/playground/vision-safety.jpg" src="assets/playground/vision-safety-preview.mp4" aria-hidden="true" tabindex="-1"></video><span class="pg-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+        <span class="pg-info"><b>Stop the next injury</b><span>Vision AI safety film</span></span>
+      </button>
+      <button type="button" class="pg-card" data-video="assets/playground/one-platform.mp4" data-tags="video">
+        <span class="pg-media"><span class="pg-bg" style="background-image:url(assets/playground/one-platform.jpg)"></span><video muted loop playsinline preload="none" poster="assets/playground/one-platform.jpg" src="assets/playground/one-platform-preview.mp4" aria-hidden="true" tabindex="-1"></video><span class="pg-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+        <span class="pg-info"><b>One platform</b><span>3D character short</span></span>
+      </button>
+      <button type="button" class="pg-card" data-video="assets/playground/fleet-battery.mp4" data-tags="video">
+        <span class="pg-media"><span class="pg-bg" style="background-image:url(assets/playground/fleet-battery.jpg)"></span><video muted loop playsinline preload="none" poster="assets/playground/fleet-battery.jpg" src="assets/playground/fleet-battery-preview.mp4" aria-hidden="true" tabindex="-1"></video><span class="pg-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+        <span class="pg-info"><b>Fleet battery health</b><span>2D animated explainer</span></span>
+      </button>
+    </div>
+    <div class="pg-more"><a class="btn btn--secondary" href="playground.html">View More <svg><use href="#i-arr-r"/></svg></a></div>
+  </section>
+
   <section id="contact" class="connect">
     <h2>Let’s have coffee?</h2>
     <div class="ccard">
@@ -522,5 +546,6 @@ footer .soc svg{width:17px;height:17px;stroke:#444;fill:none;stroke-width:1.6}
   img.src='assets/beach-footer.webp';
 })();
 </script>
+<script src="assets/playground.js"></script>
 </body>
 </html>
