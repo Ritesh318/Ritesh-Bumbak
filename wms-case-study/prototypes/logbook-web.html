@@ -122,7 +122,7 @@ const M={
    await tap('#app [data-go="edit:a2"]',{after:600});await type('#app [data-in="qty:a2"]','3',{after:2200,dx:20});hide();await wide()}},
  'miro':{async setup(){await hit('#app [data-go="new"]');await hit('#app [data-go="add"]');await choose('mses','SES - 43500001');await hit('#app [data-go="addses"]');await hit('#app [data-go="next"]',{after:800});
    await fill('#app [data-in="refno"]','INV/204');await fill('#app [data-in="base"]','2026-12-15');
-   for(const[k,v]of[['comp','EGPL - Example Steel and Power Ltd.'],['area','NP01 - Northpur Plant'],['place','BP01 - Northpur'],['sec','SC01 - Northpur'],['bill','Freight Invoice']])await choose(k,v);
+   for(const[k,v]of[['comp','NWPL - Nova Works Pvt. Ltd.'],['area','NP01 - Northpur Plant'],['place','BP01 - Northpur'],['sec','SC01 - Northpur'],['bill','Freight Invoice']])await choose(k,v);
    await hit('#app [data-go="next"]',{after:900})},
   async play(){await tap('#app [data-menu="tax"]',{after:500});await tap('#app [data-pick="G18 - GST 18%"]',{after:600,ms:400});await tap('#app [data-go="calc"]',{after:300});
    const r=(await find('#app [data-go="calc"]')).getBoundingClientRect();hide();await zoom(r.left+260,r.top+50,2,2600);await wide()}}
@@ -204,7 +204,7 @@ const po=()=>{
  let o=box(72,72,1848,140,'background:#FAFAFA')
   +crumbRow([['Dashboard','to:73'],['Manage NFOs','say:Manage NFOs is in the NFO prototype'],['PO-4501837']],104,114)+T(104,161,'PO-4501837',40,400)
   +box(102,202,1748,194,'background:#fff;border-radius:16px');
- [['Document Type','NFO Purchase Order',134],['PR no.','PR - 4000012',319],['Plant','Common Aluminium Plant',462],['Requisitioner','101B-AUTOMO. - 101B-AUTOMO.EXP.NFA',680],['Vendor','Maa Tara Transport',1001]].forEach(([l,val,x])=>o+=T(x,232,l,14,400,MUTE)+T(x,259,val,14,500));
+ [['Document Type','NFO Purchase Order',134],['PR no.','PR - 4000012',319],['Plant','Central Works Plant',462],['Requisitioner','101B-AUTOMO. - 101B-AUTOMO.EXP.NFA',680],['Vendor','Maa Tara Transport',1001]].forEach(([l,val,x])=>o+=T(x,232,l,14,400,MUTE)+T(x,259,val,14,500));
  o+=line(170,306,1613,'#02A36B',2);
  [170,999,1783].forEach(x=>o+=box(x-9,298,18,18,'background:#02A36B;border-radius:50%')+box(x-4,303,8,5,'border:solid #fff;border-width:0 0 1.8px 1.8px;transform:rotate(-45deg)'));
  o+=T(162,337,'L1 - NFA Created',14,500)+T(162,365,'Arjun Mehta • 15 May 2020 8:00 am',14,500,'#333')
@@ -227,7 +227,7 @@ const po=()=>{
  ['Vehicle Number','Gate Pass ID','Activity (days)','Total Working Time','Added HR/KM','Diesel Taken','Diesel Entries','Division Reports','Work Sessions'].forEach((h,i)=>o+=T(COLS[i]+24,865,h,16,500));
  o+=C(1655,165,865,'Actions',16,500);
  rows.forEach((r,i)=>{const cy=body+43+87*i,c=r.cells;
-  o+=T(158,cy,r.x.plate,16,500,BLUE,'',`data-go="open:${r.id}" role="button"`)+T(329,cy,'EGPL/LOG/2026',16,400);
+  o+=T(158,cy,r.x.plate,16,500,BLUE,'',`data-go="open:${r.id}" role="button"`)+T(329,cy,'NWPL/LOG/2026',16,400);
   const vals=c&&(r.id!=='ab'||r.x.sessions)?[c.d,hm(c.m),`${nf(c.hr)} hr/km`,`${c.di} L`,c.de,c.dv,c.ws]:c?[0,'0h 0m','0 hr/km','0 L',0,0,0]:Array(7).fill('-');
   vals.forEach((val,j)=>o+=T(COLS[j+2]+24,cy,val,16,400));
   if(!r.x.issued)o+=at('issue',1682,cy)+T(1706,cy,'Issue Logbook',16,500,BLUE)+hit(1664,cy-24,148,48,'issue:'+r.id,'Issue Logbook to '+r.x.plate);
@@ -248,7 +248,7 @@ const logbook=()=>{
  const newMin=x.workedMin,events=18+x.extraEvents.length,work=hm(520+newMin),cur=x.meter&&x.meter>1310?x.meter:1310;
  let o=crumbRow([['Dashboard','to:73'],['Manage NFOs','say:Manage NFOs is in the NFO prototype'],['PO-4501837','to:73'],[x.plate]],80,90,20)
   +T(80,132,x.plate,32,400);
- [['PO no.','PO - 4501837',80],['Vendor','Maa Tara Transport',206],['Driver','Ravi Kumar',372],['Gate Pass ID','EGPL/LOG/2026',495]].forEach(([l,val,lx])=>o+=T(lx,180,l,14,400,MUTE)+T(lx,205,val,14,500));
+ [['PO no.','PO - 4501837',80],['Vendor','Maa Tara Transport',206],['Driver','Ravi Kumar',372],['Gate Pass ID','NWPL/LOG/2026',495]].forEach(([l,val,lx])=>o+=T(lx,180,l,14,400,MUTE)+T(lx,205,val,14,500));
  o+=T(612,205,'View',14,600,BLUE,'','data-go="say:The gate pass view is in the Gate Pass prototype" role="button"')+line(85,238,1322,'#DEDEDE')
   +T(86,290,'Vehicle Logbook',24,500)+select(743,265,268,'veh','All Vehicle Selected','','Vehicle','font-size:14px;font-weight:500',6,15)+rangeBox(1034,265,373,1192,1050,1153,1229,1250)
   +box(85,332,1322,89,'background:#fff;border-radius:12px');

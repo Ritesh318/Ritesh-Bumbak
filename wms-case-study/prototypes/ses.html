@@ -124,7 +124,7 @@ const M={
    await tap('#app [data-go="edit:a2"]',{after:600});await type('#app [data-in="qty:a2"]','3',{after:2200,dx:20});hide();await wide()}},
  'miro':{async setup(){await hit('#app [data-go="new"]');await hit('#app [data-go="add"]');await choose('mses','SES - 43500001');await hit('#app [data-go="addses"]');await hit('#app [data-go="next"]',{after:800});
    await fill('#app [data-in="refno"]','INV/204');await fill('#app [data-in="base"]','2026-12-15');
-   for(const[k,v]of[['comp','EGPL - Example Steel and Power Ltd.'],['area','NP01 - Northpur Plant'],['place','BP01 - Northpur'],['sec','SC01 - Northpur'],['bill','Freight Invoice']])await choose(k,v);
+   for(const[k,v]of[['comp','NWPL - Nova Works Pvt. Ltd.'],['area','NP01 - Northpur Plant'],['place','BP01 - Northpur'],['sec','SC01 - Northpur'],['bill','Freight Invoice']])await choose(k,v);
    await hit('#app [data-go="next"]',{after:900})},
   async play(){await tap('#app [data-menu="tax"]',{after:500});await tap('#app [data-pick="G18 - GST 18%"]',{after:600,ms:400});await tap('#app [data-go="calc"]',{after:300});
    const r=(await find('#app [data-go="calc"]')).getBoundingClientRect();hide();await zoom(r.left+260,r.top+50,2,2600);await wide()}}
@@ -161,7 +161,7 @@ const crumbs=list=>{let x=104;return list.map(([t,go])=>{const w=tw(t),o=T(x,114
 const check=(x,y,on,go,label,muted,s=20)=>box(x,y,s,s,on?`background:${muted?'#A9A9A9':BLUE};border-radius:5px`:'border:1.5px solid #D9D9D9;border-radius:5px;background:#fff',`data-still`)+(on?box(x+7,y+4,5,9,'border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none'):'')+(go?hit(x-8,y-8,s+16,s+16,go,label):'');
 
 /* ---------- data (made-up) ---------- */
-const SUP='1000 - Common Aluminium Plant Northpur',REQ='101B-AUTOMO. - 101B-AUTOMO.EXP.NFA';
+const SUP='1000 - Central Works Plant Northpur',REQ='101B-AUTOMO. - 101B-AUTOMO.EXP.NFA';
 const POS=['PO-00034567','PO-45000121','PO-5600122','PO-8700123','PO-23400124','PO-12300125'];
 const row=(ses,po,val,date='Jan 19, 2020',st='Published')=>({ses,po,val,date,st});
 const LIST=[row('SES-43500001','PO-45000121',1200),row('SES-6780002','PO-45000121',8640,'Jan 17, 2020'),row('SES-7230003','PO-45000121',4315,'Jan 14, 2020'),row('SES-19820004','PO-5600122',12780,'Jan 11, 2020'),row('SES-73920005','PO-8700123',23226,'Jan 8, 2020'),row('SES-73920006','PO-23400124',21190,'Jan 6, 2020'),row('SES-73920007','PO-12300125',6950,'Feb 1, 2020'),row('SES-73920008','PO-8700123',15420,'Feb 3, 2020'),row('SES-73920009','PO-5600122',3875,'Feb 5, 2020')];
@@ -222,7 +222,7 @@ const listing=()=>{
 
 /* ---------- shared head of the three steps and the preview ---------- */
 const head=()=>crumbs([['Dashboard','to:16'],['Service Entry Sheet','to:16']])
- +[['PO No.',D.po.replace('PO-','PO - '),104],['Plant','Common Aluminium Plant',272],['Requisitioner',REQ,510]].map(([l,v,x])=>T(x,221,l,16,400,'#5C5C5C')+T(x,249,v,16,600,'#242424')).join('');
+ +[['PO No.',D.po.replace('PO-','PO - '),104],['Plant','Central Works Plant',272],['Requisitioner',REQ,510]].map(([l,v,x])=>T(x,221,l,16,400,'#5C5C5C')+T(x,249,v,16,600,'#242424')).join('');
 const topBtns=publish=>publish
  ?btn(1405,104,110,'Cancel','to:16','text')+btn(1535,104,146,'Save Draft','draft','ghost')+btn(1697,104,123,'Publish','publish','pri',48,'text-align:left;padding-left:16px;')+at('pub',1792,128)
  :btn(1421,104,111,'Cancel','to:16','text')+btn(1552,104,146,'Save Draft','draft','ghost')+btn(1714,104,101,'Next','next');
@@ -319,7 +319,7 @@ const poPage=()=>{
  const po=D.po,g='#4A4A4A';
  let o=crumbs([['Dashboard','to:16'],[po]])+T(104,161,po,40,400)
   +`<button data-go="newfor" style="left:1664px;top:104px;width:155px;height:48px;border-radius:4px;background:${BLUE};color:#fff;font-size:16px;font-weight:600;text-align:left;padding-left:52px">Create SES</button>`+at('wplus',1693,128)
-  +[['PO No.',po,104],['Plant','Common Aluminium Plant',306],['Requisitioner',REQ,544]].map(([l,v,x])=>T(x,221,l,16,400,'#5C5C5C')+T(x,249,v,16,600,'#242424')).join('')
+  +[['PO No.',po,104],['Plant','Central Works Plant',306],['Requisitioner',REQ,544]].map(([l,v,x])=>T(x,221,l,16,400,'#5C5C5C')+T(x,249,v,16,600,'#242424')).join('')
   +box(104,305,1692,138,'background:#fff;border-radius:16px')+line(144,343,1613,'#02A36B',2);
  [144,600,972,1344].forEach(x=>o+=box(x-9,335,18,18,'background:#02A36B;border-radius:50%')+box(x-4,340,8,5,'border:solid #fff;border-width:0 0 1.8px 1.8px;transform:rotate(-45deg)'));
  o+=box(1747,334,20,20,`border:3px solid ${BLUE};border-radius:50%;background:#fff`)+box(1755,342,4,4,`background:${BLUE};border-radius:50%`)
@@ -332,7 +332,7 @@ const poPage=()=>{
  tabs.forEach(([x,w,t,l],i)=>o+=T(l,500,t,16,600,'#333')+hit(x,478,w,43,'tab:'+i,t.replace('&amp;','and')));
  o+=card(104,548,1690,583)+line(651,549,1,'#EDEDED',366)+line(105,732,1688,'#EDEDED')+line(105,915,1688,'#EDEDED')+line(1216,732,1,'#EDEDED',183);
  const sec=(t,x,y)=>T(x,y,t,28,500),f=(l,v,x,y)=>T(x,y,l,16,400,MUTE)+T(x,y+28,v,16,500,'#333');
- o+=sec('Supplier Details',136,595)+f('Supplier','3000 - Northpur Local Pur',136,664)+sec('Organization Details',700,595)+f('Purchase Org.','3000 - Northpur Local Pur',700,664)+f('Purchase Group','J02 - Arjun Mehta',1071,664)+f('Company Code','EGPL - Example Steel and Power Ltd.',1442,664)
+ o+=sec('Supplier Details',136,595)+f('Supplier','3000 - Northpur Local Pur',136,664)+sec('Organization Details',700,595)+f('Purchase Org.','3000 - Northpur Local Pur',700,664)+f('Purchase Group','J02 - Arjun Mehta',1071,664)+f('Company Code','NWPL - Nova Works Pvt. Ltd.',1442,664)
   +sec('Delivery Details',136,779)+f('Payment Terms','0001 - Payable immediately due net',136,848)+sec('Communication Details',700,779)+f('Our Reference','NFO/LOG/0482',700,848)+f('Your Reference','SBI/QTN/117',983,848)+sec('Validity Details',1265,779)+f('Validity Start Date','01 Dec 2026',1265,848)+f('Validity End Date','30 Nov 2027',1548,848)
   +sec('Customer Data',136,962)+f('Purchase Type','CS',136,1032)+T(490,1032,'Justification (if PT is Single Source, OEM)',16,400,MUTE)+T(490,1064,'Existing vendor already has trained drivers and valid plant passes,',16,500,'#333')+T(490,1088,'so vehicles can be deployed without a fresh safety induction.',16,500,'#333');
  o+=card(104,1152,1690,524)+T(145,1199,'1. Car Service',28,500)+meta(1247,[['Service Text','Pickup with driver',136],['Tax Code','364324872348',293],['Delivery Date','Monday, 29 June 2026',445],['Currency','EUR',644],['Exchange Rate','1 ₤ AED = &nbsp;₹ 56 INR',750]])
@@ -340,7 +340,7 @@ const poPage=()=>{
   +grid([136,177,375,574,697,818,959,1088,1223,1358,1620,1762],1398,[['#',151],['SERVICE ACTIVITY NUMBER',192],['COST CENTRE/TRACKING',383],['UOM',582],['QUANTITY',705],['TAX TARIFF CODE',826],['G/L ACCOUNT',967],['GROSS PRICE',1096],['NET VALUE',1231],['TAX CODE',1366,1],['ADD ACTIVITY TEXTS',1631,1]],2)+infoTip(641,1422);
  [[1,'120','₤ 14,57,356','Add Texts'],[2,'111','₤ 14,57,35','View Texts (1)']].forEach(([i,q,net,t],j)=>{const cy=1469+47*j,m='#7D7D7D';
   o+=T(148,cy,'1.'+i,14,600,g)+T(192,cy,['30000968 - Haulage C...','30000972 - Loading C...','30000981 - Detentio...'][j%3],14,400,m)+T(383,cy,'1000AUTOMO - Automobil...',14,400,m)+T(582,cy,'TRP',14,400,m)+T(705,cy,q,14,400,m)+T(826,cy,'V5',14,400,m)+T(967,cy,'54000000',14,400,m)+T(1096,cy,'₤ 4,57,356',14,400,m)+T(1231,cy,net,14,400,m)+T(1366,cy,'47583473',14,400,m)+C(1620,142,cy,t,14,500,BLUE)+hit(1630,cy-18,122,36,'say:Activity texts have no screen in the design',t)});
- o+=box(136,1579,1626,65,'border:1px solid #D9D9D9')+T(159,1601,'Item Description',14,400,MUTE)+T(159,1623,'Bolero pickup with driver for plant movement',14,500,'#333')+T(560,1601,'Delivery Text',14,400,MUTE)+T(560,1623,'Report at Gate 2, Pellet Plant, by 8 AM',14,500,'#333')
+ o+=box(136,1579,1626,65,'border:1px solid #D9D9D9')+T(159,1601,'Item Description',14,400,MUTE)+T(159,1623,'Bolero pickup with driver for plant movement',14,500,'#333')+T(560,1601,'Delivery Text',14,400,MUTE)+T(560,1623,'Report at Gate 2, Dispatch Yard, by 8 AM',14,500,'#333')
   +card(104,1697,1690,303)+T(136,1744,'Texts',28,500)+box(136,1780,1626,48,'background:#FAFAFA');
  for(let i=0;i<5;i++)o+=line(136,1780+47*i+(i?1:0),1626,'#E6E6E6');
  [136,284,1761].forEach(x=>o+=line(x,1780,1,'#E6E6E6',189));
